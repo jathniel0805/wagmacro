@@ -1,7 +1,13 @@
-name: Diagnose yield adapters
+name: Diagnose data sources
 
-# Manual only. Fetches all six yield publishers and prints the series
-# each adapter extracted, without building or publishing anything.
+# Manual only. Builds and publishes nothing.
+#
+#   1. Yields   — fetches all six yield publishers and prints the series
+#                 each adapter extracted.
+#   2. Actuals  — test drive of biquote.io as a source for the ACTUAL
+#                 results the ForexFactory feed lacks (Phase 2, step 1).
+#                 See wagmacro/probe/actuals.py. It always passes; its
+#                 verdict is the PASS/FAIL line at the end of its log.
 #
 # This replaces the earlier throwaway probe script. The probe answered
 # "which hosts are reachable and in what format"; those answers are now
@@ -25,7 +31,12 @@ jobs:
         run: pip install --quiet -r requirements.txt
 
       - name: Parser tests (offline, against captured fixtures)
-        run: python -m unittest wagmacro.tests.test_yields -v
+        run: |
+          python -m unittest wagmacro.tests.test_yields -v
+          python -m unittest wagmacro.tests.test_probe -v
 
       - name: Diagnose against live publishers
         run: python -m wagmacro.cli --diagnose
+
+      - name: Probe biquote for actual results
+        run: python -m wagmacro.probe.actuals

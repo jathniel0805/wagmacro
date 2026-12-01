@@ -66,6 +66,7 @@ jobs:
           python -m unittest wagmacro.tests.test_model
           python -m unittest wagmacro.tests.test_yields
           python -m unittest wagmacro.tests.test_explain
+          python -m unittest wagmacro.tests.test_probe
 
       - name: Build board
         run: python -m wagmacro.cli --out site/index.html --history-dir history
