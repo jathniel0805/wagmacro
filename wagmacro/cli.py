@@ -21,7 +21,7 @@ from pathlib import Path
 from .core.config import REQUIRED_HOSTS, SOURCE_URLS
 from .core.types import ComponentKind, Currency, SourceStamp
 from .explain.story import build_story
-from .explain.week import lines_for, shows_next_week
+from .explain.week import lines_for, shows_next_week, to_manila
 from .ingest import calendar as cal
 from .ingest import cot as cot_mod
 from .ingest import transport
@@ -258,7 +258,11 @@ def main() -> int:
         # so the sample board shows a realistic mix of done and upcoming.
         from .sample import SAMPLE_NOW
         now = SAMPLE_NOW
-    as_of = now.date()
+    # The board is dated by MANILA's calendar, not UTC's. The early run
+    # starts at 07:47 Manila, which is still the previous day in UTC —
+    # dated by UTC it would label Tuesday's board as Monday's, the same
+    # day-behind bug the October schedule had.
+    as_of = to_manila(now).date()
     board, live, banner, display = run(as_of, sample=args.sample, now=now)
 
     repo = BoardRepository(args.history_dir)

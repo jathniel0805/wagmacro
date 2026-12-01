@@ -201,6 +201,46 @@ class ManilaTime(unittest.TestCase):
         self.assertEqual(lines[0].actual, "—")
 
 
+class Schedule(unittest.TestCase):
+    """The workflow's cron lines, translated to Manila, must be the
+    mornings we intend — a UTC slip here costs a whole day silently."""
+
+    def _fires(self):
+        import re
+        wf = Path(__file__).resolve().parents[2] / ".github/workflows/daily.yml"
+        out = []
+        for m in re.finditer(r'cron:\s*"(\d+) (\d+) \* \* (\d)(?:-(\d))?"',
+                             wf.read_text()):
+            minute, hour = int(m[1]), int(m[2])
+            lo, hi = int(m[3]), int(m[4] or m[3])
+            for dow in range(lo, hi + 1):          # cron: 0 = Sunday
+                # 2026-11-29 is a Sunday; pick that week's matching day
+                utc = (datetime(2026, 11, 29, hour, minute,
+                                tzinfo=timezone.utc) + timedelta(days=dow))
+                out.append(to_manila(utc))
+        return out
+
+    def test_every_run_is_a_manila_morning_mon_to_sat(self):
+        fires = self._fires()
+        self.assertTrue(fires)
+        for f in fires:
+            with self.subTest(fire=f.strftime("%a %H:%M")):
+                self.assertTrue(7 <= f.hour <= 10)
+                self.assertLess(f.weekday(), 6)          # never Sunday
+                self.assertNotIn(f.minute, (0, 30))      # off the busy marks
+
+    def test_each_weekday_gets_three_tries_saturday_two(self):
+        from collections import Counter
+        days = Counter(f.strftime("%a") for f in self._fires())
+        self.assertEqual(days, Counter({"Mon": 3, "Tue": 3, "Wed": 3,
+                                        "Thu": 3, "Fri": 3, "Sat": 2}))
+
+    def test_early_run_is_dated_by_manila_calendar(self):
+        # Mon 23:47 UTC is Tue 07:47 Manila: the board must say Tuesday.
+        fire = datetime(2026, 11, 30, 23, 47, tzinfo=timezone.utc)
+        self.assertEqual(to_manila(fire).date(), date(2026, 12, 1))
+
+
 # --------------------------------------------------------------------------
 # 3. The weekend switch
 # --------------------------------------------------------------------------
@@ -235,10 +275,53 @@ class WhyRates(unittest.TestCase):
         self.assertIn("1.83% → 1.94%", w.detail)
 
     def test_halves_disagree_says_cancel(self):
-        # AUD on 30 Nov: well above peers, but the gap narrowed 30bp.
-        w = why_rates(_reading(Currency.AUD, rates=_rates(0, 1.112, -29.8)))
-        self.assertIn("falling behind", w.title)
+        # AUD on 1 Dec: well above peers, but its yield and the gap both
+        # dropped about 35bp.
+        w = why_rates(_reading(Currency.AUD, rates=_rates(
+            -1, 1.087, -35.4, now=4.586, prior=4.951)))
+        self.assertEqual(
+            w.title, "Australian interest rates are falling faster than "
+                     "other countries'")
         self.assertIn("cancel out", w.effect)
+
+    def test_gbp_1_dec_gap_widened_while_yield_dipped(self):
+        # The live board said "rising faster" beside "4.68% → 4.67%".
+        w = why_rates(_reading(Currency.GBP, rates=_rates(
+            1, 1.184, 7.1, now=4.667, prior=4.678)))
+        self.assertEqual(
+            w.title, "UK interest rates are holding up better than other "
+                     "countries'")
+        self.assertIn("4.68% → 4.67%", w.detail)
+
+    def test_headline_never_contradicts_own_yield(self):
+        # Every mix of own-yield move and gap move: a headline may only
+        # say "rising" when the yield rose, and "falling" when it fell.
+        for own_bps in (-40, -10, -3, -1, 0, 1, 3, 10, 40):
+            for gap_bps in (-40, -10, -6, -4, 0, 4, 6, 10, 40):
+                prior = 3.00
+                now = prior + own_bps / 100
+                w = why_rates(_reading(rates=_rates(
+                    0, 0.5, float(gap_bps), now=now, prior=prior)))
+                with self.subTest(own=own_bps, gap=gap_bps, title=w.title):
+                    if "rising" in w.title:
+                        self.assertGreaterEqual(own_bps, 2)
+                    if "falling" in w.title:
+                        self.assertLessEqual(own_bps, -2)
+                    # and the verb's direction matches the gap's
+                    if gap_bps >= 5:
+                        self.assertTrue(any(k in w.title for k in
+                                            ("rising faster", "holding up")))
+                    if gap_bps <= -5:
+                        self.assertTrue(any(k in w.title for k in
+                                            ("falling faster", "rising more slowly",
+                                             "slipping behind")))
+
+    def test_no_own_yield_falls_back_to_gap_words(self):
+        comp = ComponentScore(ComponentKind.RATES, 1, "", Confidence.OK,
+                              {"differential_pp": 0.8, "change_bps": 9.0})
+        w = why_rates(_reading(rates=comp))
+        self.assertEqual(w.title, "Japanese interest rates are gaining on "
+                                  "other countries'")
 
     def test_below_and_steady(self):
         # JPY on 30 Nov: far below peers, little change.

@@ -1,26 +1,33 @@
 name: Daily macro board
 
-# 00:30 UTC Mon-Fri = 08:30 Manila Mon-Fri, after the New York close.
+# THREE START TIMES A MORNING, ALL IN MANILA TIME (cron itself is UTC):
 #
-# The previous schedule, 22:30 UTC Sun-Thu, was wrong twice over. It ran
-# at 06:30 Manila, which is still the PREVIOUS day in UTC — so the board
-# stamped itself a day behind the reader's calendar, every single day.
-# And Sun-Thu UTC left Friday evening through Sunday evening with no run
-# at all, so a Friday-afternoon reader saw Thursday's date and assumed
-# the thing was broken.
+#     07:47   first try                  47 23 * * 0-4   (Sun-Thu UTC)
+#     08:47   backup                     47 0  * * 1-5
+#     10:17   second backup              17 2  * * 1-5
 #
-# Running at 00:30 UTC puts the UTC date and Manila's date on the same
-# calendar day, and Mon-Fri covers every FX trading day. Monday's run
-# still picks up Friday's COT release.
+# GitHub does not promise to run a schedule on time. From 17 Nov 2026 the
+# single 08:30 run was landing 7 to 10 hours late, and on 1 Dec it never
+# came at all, so the board showed yesterday for most of the trading day.
+# Load is worst on the hour and half hour, hence the odd minutes. Whichever
+# run arrives first updates the board; the later ones simply rebuild it
+# with slightly fresher data, which is harmless.
 #
-# Saturday 08:30 Manila is the weekend rebuild: the board switches its
-# event lists to NEXT week, so a weekend reader sees what is coming
-# rather than a week that has already finished. Nothing scored changes
-# at the weekend, so that build is published but not archived.
+# The board is dated by MANILA's calendar (see cli.py), so the 07:47 run —
+# still the previous day in UTC — carries today's date, not yesterday's.
+#
+# Saturday is the weekend rebuild: the event lists switch to NEXT week.
+# Nothing scored changes at the weekend, so it is published, not archived.
+#
+#     Sat 07:47 Manila               47 23 * * 5     (Fri UTC)
+#     Sat 10:17 Manila, backup       17 2  * * 6
 on:
   schedule:
-    - cron: "30 0 * * 1-5"
-    - cron: "30 0 * * 6"
+    - cron: "47 23 * * 0-4"
+    - cron: "47 0 * * 1-5"
+    - cron: "17 2 * * 1-5"
+    - cron: "47 23 * * 5"
+    - cron: "17 2 * * 6"
   workflow_dispatch:          # lets you run it by hand from the Actions tab
 
 permissions:
@@ -36,7 +43,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      # ref: main, not the commit the schedule fired on. With three runs
+      # a morning, a later run must start from the board an earlier one
+      # already committed, or its push is rejected.
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-python@v5
         with:
@@ -68,7 +80,8 @@ jobs:
           if git diff --quiet --cached; then
             echo "no new board to archive"
           else
-            git commit -m "board $(date -u +%F)"
+            git commit -m "board $(TZ=Asia/Manila date +%F)"
+            git pull --rebase --quiet origin main
             git push
           fi
 

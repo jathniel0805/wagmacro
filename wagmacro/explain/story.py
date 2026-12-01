@@ -26,6 +26,9 @@ LEVEL_FLAT_PP = 0.25
 #: A repricing smaller than this, in basis points, reads as "steady" —
 #: the same width as the scorer's neutral change band.
 CHANGE_FLAT_BPS = 5.0
+#: A move in the currency's OWN 2-year yield smaller than this, in basis
+#: points, reads as "flat" when choosing the headline's verb.
+OWN_FLAT_BPS = 2.0
 #: Net position, as a share of open interest, that counts as a real bet —
 #: the edge of the scorer's neutral positioning band.
 BET_SHARE = 0.07
@@ -111,10 +114,29 @@ def why_rates(reading: CurrencyReading) -> WhyPoint:
     move = _sign(change if isinstance(change, (int, float)) else None,
                  CHANGE_FLAT_BPS)
 
+    # The headline has to agree with BOTH the gap (what is scored) and
+    # the currency's own yield (the figures printed right underneath).
+    # The gap can widen while the yield itself falls — the others just
+    # fell further — and "rising faster" next to "4.68% → 4.67%" reads
+    # as an error even though the score is right.
+    own = None
+    if isinstance(now_pct, (int, float)) and isinstance(prior_pct, (int, float)):
+        own = _sign((now_pct - prior_pct) * 100, OWN_FLAT_BPS)
+
     if move > 0:
-        title = f"{adj} interest rates are rising faster than other countries'"
+        if own == 1:
+            title = f"{adj} interest rates are rising faster than other countries'"
+        elif own is None:
+            title = f"{adj} interest rates are gaining on other countries'"
+        else:
+            title = f"{adj} interest rates are holding up better than other countries'"
     elif move < 0:
-        title = f"{adj} interest rates are falling behind other countries'"
+        if own == -1:
+            title = f"{adj} interest rates are falling faster than other countries'"
+        elif own == 1:
+            title = f"{adj} interest rates are rising more slowly than other countries'"
+        else:
+            title = f"{adj} interest rates are slipping behind other countries'"
     elif level > 0:
         title = f"{adj} interest rates are higher than most"
     elif level < 0:
