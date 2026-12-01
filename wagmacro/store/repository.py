@@ -123,6 +123,40 @@ class BoardRepository:
             sources=sources,
         )
 
+    def previous_positioning(self, currency: Currency, report_date: date,
+                             limit: int = 60) -> tuple[date, float] | None:
+        """The last CFTC reading for `currency` from BEFORE `report_date`.
+
+        The CFTC file only ever holds the current week, so the week-on-
+        week change — are funds adding to a bet or closing it? — has to
+        come from our own archive. Boards are scanned newest first and
+        the first one carrying an earlier report wins. None when the
+        archive does not reach back that far.
+        """
+        for path in sorted(self.directory.glob("board-*.json"),
+                           reverse=True)[:limit]:
+            try:
+                raw = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                continue
+            for r in raw.get("readings", []):
+                if r.get("currency") != currency.value:
+                    continue
+                for c in r.get("components", []):
+                    if c.get("kind") != ComponentKind.POSITIONING.value:
+                        continue
+                    inputs = c.get("inputs") or {}
+                    when, share = inputs.get("report_date"), inputs.get("net_share_of_oi")
+                    if not isinstance(when, str) or not isinstance(share, (int, float)):
+                        continue
+                    try:
+                        seen = date.fromisoformat(when)
+                    except ValueError:
+                        continue
+                    if seen < report_date:
+                        return seen, float(share)
+        return None
+
     def history(self, currency: Currency, limit: int = 90) -> list[tuple[date, int]]:
         """(date, total) for one currency, oldest first.
 

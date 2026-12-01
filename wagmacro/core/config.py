@@ -237,6 +237,10 @@ CALENDAR_BANDS: tuple[tuple[float, int], ...] = (
 SOURCE_URLS: Mapping[str, str] = {
     "cot": "https://www.cftc.gov/dea/newcot/FinFutWk.txt",
     "calendar": "https://nfs.faireconomy.media/ff_calendar_thisweek.json",
+    #: Display only — the weekend board shows next week's events. It is
+    #: NOT scored: the calendar component keeps reading this week's feed,
+    #: so the weekend switch changes what is shown, never a score.
+    "calendar_next": "https://nfs.faireconomy.media/ff_calendar_nextweek.json",
     #: Yields no longer have one URL. Each currency comes from the
     #: institution that publishes it, and each adapter owns its own
     #: endpoint — see ingest/yields/. FRED used to be here and was

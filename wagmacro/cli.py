@@ -14,11 +14,14 @@ dashboard that fails silently is worse than one that fails visibly.
 from __future__ import annotations
 
 import argparse
+from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from .core.config import REQUIRED_HOSTS, SOURCE_URLS
-from .core.types import Currency, SourceStamp
+from .core.types import ComponentKind, Currency, SourceStamp
+from .explain.story import build_story
+from .explain.week import lines_for, shows_next_week
 from .ingest import calendar as cal
 from .ingest import cot as cot_mod
 from .ingest import transport
@@ -29,12 +32,28 @@ from .render import html, viewmodel
 from .store.repository import BoardRepository
 
 
+@dataclass(frozen=True)
+class Display:
+    """What the cards show, as opposed to what is scored.
+
+    Kept apart from the Board on purpose: the weekend board shows NEXT
+    week's events, but the calendar score still reads this week's feed.
+    Display choices must never leak into a score.
+    """
+
+    events: list                 # EventReading, the whole week shown
+    next_week: bool              # True on Saturday and Sunday, Manila
+    note: str = ""               # shown above the cards when non-empty
+
+
 def _blocked_hosts() -> list[str]:
     return [h for h in REQUIRED_HOSTS if not transport.host_reachable(h)]
 
 
-def run(as_of: date, *, sample: bool) -> tuple[object, bool, str]:
-    """Build a board. Returns (board, live, banner)."""
+def run(as_of: date, *, sample: bool,
+        now: datetime | None = None) -> tuple[object, bool, str, Display]:
+    """Build a board. Returns (board, live, banner, display)."""
+    now = now or datetime.now(timezone.utc)
     sources: dict[str, SourceStamp] = {}
 
     if sample:
@@ -51,8 +70,9 @@ def run(as_of: date, *, sample: bool) -> tuple[object, bool, str]:
             )
         banner = ("SAMPLE DATA — these numbers are illustrative and are NOT "
                   "real market readings. Do not trade from this board.")
-        return build(as_of, cot_readings, events, yield_set, has_actuals,
-                     sources), False, banner
+        return (build(as_of, cot_readings, events, yield_set, has_actuals,
+                      sources), False, banner,
+                Display(events=list(events), next_week=False))
 
     blocked = _blocked_hosts()
 
@@ -70,8 +90,24 @@ def run(as_of: date, *, sample: bool) -> tuple[object, bool, str]:
 
     cal_payload = transport.fetch("calendar", SOURCE_URLS["calendar"])
     sources["calendar"] = cal_payload.stamp
-    events = cal.in_window(cal.parse(cal_payload), as_of)
+    week_events = cal.parse(cal_payload)
+    events = cal.in_window(week_events, as_of)
     has_actuals = cal.feed_has_actuals(events)
+
+    # What the cards show. Saturday and Sunday (Manila) switch to next
+    # week. That feed is fetched WITHOUT the cache fallback: replaying an
+    # old "next week" would show a week that has already happened.
+    display = Display(events=week_events, next_week=False)
+    if shows_next_week(now):
+        nxt = transport.fetch("calendar_next", SOURCE_URLS["calendar_next"],
+                              allow_cache=False)
+        sources["calendar_next"] = nxt.stamp
+        nxt_events = cal.parse(nxt)
+        display = Display(
+            events=nxt_events, next_week=True,
+            note="" if nxt_events else
+                 "Next week's calendar isn't published yet — event lists "
+                 "will fill in on a later run.")
 
     # Six publishers, one per currency, fetched in parallel. NZD has no
     # reachable publisher and is absent by design — see ingest/yields/.
@@ -116,7 +152,7 @@ def run(as_of: date, *, sample: bool) -> tuple[object, bool, str]:
     banner = " ".join(notices)
 
     board = build(as_of, cot_readings, events, yield_set, has_actuals, sources)
-    return board, not blocked, banner
+    return board, not blocked, banner, display
 
 
 def build(as_of, cot_readings, events, yield_set, has_actuals, sources):
@@ -216,14 +252,43 @@ def main() -> int:
     if args.diagnose:
         return diagnose()
 
-    as_of = datetime.now(timezone.utc).date()
-    board, live, banner = run(as_of, sample=args.sample)
+    now = datetime.now(timezone.utc)
+    if args.sample:
+        # The sample events sit in mid-October 2026; pin the clock there
+        # so the sample board shows a realistic mix of done and upcoming.
+        from .sample import SAMPLE_NOW
+        now = SAMPLE_NOW
+    as_of = now.date()
+    board, live, banner, display = run(as_of, sample=args.sample, now=now)
 
-    if not args.no_save and live:
-        # never archive sample data — see sample.py
-        BoardRepository(args.history_dir).save(board)
+    repo = BoardRepository(args.history_dir)
+    stories, weeks = {}, {}
+    for reading in board.readings:
+        lines = lines_for(reading.currency, display.events, now)
+        previous = None
+        pos = reading.component(ComponentKind.POSITIONING)
+        report = pos.inputs.get("report_date") if pos else None
+        if not args.sample and isinstance(report, str):
+            previous = repo.previous_positioning(
+                reading.currency, date.fromisoformat(report))
+        weeks[reading.currency] = lines
+        stories[reading.currency] = build_story(
+            reading, lines, previous, as_of, display.next_week)
 
-    view = viewmodel.build(board, live=live, banner=banner)
+    weekend = display.next_week
+    if not args.no_save and live and not weekend:
+        # Never archive sample data — see sample.py. Never archive the
+        # weekend rebuild either: nothing scored has changed since
+        # Friday, and a duplicate weekend board would put extra weight on
+        # Fridays when the bands are refitted against this archive.
+        repo.save(board)
+    elif weekend and live:
+        print("weekend build — board shown but not archived")
+
+    view = viewmodel.build(board, live=live, banner=banner,
+                           stories=stories, weeks=weeks,
+                           next_week=display.next_week,
+                           week_note=display.note)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(html.render(view), encoding="utf-8")
 

@@ -12,9 +12,15 @@ name: Daily macro board
 # Running at 00:30 UTC puts the UTC date and Manila's date on the same
 # calendar day, and Mon-Fri covers every FX trading day. Monday's run
 # still picks up Friday's COT release.
+#
+# Saturday 08:30 Manila is the weekend rebuild: the board switches its
+# event lists to NEXT week, so a weekend reader sees what is coming
+# rather than a week that has already finished. Nothing scored changes
+# at the weekend, so that build is published but not archived.
 on:
   schedule:
     - cron: "30 0 * * 1-5"
+    - cron: "30 0 * * 6"
   workflow_dispatch:          # lets you run it by hand from the Actions tab
 
 permissions:
@@ -47,6 +53,7 @@ jobs:
         run: |
           python -m unittest wagmacro.tests.test_model
           python -m unittest wagmacro.tests.test_yields
+          python -m unittest wagmacro.tests.test_explain
 
       - name: Build board
         run: python -m wagmacro.cli --out site/index.html --history-dir history

@@ -187,8 +187,17 @@ def score_rates(currency: Currency,
         value=_clamp(int(value)),
         reason=reason,
         confidence=confidence,
+        # The currency's own yield rides along for the plain-language
+        # card ("2-year yield 1.83% -> 1.94%"). Display only: none of
+        # these three feed the score above.
         inputs={"differential_pp": round(level, 3),
-                "change_bps": round(change, 1) if change is not None else None},
+                "change_bps": round(change, 1) if change is not None else None,
+                "yield_pct": round(yields.points[currency].yield_pct, 3),
+                "yield_prior_pct": (
+                    round(yields.points[currency].yield_pct_prior, 3)
+                    if yields.points[currency].yield_pct_prior is not None
+                    else None),
+                "yield_as_of": yields.points[currency].as_of.isoformat()},
     )
 
 

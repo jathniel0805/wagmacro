@@ -79,7 +79,8 @@ h1{font-size:clamp(22px,3.4vw,30px); font-weight:700; letter-spacing:-.015em;
        gap:9px; margin:22px 0 30px}
 .chip{background:var(--surface); border:1px solid var(--line); border-radius:7px;
       padding:12px 13px 11px; display:flex; flex-direction:column; gap:7px;
-      border-left:3px solid var(--flat)}
+      border-left:3px solid var(--flat); color:inherit; text-decoration:none}
+.chip:hover{border-color:var(--accent)}
 .chip.strong-bull{border-left-color:var(--bull)}
 .chip.bull{border-left-color:var(--bull-dim)}
 .chip.bear{border-left-color:var(--bear-dim)}
@@ -128,6 +129,80 @@ h1{font-size:clamp(22px,3.4vw,30px); font-weight:700; letter-spacing:-.015em;
 .note{padding:0 16px 14px; font-size:12.5px; color:var(--muted)}
 .note b{color:var(--faint); font-weight:600; letter-spacing:.06em; font-size:10.5px}
 
+/* ---- currency card: story ---- */
+.row{scroll-margin-top:12px}
+.row .country{color:var(--muted); font-size:13px}
+.bottom{padding:12px 16px 13px; font-size:14.5px; font-weight:500;
+        border-top:1px solid var(--line); text-wrap:pretty}
+.bottom b{font-size:10.5px; letter-spacing:.09em; color:var(--faint);
+          font-weight:600; margin-right:8px}
+.story{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+       grid-template-areas:"why week" "watch week";
+       grid-template-rows:auto 1fr;
+       gap:1px; background:var(--line); border-top:1px solid var(--line)}
+.story .a-why{grid-area:why} .story .a-week{grid-area:week}
+.story .a-watch{grid-area:watch}
+.story > div{background:var(--surface); padding:14px 16px 16px; min-width:0}
+.story > .a-watch{padding-top:4px}
+@media (max-width:760px){ .story > .a-watch{padding-top:14px} }
+.lab{font-size:10.5px; letter-spacing:.1em; color:var(--faint); font-weight:600;
+     margin:0 0 10px; display:flex; gap:10px; align-items:baseline}
+.lab .tz{margin-left:auto; letter-spacing:.04em; font-weight:500}
+.why{list-style:none; margin:0 0 18px; padding:0; display:flex;
+     flex-direction:column; gap:12px}
+.why li{min-width:0}
+.why .t{font-weight:600; font-size:13.5px; margin:0 0 2px}
+.why .d{color:var(--muted); font-size:12.5px; margin:0 0 2px}
+.why .e{font-size:12.5px; margin:0; color:var(--fg)}
+.why .e::before{content:"→ "; color:var(--accent)}
+.watch{list-style:none; margin:0; padding:0; display:flex; flex-direction:column;
+       gap:7px}
+.watch li{font-size:12.5px; padding-left:20px; position:relative; min-width:0}
+.watch li::before{content:"⚠"; position:absolute; left:0; top:0;
+                  color:var(--warn)}
+.events{list-style:none; margin:0; padding:0; display:flex; flex-direction:column;
+        gap:11px}
+.ev{min-width:0}
+.ev .top{display:flex; gap:9px; align-items:baseline; flex-wrap:wrap}
+.ev .dot{width:8px; height:8px; border-radius:50%; flex:none;
+         border:1.5px solid var(--warn); transform:translateY(-1px)}
+.ev.high .dot{background:var(--warn)}
+.ev .when{font-size:12px; color:var(--muted); min-width:72px}
+.ev .ttl{font-weight:600; font-size:13px; min-width:0}
+.ev .fig{font-size:11.5px; color:var(--faint); margin:2px 0 0 17px}
+.ev .imp{font-size:12px; margin:3px 0 0 17px; color:var(--muted)}
+.ev .imp .up{color:var(--bull); font-style:normal}
+.ev .imp .down{color:var(--bear); font-style:normal}
+.ev .st{font-size:11.5px; margin:2px 0 0 17px; color:var(--faint)}
+.ev.done .ttl,.ev.done .when{color:var(--faint)}
+.legend{font-size:11px; color:var(--faint); margin-top:12px; display:flex;
+        gap:14px; align-items:center}
+.legend i{display:inline-block; width:8px; height:8px; border-radius:50%;
+          border:1.5px solid var(--warn); margin-right:5px; font-style:normal}
+.legend i.f{background:var(--warn)}
+.empty{font-size:12.5px; color:var(--faint); margin:0}
+.weeknote{margin:0 0 14px; font-size:13px; color:var(--muted)}
+details.tech{border-top:1px solid var(--line)}
+details.tech > summary{cursor:pointer; padding:10px 16px; font-size:11px;
+        letter-spacing:.08em; color:var(--faint); font-weight:600;
+        list-style:none}
+details.tech > summary::-webkit-details-marker{display:none}
+details.tech > summary::before{content:"▸ "; }
+details.tech[open] > summary::before{content:"▾ "}
+details.tech > summary .sc{letter-spacing:.02em; font-weight:500;
+        margin-left:8px; color:var(--muted)}
+@media (max-width:760px){
+  .story{grid-template-columns:minmax(0,1fr);
+         grid-template-areas:"why" "week" "watch"}
+}
+@media (max-width:460px){
+  .strip{grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px}
+  .chip{padding:9px 9px 8px; gap:4px}
+  .chip .code{font-size:14px}
+  .chip .score{font-size:19px}
+  .chip .band{font-size:8.5px; letter-spacing:.05em}
+}
+
 /* ---- sources ---- */
 .sources{margin-top:34px; padding-top:18px; border-top:1px solid var(--line)}
 .sources h2{font-size:11px; letter-spacing:.1em; color:var(--muted);
@@ -153,16 +228,68 @@ def _dir_class(value: int) -> str:
 
 
 def _chip(c: CurrencyView) -> str:
+    # Each chip jumps to its card — on a phone that is seven cards down.
     return (
-        f'<div class="chip {c.band_class}">'
+        f'<a class="chip {c.band_class}" href="#{escape(c.code.lower())}">'
         f'<span class="code">{escape(c.code)}</span>'
         f'<span class="score mono">{escape(c.total_display)}</span>'
         f'<span class="band">{escape(c.band_label)}</span>'
-        f"</div>"
+        f"</a>"
     )
 
 
-def _row(c: CurrencyView) -> str:
+def _arrows(text: str) -> str:
+    """Escape, then colour the ▲ / ▼ so direction reads at a glance."""
+    out = escape(text)
+    out = out.replace("▲", '<em class="up">▲</em>')
+    return out.replace("▼", '<em class="down">▼</em>')
+
+
+def _why(c: CurrencyView) -> str:
+    if not c.why:
+        return ""
+    items = "".join(
+        f'<li><p class="t">{escape(w.title)}</p>'
+        f'<p class="d">{escape(w.detail)}</p>'
+        f'<p class="e">{escape(w.effect)}</p></li>'
+        for w in c.why
+    )
+    return f'<p class="lab">WHY</p><ul class="why">{items}</ul>'
+
+
+def _watch(c: CurrencyView) -> str:
+    if not c.watch:
+        return ""
+    items = "".join(f"<li>{escape(w)}</li>" for w in c.watch)
+    return (f'<p class="lab">WATCH BEFORE TRADING</p>'
+            f'<ul class="watch">{items}</ul>')
+
+
+def _events(c: CurrencyView, week_label: str) -> str:
+    head = (f'<p class="lab">{escape(week_label)}'
+            f'<span class="tz">Manila time</span></p>')
+    if not c.events:
+        return head + '<p class="empty">No high or medium impact releases.</p>'
+    items = []
+    for e in c.events:
+        body = (f'<div class="top"><span class="dot"></span>'
+                f'<span class="when mono">{escape(e.when)}</span>'
+                f'<span class="ttl">{escape(e.title)}</span></div>'
+                f'<div class="fig mono">{escape(e.figures)}</div>')
+        if e.done:
+            body += f'<div class="st">{escape(e.status)}</div>'
+        elif e.up and e.down:
+            body += (f'<div class="imp">{_arrows(e.up)}</div>'
+                     f'<div class="imp">{_arrows(e.down)}</div>')
+        items.append(f'<li class="ev {escape(e.impact)}'
+                     f'{" done" if e.done else ""}">{body}</li>')
+    legend = ('<div class="legend"><span><i class="f"></i>high</span>'
+              '<span><i></i>medium</span>'
+              '<span>▲▼ usual reaction, not a promise</span></div>')
+    return head + f'<ul class="events">{"".join(items)}</ul>' + legend
+
+
+def _row(c: CurrencyView, week_label: str = "THIS WEEK") -> str:
     flags = ""
     if c.derived:
         flags += '<span class="flag">DERIVED</span>'
@@ -184,17 +311,39 @@ def _row(c: CurrencyView) -> str:
     note = (f'<div class="note"><b>CONTEXT</b> &nbsp;{escape(c.note)}</div>'
             if c.note else "")
 
+    # The plain-language story leads; the component scores that produce
+    # it sit underneath, folded away but one tap from being checked.
+    scores = " · ".join(f"{cm.label} {cm.display}" for cm in c.components)
+    story = ""
+    if c.bottom_line:
+        story = (
+            f'<div class="bottom"><b>BOTTOM LINE</b>{escape(c.bottom_line)}</div>'
+            f'<div class="story">'
+            f'<div class="a-why">{_why(c)}</div>'
+            f'<div class="a-week">{_events(c, week_label)}</div>'
+            f'<div class="a-watch">{_watch(c)}</div>'
+            f'</div>'
+        )
+        detail = (f'<details class="tech"><summary>SCORE DETAIL'
+                  f'<span class="sc mono">{escape(scores)}</span></summary>'
+                  f'<div class="components">{components}</div>{note}</details>')
+    else:
+        detail = f'<div class="components">{components}</div>{note}'
+
+    country = (f'<span class="country">{escape(c.country)}</span>'
+               if c.country else "")
+
     return (
-        f'<section class="row">'
+        f'<section class="row" id="{escape(c.code.lower())}">'
         f'<div class="head">'
         f'<span class="code">{escape(c.code)}</span>'
+        f"{country}"
         f'<span class="pill {c.band_class}">{escape(c.band_label)}</span>'
         f"{flags}"
         f'<span class="total mono {_dir_class(c.total)}">{escape(c.total_display)}</span>'
         f"</div>"
         f'<div class="gauge"><u></u><i style="left:{c.bar_pct:.1f}%"></i></div>'
-        f'<div class="components">{components}</div>'
-        f"{note}"
+        f"{story}{detail}"
         f"</section>"
     )
 
@@ -223,11 +372,11 @@ def render(view: BoardView) -> str:
   <header>
     <div>
       <h1>FX Macro Bias Board</h1>
-      <p class="sub">Rates &middot; Positioning &middot; Calendar &mdash; scored &minus;9 to &plus;9</p>
+      <p class="sub">Bias, news and the reasons behind them &mdash; scored &minus;9 to &plus;9</p>
     </div>
     <div class="meta">
       <span><b>As of</b> {escape(view.as_of)}</span>
-      <span><b>Built</b> {escape(view.generated_at)}</span>
+      <span><b>Updated</b> {escape(view.updated_manila)} Manila</span>
       <span><b>Method</b> v{escape(view.methodology_version)}</span>
     </div>
   </header>
@@ -236,7 +385,8 @@ def render(view: BoardView) -> str:
 
   <div class="strip">{"".join(_chip(c) for c in view.currencies)}</div>
 
-  {"".join(_row(c) for c in view.currencies)}
+  {f'<p class="weeknote">{escape(view.week_note)}</p>' if view.week_note else ""}
+  {"".join(_row(c, view.week_label) for c in view.currencies)}
 
   <div class="sources">
     <h2>DATA PROVENANCE</h2>
@@ -252,6 +402,11 @@ def render(view: BoardView) -> str:
       <p>A component with no data scores zero and says so rather than
          reading as a neutral market. Context lines are judgement and never
          enter the total.</p>
+      <p>The written explanations are built from the same numbers as the
+         scores, never from outside commentary. Event reactions (&#9650;&#9660;)
+         show how a currency usually responds to a release &mdash; markets
+         do not always follow the textbook. A bias reading is a model, not
+         a forecast.</p>
     </div>
   </div>
 </div>

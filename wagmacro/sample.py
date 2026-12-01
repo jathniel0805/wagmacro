@@ -16,7 +16,7 @@ spread of bands rather than seven identical cells.
 
 from __future__ import annotations
 
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 
 from .core.types import Currency
 from .ingest.calendar import EventReading
@@ -24,6 +24,10 @@ from .ingest.cot import CotReading
 from .ingest.yields import from_manual
 
 _AS_OF = date(2026, 10, 13)
+
+#: The clock the sample board pretends it is: Tuesday 13 Oct, 08:30 in
+#: Manila — the time the real board builds.
+SAMPLE_NOW = datetime(2026, 10, 13, 0, 30, tzinfo=timezone.utc)
 
 _COT = {
     Currency.EUR: CotReading(Currency.EUR, _AS_OF, 742_000, 198_000, 151_000),

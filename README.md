@@ -32,8 +32,9 @@ wagmacro/
   ingest/    transport, cot, calendar, yields — fetch and parse, never score
   model/     scorers + aggregate — pure functions, no I/O
   store/     JSON archive of each day's board
+  explain/   plain-language cards: why, this week's events, what to watch
   render/    viewmodel -> html; the view model holds every decision
-  tests/     38 tests over the model layer
+  tests/     model, yield adapters and the plain-language layer
 tools/       one-off investigation scripts
 history/     one JSON file per day, committed by the daily workflow
 ```
@@ -42,6 +43,27 @@ The seam that matters: `model/` is pure functions over parsed readings.
 Sources, storage and presentation can each be replaced without touching
 the scoring logic. That is what makes a subscription version a change of
 deployment rather than a rewrite.
+
+## The currency cards
+
+Each currency gets a card that reads top to bottom:
+
+* **Bottom line** — the bias in one sentence.
+* **Why** — rates, hedge-fund positioning and the week's calendar, each
+  as cause → effect in plain words. Every sentence is built from the
+  same numbers as the score; nothing is written from outside commentary.
+* **This week** — high and medium impact releases in Manila time, with
+  the usual reaction to an above- or below-forecast print. From Saturday
+  the board shows **next week** instead.
+* **Watch before trading** — rate decisions, high-impact releases, what
+  could break the bias, conflicting signals, crowded positioning and
+  stale or missing data.
+* **Score detail** — the three component scores, folded away.
+
+The event reactions come from a reviewed table in `explain/guide.py`.
+It must agree with the scorer's direction table; a test enforces that.
+An event the table does not recognise gets no reaction line rather than
+a guessed one.
 
 ## Running it
 

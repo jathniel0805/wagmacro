@@ -47,6 +47,11 @@ class EventReading:
     forecast: float | None
     previous: float | None
     actual: float | None = None      # hook for a future feed that has it
+    #: The feed's own text, kept for display. "2.4%" and "-12.4B" carry
+    #: units the parsed floats drop, and a reader needs those.
+    forecast_text: str = ""
+    previous_text: str = ""
+    actual_text: str = ""
 
     @property
     def higher_is_bullish(self) -> bool | None:
@@ -108,6 +113,10 @@ def _parse_number(raw: str | None) -> float | None:
     return value
 
 
+def _text(raw: object) -> str:
+    return "" if raw is None else str(raw).strip()
+
+
 def parse(payload: RawPayload,
           tracked: tuple[Currency, ...] | None = None) -> list[EventReading]:
     """Parse the feed into typed events for the tracked currencies."""
@@ -153,6 +162,9 @@ def parse(payload: RawPayload,
             forecast=_parse_number(item.get("forecast")),
             previous=_parse_number(item.get("previous")),
             actual=_parse_number(item.get("actual")),
+            forecast_text=_text(item.get("forecast")),
+            previous_text=_text(item.get("previous")),
+            actual_text=_text(item.get("actual")),
         ))
 
     return out

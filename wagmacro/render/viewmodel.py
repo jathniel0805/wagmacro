@@ -9,10 +9,13 @@ colour class and ordering is made here, where it can be tested.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Sequence
+from typing import Mapping, Sequence
 
-from ..core.types import (Band, Board, ComponentKind, Confidence,
+from ..core.types import (Band, Board, ComponentKind, Confidence, Currency,
                           CurrencyReading)
+from ..explain.guide import NAME
+from ..explain.story import Story
+from ..explain.week import EventLine, to_manila
 
 BAND_LABEL = {
     Band.STRONG_BULL: "STRONG BULL",
@@ -54,6 +57,25 @@ class ComponentView:
 
 
 @dataclass(frozen=True, slots=True)
+class WhyView:
+    title: str
+    detail: str
+    effect: str
+
+
+@dataclass(frozen=True, slots=True)
+class EventView:
+    when: str
+    title: str
+    impact: str           # "high" | "medium" — also the CSS class
+    figures: str          # "fcst 2.4%  ·  prev 2.5%  ·  act —"
+    done: bool
+    status: str           # shown instead of the impact lines once released
+    up: str | None
+    down: str | None
+
+
+@dataclass(frozen=True, slots=True)
 class CurrencyView:
     code: str
     total: int
@@ -65,6 +87,11 @@ class CurrencyView:
     components: tuple[ComponentView, ...]
     degraded: bool
     bar_pct: float          # 0..100, where the total sits on the -9..+9 scale
+    country: str = ""
+    bottom_line: str = ""
+    why: tuple[WhyView, ...] = ()
+    events: tuple[EventView, ...] = ()
+    watch: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -85,6 +112,9 @@ class BoardView:
     sources: tuple[SourceView, ...]
     live: bool
     banner: str
+    updated_manila: str = ""
+    week_label: str = "THIS WEEK"
+    week_note: str = ""
 
 
 def _component_view(reading: CurrencyReading, kind: ComponentKind) -> ComponentView:
@@ -106,7 +136,45 @@ def _component_view(reading: CurrencyReading, kind: ComponentKind) -> ComponentV
     )
 
 
-def build(board: Board, *, live: bool, banner: str = "") -> BoardView:
+def _event_view(line: EventLine) -> EventView:
+    figures = (f"fcst {line.forecast}  ·  prev {line.previous}  ·  "
+               f"act {line.actual}")
+    if line.done:
+        status = ("Released"
+                  if line.actual != "—" else
+                  "Released — result not in our feed yet")
+    else:
+        status = ""
+    return EventView(
+        when=line.when_label, title=line.title, impact=line.impact,
+        figures=figures, done=line.done, status=status,
+        up=None if line.done else line.impact_up,
+        down=None if line.done else line.impact_down,
+    )
+
+
+def build(board: Board, *, live: bool, banner: str = "",
+          stories: Mapping[Currency, Story] | None = None,
+          weeks: Mapping[Currency, tuple[EventLine, ...]] | None = None,
+          next_week: bool = False,
+          week_note: str = "") -> BoardView:
+    stories = stories or {}
+    weeks = weeks or {}
+
+    def story_fields(r: CurrencyReading) -> dict:
+        story = stories.get(r.currency)
+        lines = weeks.get(r.currency, ())
+        if story is None:
+            return {"country": NAME[r.currency]}
+        return {
+            "country": NAME[r.currency],
+            "bottom_line": story.bottom_line,
+            "why": tuple(WhyView(w.title, w.detail, w.effect)
+                         for w in story.why),
+            "events": tuple(_event_view(ln) for ln in lines),
+            "watch": story.watch,
+        }
+
     currencies = tuple(
         CurrencyView(
             code=r.currency.value,
@@ -123,6 +191,7 @@ def build(board: Board, *, live: bool, banner: str = "") -> BoardView:
             ),
             degraded=r.weakest_link is not Confidence.OK,
             bar_pct=max(0.0, min(100.0, (r.total + 9) / 18 * 100)),
+            **story_fields(r),
         )
         for r in board.ranked()
     )
@@ -146,4 +215,7 @@ def build(board: Board, *, live: bool, banner: str = "") -> BoardView:
         sources=sources,
         live=live,
         banner=banner,
+        updated_manila=to_manila(board.generated_at).strftime("%a %d %b, %H:%M"),
+        week_label="NEXT WEEK" if next_week else "THIS WEEK",
+        week_note=week_note,
     )
