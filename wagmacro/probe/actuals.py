@@ -23,6 +23,20 @@ The forecasts of each matched pair are printed side by side. Two feeds
 disagreeing on the forecast for the same release would mean the match
 is wrong, or one feed is — either way, worth knowing before trusting it.
 
+V2 (after the first run on 1 Dec 2026). The first run found:
+  * The default reply stops at exactly 200 events — Monday to Wednesday
+    morning — so late-week releases never arrived. V2 asks for our
+    countries only, one day at a time, after testing which date format
+    the API honours.
+  * Matching by currency alone paired the EUROZONE CPI with ITALY's,
+    released the same minute. V2 matches by country too: ForexFactory
+    names national releases ("German Prelim CPI"), everything else in
+    EUR is the eurozone.
+  * biquote's forecasts are not the market consensus (eurozone CPI:
+    biquote 3.6%, consensus and ForexFactory 3.8%). Only the ACTUAL is
+    wanted from it, so v2 ends with a check-list of released actuals to
+    verify against the official publishers by hand.
+
 Run:  python -m wagmacro.probe.actuals
 It always exits 0: a failed probe is a finding, not a broken build.
 """
@@ -54,6 +68,24 @@ MATCH_WINDOW = timedelta(minutes=2)
 GRACE = timedelta(minutes=30)
 
 OURS = {c.value for c in Currency.all()}
+
+#: The countries whose releases move our seven currencies. EUR needs the
+#: big four members as well as the eurozone itself.
+COUNTRIES = "US,EU,DE,FR,IT,ES,GB,JP,AU,CA,NZ"
+
+HOME = {Currency.USD: "US", Currency.EUR: "EU", Currency.GBP: "GB",
+        Currency.JPY: "JP", Currency.AUD: "AU", Currency.CAD: "CA",
+        Currency.NZD: "NZ"}
+#: ForexFactory names a national euro-area release by its country.
+EU_MEMBER = {"german": "DE", "french": "FR", "italian": "IT", "spanish": "ES"}
+
+
+def ff_country(e: cal.EventReading) -> str:
+    """The country a ForexFactory event belongs to, biquote-style."""
+    if e.currency is Currency.EUR:
+        first = e.title.split(" ", 1)[0].lower()
+        return EU_MEMBER.get(first, "EU")
+    return HOME[e.currency]
 
 
 # --------------------------------------------------------------------------
@@ -151,8 +183,12 @@ class Match:
 
 
 def match(ff_events: list[cal.EventReading], bq_events: list[dict]) -> list[Match]:
-    """Pair each FF event with the biquote event of the same currency and
-    minute; among several, the closest name. A biquote event is used once."""
+    """Pair each FF event with the biquote event of the same COUNTRY and
+    minute; among several, the closest name. A biquote event is used once.
+
+    Country, not just currency: the eurozone and Italy both publish CPI
+    at 10:00 UTC on flash day, and currency alone cannot tell them apart.
+    An event without a countryCode falls back to its currency."""
     pool: list[tuple[datetime, dict]] = []
     for e in bq_events:
         when = parse_time(e.get("time"))
@@ -162,9 +198,16 @@ def match(ff_events: list[cal.EventReading], bq_events: list[dict]) -> list[Matc
     out: list[Match] = []
     for f in sorted(ff_events, key=lambda x: x.when):
         fw = f.when if f.when.tzinfo else f.when.replace(tzinfo=timezone.utc)
+        want = ff_country(f)
+
+        def same_place(e: dict) -> bool:
+            cc = str(e.get("countryCode") or "").upper()
+            if cc:
+                return cc == want
+            return str(e.get("currency", "")).upper() == f.currency.value
+
         near = [(i, e) for i, (w, e) in enumerate(pool)
-                if i not in used
-                and str(e.get("currency", "")).upper() == f.currency.value
+                if i not in used and same_place(e)
                 and abs(w - fw) <= MATCH_WINDOW]
         if not near:
             out.append(Match(f, None, 0, 0.0))
@@ -189,6 +232,89 @@ def has_figures(e: cal.EventReading) -> bool:
     """Speeches, statements and minutes have no number, so no actual can
     ever exist for them — they must not count against a source."""
     return bool(e.forecast_text or e.previous_text)
+
+
+# --------------------------------------------------------------------------
+# Gathering past the 200-event cap
+# --------------------------------------------------------------------------
+
+def _within(lst: list[dict], start: datetime, end: datetime) -> bool:
+    times = [parse_time(e.get("time")) for e in lst]
+    times = [t for t in times if t is not None]
+    return bool(times) and all(start <= t < end for t in times)
+
+
+def _date_params(fmt: str, start: datetime, end: datetime) -> str:
+    if fmt == "date":
+        return f"from={start:%Y-%m-%d}&to={end:%Y-%m-%d}"
+    if fmt == "iso":
+        return (f"from={start:%Y-%m-%dT%H:%M:%SZ}"
+                f"&to={end:%Y-%m-%dT%H:%M:%SZ}")
+    return f"from={int(start.timestamp())}&to={int(end.timestamp())}"
+
+
+PAGING_OK = {"value": False}
+
+
+def gather(now: datetime, fallback: list[dict]) -> list[dict]:
+    """Our countries, one day per request, across this whole week.
+
+    The date format is not documented, so three are tried on tomorrow's
+    window first and the first one the API visibly honours — every event
+    returned falls inside the asked-for day — is used. If none is
+    honoured, the countries filter alone is used and the report says so.
+    """
+    print("\n1b. PAGING — getting past the 200-event cap")
+    probe = get(f"{BASE}?limit=1000")
+    lst = as_list(probe)
+    print(f"   ?limit=1000 → {len(lst) if lst is not None else 'not a list'}"
+          f" events (more than 200 means a limit parameter exists)")
+
+    today = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    day1, day2 = today + timedelta(days=1), today + timedelta(days=2)
+    chosen = None
+    for fmt in ("date", "iso", "unix"):
+        url = f"{BASE}?countries={COUNTRIES}&{_date_params(fmt, day1, day2)}"
+        got = get(url)
+        lst = as_list(got)
+        ok = lst is not None and _within(lst, day1 - timedelta(minutes=1),
+                                         day2 + timedelta(hours=24))
+        print(f"   date format {fmt:5} → status {got.status}, "
+              f"{len(lst) if lst is not None else 'not a list'} events, "
+              f"{'HONOURED' if ok else 'not honoured'}")
+        if ok and chosen is None:
+            chosen = fmt
+
+    if chosen is None:
+        url = f"{BASE}?countries={COUNTRIES}"
+        lst = as_list(get(url)) or []
+        print(f"   no date format honoured — countries filter only: "
+              f"{len(lst)} events{' (STILL CAPPED)' if len(lst) == 200 else ''}")
+        PAGING_OK["value"] = len(lst) < 200
+        return lst or fallback
+
+    # Monday of this week (UTC) back two days, through Saturday.
+    monday = today - timedelta(days=today.weekday())
+    start, stop = monday - timedelta(days=2), monday + timedelta(days=6)
+    merged: dict[str, dict] = {}
+    capped = False
+    day = start
+    print(f"   using '{chosen}', one day at a time, "
+          f"{start:%a %d %b} → {stop - timedelta(days=1):%a %d %b}:")
+    while day < stop:
+        nxt = day + timedelta(days=1)
+        lst = as_list(get(f"{BASE}?countries={COUNTRIES}&"
+                          f"{_date_params(chosen, day, nxt)}")) or []
+        capped |= len(lst) >= 200
+        for e in lst:
+            key = str(e.get("id") or f"{e.get('eventId')}@{e.get('time')}")
+            merged[key] = e
+        print(f"     {day:%a %d %b}: {len(lst):>3}"
+              f"{'  CAPPED' if len(lst) >= 200 else ''}")
+        day = nxt
+    print(f"   {len(merged)} distinct events gathered")
+    PAGING_OK["value"] = not capped
+    return list(merged.values())
 
 
 # --------------------------------------------------------------------------
@@ -226,23 +352,23 @@ def report(now: datetime) -> None:
             print(f"   window {min(times):%a %d %b %H:%M} → "
                   f"{max(times):%a %d %b %H:%M} UTC")
 
-    for extra in (f"{BASE}/countries",
-                  f"{BASE}?countries=US,EU,GB,JP,AU,CA,NZ&importance=high"):
-        f = get(extra)
-        lst = as_list(f)
-        print(f"   GET {extra.replace(BASE, '…')}  → status {f.status}, "
-              f"{len(lst) if lst is not None else 'not a list'}"
-              f"{'' if lst is not None else ' — ' + f.body[:120].decode('utf-8', 'replace')}")
+    if len(events) == 200:
+        print("   exactly 200 — the reply is capped; see section 1b")
+
+    # 1b. PAGING -------------------------------------------------------------
+    events = gather(now, events)
 
     # 2. COVERAGE -----------------------------------------------------------
-    print("\n2. COVERAGE — high / medium events per currency in biquote's window")
+    print("\n2. COVERAGE — high / medium DATA releases per currency "
+          "(speeches excluded: they never have an actual)")
     by_cur: dict[str, list[dict]] = {}
     for e in events:
         by_cur.setdefault(str(e.get("currency", "")).upper(), []).append(e)
     print(f"   {'':5}{'high':>6}{'medium':>8}{'released':>10}{'with actual':>13}")
     total_rel = total_act = 0
     for cur in sorted(OURS):
-        evs = [e for e in by_cur.get(cur, []) if importance(e) in ("high", "medium")]
+        evs = [e for e in by_cur.get(cur, []) if importance(e) in ("high", "medium")
+               and str(e.get("type", "")).lower() != "event"]
         rel = [e for e in evs if (parse_time(e.get("time")) or now) <= now - GRACE]
         act = [e for e in rel if has_actual(e)]
         total_rel += len(rel)
@@ -261,12 +387,13 @@ def report(now: datetime) -> None:
         print("   nothing released yet in the window")
     missing = [e for cur in OURS for e in by_cur.get(cur, [])
                if importance(e) in ("high", "medium")
+               and str(e.get("type", "")).lower() != "event"
                and (parse_time(e.get("time")) or now) <= now - GRACE
                and not has_actual(e)]
     for e in sorted(missing, key=lambda e: str(e.get("time")))[:15]:
         t = parse_time(e.get("time"))
         age = (now - t).total_seconds() / 3600 if t else 0
-        print(f"   still empty: {e.get('currency')} {e.get('name')}  "
+        print(f"   still empty: {e.get('countryCode')} {e.get('name')}  "
               f"({age:.0f}h after release)")
 
     # 4. MATCHING -----------------------------------------------------------
@@ -293,21 +420,32 @@ def report(now: datetime) -> None:
     print(f"   {shared} shared a minute with another release; "
           f"{len(weak)} matched on a weak name score (<0.25) — check below")
 
-    print("\n   when (UTC)   cur  ForexFactory title           → biquote name"
-          "                     ff fcst | bq fcst | bq actual")
+    print("\n   when (UTC)  where  ForexFactory title           → where biquote name"
+          "                ff fcst | bq fcst | bq actual")
     for m in pairs:
         w = m.ff.when if m.ff.when.tzinfo else m.ff.when.replace(tzinfo=timezone.utc)
         w = w.astimezone(timezone.utc)
         if m.bq is None:
-            print(f"   {w:%a %H:%M}  {m.ff.currency.value}  {m.ff.title[:28]:28} "
+            print(f"   {w:%a %H:%M}  {ff_country(m.ff):5}  {m.ff.title[:28]:28} "
                   f"→ (NO MATCH)")
             continue
         flag = " ?" if m.score < 0.25 else ""
-        print(f"   {w:%a %H:%M}  {m.ff.currency.value}  {m.ff.title[:28]:28} "
-              f"→ {str(m.bq.get('name', ''))[:32]:32}{flag} "
+        print(f"   {w:%a %H:%M}  {ff_country(m.ff):5}  {m.ff.title[:28]:28} "
+              f"→ {str(m.bq.get('countryCode') or '?'):5} "
+              f"{str(m.bq.get('name', ''))[:26]:26}{flag} "
               f"{m.ff.forecast_text or '—':>7} | "
               f"{str(m.bq.get('forecast')) if m.bq.get('forecast') is not None else '—':>7} | "
               f"{str(m.bq.get('actual')) if has_actual(m.bq) else '—'}")
+
+    # 4b. CHECK LIST — every released actual, to verify by hand -------------
+    print("\n4b. CHECK LIST — released and matched: biquote's actual beside "
+          "ForexFactory's forecast and previous")
+    for m in rel_with:
+        print(f"   {ff_country(m.ff):3} {m.ff.title[:36]:36} actual "
+              f"{m.bq.get('actual')!s:>8}   (ff fcst {m.ff.forecast_text or '—'}, "
+              f"prev {m.ff.previous_text or '—'})  {m.bq.get('unit') or ''}")
+    if not rel_with:
+        print("   none yet")
 
     # 5. HISTORY (for validating the calendar score later) -------------------
     print("\n5. HISTORY — one series' past prints, for later back-testing")
@@ -341,6 +479,7 @@ def report(now: datetime) -> None:
     ok_act = total_rel == 0 or total_act / total_rel >= 0.8
     ok_match = len(data) == 0 or len(data_matched) / len(data) >= 0.8
     print(f"REACH {'PASS' if ok_reach else 'FAIL'}  ·  "
+          f"PAGING {'PASS' if PAGING_OK['value'] else 'CHECK'}  ·  "
           f"COVERAGE {'PASS' if ok_cov else 'FAIL'}  ·  "
           f"ACTUALS {'PASS' if ok_act else 'CHECK'}  ·  "
           f"MATCHING {'PASS' if ok_match else 'CHECK'}")

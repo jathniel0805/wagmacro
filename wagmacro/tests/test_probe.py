@@ -13,8 +13,8 @@ from datetime import datetime, timedelta, timezone
 
 from wagmacro.core.types import Currency
 from wagmacro.ingest.calendar import EventReading
-from wagmacro.probe.actuals import (Fetched, as_list, has_actual, match,
-                                    parse_time, similarity, tokens)
+from wagmacro.probe.actuals import (Fetched, as_list, ff_country, has_actual,
+                                    match, parse_time, similarity, tokens)
 
 ET = timezone(timedelta(hours=-5))
 
@@ -23,9 +23,12 @@ def ff(cur, title, when, impact=3):
     return EventReading(cur, title, when, impact, None, None)
 
 
-def bq(cur, name, iso, actual=None, forecast=None):
-    return {"currency": cur, "name": name, "time": iso,
-            "actual": actual, "forecast": forecast, "importance": "high"}
+def bq(cur, name, iso, actual=None, forecast=None, cc=None):
+    e = {"currency": cur, "name": name, "time": iso,
+         "actual": actual, "forecast": forecast, "importance": "high"}
+    if cc:
+        e["countryCode"] = cc
+    return e
 
 
 class Names(unittest.TestCase):
@@ -75,6 +78,34 @@ class Matching(unittest.TestCase):
         bqs = [bq("USD", "CPI MoM", "2026-12-10T13:30:00Z")]
         got = [m.bq for m in match(ffs, bqs)]
         self.assertEqual(sum(g is not None for g in got), 1)
+
+
+class Countries(unittest.TestCase):
+
+    def test_ff_country(self):
+        t = datetime(2026, 12, 1, 10, 0, tzinfo=timezone.utc)
+        self.assertEqual(ff_country(ff(Currency.EUR, "CPI Flash Estimate y/y", t)), "EU")
+        self.assertEqual(ff_country(ff(Currency.EUR, "German Prelim CPI m/m", t)), "DE")
+        self.assertEqual(ff_country(ff(Currency.EUR, "Italian Prelim CPI m/m", t)), "IT")
+        self.assertEqual(ff_country(ff(Currency.USD, "CPI y/y", t)), "US")
+
+    def test_eurozone_cpi_not_paired_with_italy(self):
+        # 1 Dec 2026: both published at 10:00 UTC. v1 paired them wrongly.
+        t = datetime(2026, 12, 1, 10, 0, tzinfo=timezone.utc)
+        ffs = [ff(Currency.EUR, "CPI Flash Estimate y/y", t),
+               ff(Currency.EUR, "Italian Prelim CPI y/y", t)]
+        bqs = [bq("EUR", "CPI y/y", "2026-12-01T10:00:00Z", 1.9, cc="IT"),
+               bq("EUR", "CPI y/y", "2026-12-01T10:00:00Z", 3.7, cc="EU")]
+        got = {m.ff.title: (m.bq["countryCode"], m.bq["actual"])
+               for m in match(ffs, bqs)}
+        self.assertEqual(got["CPI Flash Estimate y/y"], ("EU", 3.7))
+        self.assertEqual(got["Italian Prelim CPI y/y"], ("IT", 1.9))
+
+    def test_wrong_country_is_no_match(self):
+        t = datetime(2026, 12, 1, 10, 0, tzinfo=timezone.utc)
+        m = match([ff(Currency.EUR, "CPI Flash Estimate y/y", t)],
+                  [bq("EUR", "CPI y/y", "2026-12-01T10:00:00Z", 1.9, cc="IT")])
+        self.assertIsNone(m[0].bq)
 
 
 class Parsing(unittest.TestCase):
