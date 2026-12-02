@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-03",
-  "generated_at": "2026-12-02T18:36:21.443542+00:00",
+  "generated_at": "2026-12-02T22:03:10.321571+00:00",
   "methodology_version": "1.0.0",
   "readings": [
     {
@@ -13,11 +13,11 @@
         {
           "kind": "rates",
           "value": -1,
-          "reason": "2y differential +1.02pp vs peers, narrowing 47bp over 20 days.",
+          "reason": "2y differential +1.01pp vs peers, narrowing 46bp over 20 days.",
           "confidence": "ok",
           "inputs": {
-            "differential_pp": 1.019,
-            "change_bps": -46.7,
+            "differential_pp": 1.015,
+            "change_bps": -46.5,
             "yield_pct": 4.586,
             "yield_prior_pct": 4.951,
             "yield_as_of": "2026-11-25"
@@ -59,8 +59,8 @@
           "reason": "2y differential -0.42pp vs peers, widening 13bp over 20 days.",
           "confidence": "ok",
           "inputs": {
-            "differential_pp": -0.416,
-            "change_bps": 12.7,
+            "differential_pp": -0.42,
+            "change_bps": 12.9,
             "yield_pct": 3.39,
             "yield_prior_pct": 3.26,
             "yield_as_of": "2026-12-01"
@@ -99,11 +99,11 @@
         {
           "kind": "rates",
           "value": 0,
-          "reason": "2y differential -0.80pp vs peers, widening 7bp over 20 days.",
+          "reason": "2y differential -0.80pp vs peers, widening 8bp over 20 days.",
           "confidence": "ok",
           "inputs": {
-            "differential_pp": -0.796,
-            "change_bps": 7.5,
+            "differential_pp": -0.8,
+            "change_bps": 7.7,
             "yield_pct": 3.073,
             "yield_prior_pct": 2.987,
             "yield_as_of": "2026-12-01"
@@ -142,11 +142,11 @@
         {
           "kind": "rates",
           "value": 1,
-          "reason": "2y differential +1.18pp vs peers, widening 6bp over 20 days.",
+          "reason": "2y differential +1.18pp vs peers, widening 7bp over 20 days.",
           "confidence": "ok",
           "inputs": {
-            "differential_pp": 1.182,
-            "change_bps": 6.5,
+            "differential_pp": 1.178,
+            "change_bps": 6.7,
             "yield_pct": 4.722,
             "yield_prior_pct": 4.644,
             "yield_as_of": "2026-12-01"
@@ -183,11 +183,11 @@
         {
           "kind": "rates",
           "value": -2,
-          "reason": "2y differential -2.31pp vs peers, narrowing 11bp over 20 days.",
+          "reason": "2y differential -2.32pp vs peers, narrowing 10bp over 20 days.",
           "confidence": "ok",
           "inputs": {
-            "differential_pp": -2.312,
-            "change_bps": -10.7,
+            "differential_pp": -2.316,
+            "change_bps": -10.5,
             "yield_pct": 1.81,
             "yield_prior_pct": 1.875,
             "yield_as_of": "2026-12-01"
@@ -252,22 +252,22 @@
     },
     {
       "currency": "USD",
-      "total": 2,
+      "total": 1,
       "band": "neutral",
       "derived": true,
       "note": "",
       "components": [
         {
           "kind": "rates",
-          "value": 3,
-          "reason": "2y differential +1.32pp vs peers, widening 31bp over 20 days.",
+          "value": 2,
+          "reason": "2y differential +1.34pp vs peers, widening 30bp over 20 days.",
           "confidence": "ok",
           "inputs": {
-            "differential_pp": 1.324,
-            "change_bps": 30.7,
-            "yield_pct": 4.84,
-            "yield_prior_pct": 4.56,
-            "yield_as_of": "2026-12-01"
+            "differential_pp": 1.344,
+            "change_bps": 29.7,
+            "yield_pct": 4.86,
+            "yield_prior_pct": 4.59,
+            "yield_as_of": "2026-12-02"
           }
         },
         {
@@ -297,7 +297,7 @@
   "sources": {
     "cot": {
       "url": "https://www.cftc.gov/dea/newcot/FinFutWk.txt",
-      "retrieved_at": "2026-12-02T18:36:13.719697+00:00",
+      "retrieved_at": "2026-12-02T22:03:01.602922+00:00",
       "data_dated": null,
       "transport": "http",
       "ok": true,
@@ -305,7 +305,7 @@
     },
     "calendar": {
       "url": "https://nfs.faireconomy.media/ff_calendar_thisweek.json",
-      "retrieved_at": "2026-12-02T18:36:13.823900+00:00",
+      "retrieved_at": "2026-12-02T22:03:01.738469+00:00",
       "data_dated": null,
       "transport": "http",
       "ok": true,
@@ -313,7 +313,7 @@
     },
     "actuals": {
       "url": "https://biquote.io/api/calendar",
-      "retrieved_at": "2026-12-02T18:36:13.594594+00:00",
+      "retrieved_at": "2026-12-02T22:03:01.529476+00:00",
       "data_dated": "2026-12-02",
       "transport": "http",
       "ok": true,
@@ -321,8 +321,8 @@
     },
     "yields": {
       "url": "https://github.com/jathniel0805/wagmacro/tree/main/wagmacro/ingest/yields",
-      "retrieved_at": "2026-12-02T18:36:21.443147+00:00",
-      "data_dated": "2026-12-01",
+      "retrieved_at": "2026-12-02T22:03:10.321198+00:00",
+      "data_dated": "2026-12-02",
       "transport": "http",
       "ok": true,
       "detail": "2y from AUD, CAD, EUR, GBP, JPY, USD"
