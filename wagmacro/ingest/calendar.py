@@ -52,6 +52,9 @@ class EventReading:
     forecast_text: str = ""
     previous_text: str = ""
     actual_text: str = ""
+    #: True when `actual` came from the unofficial actuals feed rather
+    #: than this calendar. Display only — see ingest/actuals.py.
+    actual_unofficial: bool = False
 
     @property
     def higher_is_bullish(self) -> bool | None:

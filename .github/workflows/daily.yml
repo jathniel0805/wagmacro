@@ -21,6 +21,13 @@ name: Daily macro board
 #
 #     Sat 07:47 Manila               47 23 * * 5     (Fri UTC)
 #     Sat 10:17 Manila, backup       17 2  * * 6
+#
+# HOURLY REFRESH, 15:17 to 04:17 Manila, Mon-Fri    17 7-20 * * 1-5
+#
+# Most big releases land in the Manila afternoon and night — Europe 15:00
+# to 18:00, the US 21:30. The refresh rebuilds the page so released events
+# show their result and verdict within the hour. It passes --no-save:
+# nothing is archived, so the history stays one board per morning.
 on:
   schedule:
     - cron: "47 23 * * 0-4"
@@ -28,6 +35,7 @@ on:
     - cron: "17 2 * * 1-5"
     - cron: "47 23 * * 5"
     - cron: "17 2 * * 6"
+    - cron: "17 7-20 * * 1-5"
   workflow_dispatch:          # lets you run it by hand from the Actions tab
 
 permissions:
@@ -46,11 +54,13 @@ jobs:
       # ref: main, not the commit the schedule fired on. With three runs
       # a morning, a later run must start from the board an earlier one
       # already committed, or its push is rejected.
-      - uses: actions/checkout@v4
+      # Versions chosen as the first release of each action that runs on
+      # Node.js 24 (GitHub is retiring Node 20). Checked 2 Dec 2026.
+      - uses: actions/checkout@v5
         with:
           ref: main
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -67,9 +77,13 @@ jobs:
           python -m unittest wagmacro.tests.test_yields
           python -m unittest wagmacro.tests.test_explain
           python -m unittest wagmacro.tests.test_probe
+          python -m unittest wagmacro.tests.test_actuals
 
+      # The hourly refresh must not archive: see the schedule notes above.
       - name: Build board
-        run: python -m wagmacro.cli --out site/index.html --history-dir history
+        run: >-
+          python -m wagmacro.cli --out site/index.html --history-dir history
+          ${{ github.event.schedule == '17 7-20 * * 1-5' && '--no-save' || '' }}
 
       # The archive is what the +/-5 band gets recalibrated against, so
       # it has to accumulate in the repo rather than in a container.
@@ -86,9 +100,9 @@ jobs:
             git push
           fi
 
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
 
@@ -100,4 +114,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

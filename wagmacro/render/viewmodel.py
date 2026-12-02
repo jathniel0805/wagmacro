@@ -87,6 +87,7 @@ class CurrencyView:
     components: tuple[ComponentView, ...]
     degraded: bool
     bar_pct: float          # 0..100, where the total sits on the -9..+9 scale
+    flag_label: str = "DEGRADED"
     country: str = ""
     bottom_line: str = ""
     why: tuple[WhyView, ...] = ()
@@ -137,12 +138,11 @@ def _component_view(reading: CurrencyReading, kind: ComponentKind) -> ComponentV
 
 
 def _event_view(line: EventLine) -> EventView:
+    star = "*" if line.unofficial and line.actual != "—" else ""
     figures = (f"fcst {line.forecast}  ·  prev {line.previous}  ·  "
-               f"act {line.actual}")
+               f"act {line.actual}{star}")
     if line.done:
-        status = ("Released"
-                  if line.actual != "—" else
-                  "Released — result not in our feed yet")
+        status = line.verdict or "Released — result not in yet"
     else:
         status = ""
     return EventView(
@@ -151,6 +151,22 @@ def _event_view(line: EventLine) -> EventView:
         up=None if line.done else line.impact_up,
         down=None if line.done else line.impact_down,
     )
+
+
+def _flag_label(r: CurrencyReading) -> str:
+    """What the warning tag on a card says.
+
+    The calendar component is PARTIAL on every card, every day: its feed
+    has no actual results, so it scores forecasts against previous.
+    Calling that "DEGRADED" on all seven cards cried wolf. When the
+    calendar is the ONLY thing short of OK, the tag says exactly that;
+    a real gap — stale rates, missing positioning — still says DEGRADED.
+    """
+    short = [c for c in r.components if c.confidence is not Confidence.OK]
+    if short and all(c.kind is ComponentKind.CALENDAR
+                     and c.confidence is Confidence.PARTIAL for c in short):
+        return "CALENDAR: FORECASTS ONLY"
+    return "DEGRADED"
 
 
 def build(board: Board, *, live: bool, banner: str = "",
@@ -191,6 +207,7 @@ def build(board: Board, *, live: bool, banner: str = "",
             ),
             degraded=r.weakest_link is not Confidence.OK,
             bar_pct=max(0.0, min(100.0, (r.total + 9) / 18 * 100)),
+            flag_label=_flag_label(r),
             **story_fields(r),
         )
         for r in board.ranked()

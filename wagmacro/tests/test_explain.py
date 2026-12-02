@@ -235,6 +235,22 @@ class Schedule(unittest.TestCase):
         self.assertEqual(days, Counter({"Mon": 3, "Tue": 3, "Wed": 3,
                                         "Thu": 3, "Fri": 3, "Sat": 2}))
 
+    def test_hourly_refresh_covers_manila_afternoon_and_night(self):
+        import re
+        wf = (Path(__file__).resolve().parents[2]
+              / ".github/workflows/daily.yml").read_text()
+        m = re.search(r'cron:\s*"(\d+) (\d+)-(\d+) \* \* 1-5"', wf)
+        self.assertIsNotNone(m)
+        minute, h0, h1 = int(m[1]), int(m[2]), int(m[3])
+        first = to_manila(datetime(2026, 11, 30, h0, minute, tzinfo=timezone.utc))
+        last = to_manila(datetime(2026, 11, 30, h1, minute, tzinfo=timezone.utc))
+        self.assertEqual(first.strftime("%a %H:%M"), "Mon 15:17")
+        self.assertEqual(last.strftime("%a %H:%M"), "Tue 04:17")
+        self.assertNotIn(minute, (0, 30))
+        # and that exact schedule must build without archiving
+        cron = f"{minute} {h0}-{h1} * * 1-5"
+        self.assertIn(f"github.event.schedule == '{cron}' && '--no-save'", wf)
+
     def test_early_run_is_dated_by_manila_calendar(self):
         # Mon 23:47 UTC is Tue 07:47 Manila: the board must say Tuesday.
         fire = datetime(2026, 11, 30, 23, 47, tzinfo=timezone.utc)

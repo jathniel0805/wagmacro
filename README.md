@@ -55,6 +55,12 @@ Each currency gets a card that reads top to bottom:
 * **This week** — high and medium impact releases in Manila time, with
   the usual reaction to an above- or below-forecast print. From Saturday
   the board shows **next week** instead.
+* **Results** — once a release is out, its actual appears beside the
+  forecast with a verdict: *beat*, *missed* or *in line*. Actuals come
+  from an unofficial feed (biquote.io), marked `*`, shown only — never
+  scored. A beat or miss is called only when the gap is clear (CPI 0.2,
+  PMI 1.0, NFP 50K …), so a small error in that feed cannot flip it.
+  An hourly refresh, 15:17–04:17 Manila on weekdays, fills them in.
 * **Watch before trading** — rate decisions, high-impact releases, what
   could break the bias, conflicting signals, crowded positioning and
   stale or missing data.

@@ -18,8 +18,10 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 
 from ..core.types import Currency
+from ..ingest.actuals import style
 from ..ingest.calendar import EventReading
 from .guide import impact_for, is_rate_decision
+from .surprise import verdict
 
 MANILA = timezone(timedelta(hours=8), "Manila")
 
@@ -51,6 +53,8 @@ class EventLine:
     impact_up: str | None    # None when the guide does not know the event
     impact_down: str | None
     when: datetime           # Manila, for sorting and the watch list
+    unofficial: bool = False # the actual came from the unofficial feed
+    verdict: str = ""        # beat / miss / in line, once released
 
 
 def _shown(text: str, value: float | None) -> str:
@@ -73,6 +77,7 @@ def lines_for(currency: Currency,
             continue
         when = to_manila(e.when)
         impact = impact_for(e.title, currency)
+        decimals, suffix = style(e.forecast_text or e.previous_text)
         out.append(EventLine(
             when_label=when.strftime("%a %H:%M"),
             title=e.title,
@@ -85,6 +90,9 @@ def lines_for(currency: Currency,
             impact_up=impact.up if impact else None,
             impact_down=impact.down if impact else None,
             when=when,
+            unofficial=e.actual_unofficial,
+            verdict=verdict(e.title, currency, e.actual, e.forecast,
+                            decimals, suffix),
         ))
     # Same minute: high impact first, then alphabetical so the order is
     # stable from one build to the next.

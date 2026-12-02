@@ -22,6 +22,7 @@ from .core.config import REQUIRED_HOSTS, SOURCE_URLS
 from .core.types import ComponentKind, Currency, SourceStamp
 from .explain.story import build_story
 from .explain.week import lines_for, shows_next_week, to_manila
+from .ingest import actuals as actuals_mod
 from .ingest import calendar as cal
 from .ingest import cot as cot_mod
 from .ingest import transport
@@ -108,6 +109,18 @@ def run(as_of: date, *, sample: bool,
             note="" if nxt_events else
                  "Next week's calendar isn't published yet — event lists "
                  "will fill in on a later run.")
+    else:
+        # Actual results for releases already out — DISPLAY ONLY. They go
+        # onto a COPY of the displayed events; `events` above, which the
+        # calendar score reads, is never touched. See ingest/actuals.py.
+        days = actuals_mod.days_spanned(week_events, now)
+        bq_events, stamp = actuals_mod.fetch(days, now)
+        shown, added = actuals_mod.attach(week_events, bq_events)
+        sources["actuals"] = SourceStamp(
+            name=stamp.name, url=stamp.url, retrieved_at=stamp.retrieved_at,
+            data_dated=stamp.data_dated, transport=stamp.transport, ok=stamp.ok,
+            detail=f"{added} results attached; {stamp.detail}")
+        display = Display(events=shown, next_week=False)
 
     # Six publishers, one per currency, fetched in parallel. NZD has no
     # reachable publisher and is absent by design — see ingest/yields/.

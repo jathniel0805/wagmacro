@@ -174,6 +174,9 @@ h1{font-size:clamp(22px,3.4vw,30px); font-weight:700; letter-spacing:-.015em;
 .ev .imp .up{color:var(--bull); font-style:normal}
 .ev .imp .down{color:var(--bear); font-style:normal}
 .ev .st{font-size:11.5px; margin:2px 0 0 17px; color:var(--faint)}
+.ev .st .up{color:var(--bull); font-style:normal}
+.ev .st .down{color:var(--bear); font-style:normal}
+.flag.quiet{opacity:.75}
 .ev.done .ttl,.ev.done .when{color:var(--faint)}
 .legend{font-size:11px; color:var(--faint); margin-top:12px; display:flex;
         gap:14px; align-items:center}
@@ -277,7 +280,7 @@ def _events(c: CurrencyView, week_label: str) -> str:
                 f'<span class="ttl">{escape(e.title)}</span></div>'
                 f'<div class="fig mono">{escape(e.figures)}</div>')
         if e.done:
-            body += f'<div class="st">{escape(e.status)}</div>'
+            body += f'<div class="st">{_arrows(e.status)}</div>'
         elif e.up and e.down:
             body += (f'<div class="imp">{_arrows(e.up)}</div>'
                      f'<div class="imp">{_arrows(e.down)}</div>')
@@ -285,7 +288,8 @@ def _events(c: CurrencyView, week_label: str) -> str:
                      f'{" done" if e.done else ""}">{body}</li>')
     legend = ('<div class="legend"><span><i class="f"></i>high</span>'
               '<span><i></i>medium</span>'
-              '<span>▲▼ usual reaction, not a promise</span></div>')
+              '<span>▲▼ usual reaction, not a promise</span>'
+              '<span>* result from an unofficial feed</span></div>')
     return head + f'<ul class="events">{"".join(items)}</ul>' + legend
 
 
@@ -294,7 +298,8 @@ def _row(c: CurrencyView, week_label: str = "THIS WEEK") -> str:
     if c.derived:
         flags += '<span class="flag">DERIVED</span>'
     if c.degraded:
-        flags += '<span class="flag">DEGRADED</span>'
+        quiet = " quiet" if c.flag_label != "DEGRADED" else ""
+        flags += f'<span class="flag{quiet}">{escape(c.flag_label)}</span>'
 
     components = "".join(
         f'<div class="cmp">'
