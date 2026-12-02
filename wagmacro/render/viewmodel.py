@@ -9,13 +9,14 @@ colour class and ordering is made here, where it can be tested.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import timezone
 from typing import Mapping, Sequence
 
 from ..core.types import (Band, Board, ComponentKind, Confidence, Currency,
                           CurrencyReading)
 from ..explain.guide import NAME
 from ..explain.story import Story
-from ..explain.week import EventLine, to_manila
+from ..explain.week import EventLine, stale_after, to_manila
 
 BAND_LABEL = {
     Band.STRONG_BULL: "STRONG BULL",
@@ -114,6 +115,7 @@ class BoardView:
     live: bool
     banner: str
     updated_manila: str = ""
+    stale_after_utc: str = ""   # ISO time after which the page warns it is old
     week_label: str = "THIS WEEK"
     week_note: str = ""
 
@@ -233,6 +235,8 @@ def build(board: Board, *, live: bool, banner: str = "",
         live=live,
         banner=banner,
         updated_manila=to_manila(board.generated_at).strftime("%a %d %b, %H:%M"),
+        stale_after_utc=stale_after(board.generated_at)
+            .astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         week_label="NEXT WEEK" if next_week else "THIS WEEK",
         week_note=week_note,
     )

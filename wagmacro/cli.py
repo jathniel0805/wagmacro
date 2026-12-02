@@ -18,7 +18,9 @@ from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from .core.config import REQUIRED_HOSTS, SOURCE_URLS
+from urllib.parse import urlparse
+
+from .core.config import SOURCE_URLS
 from .core.types import ComponentKind, Currency, SourceStamp
 from .explain.story import build_story
 from .explain.week import lines_for, shows_next_week, to_manila
@@ -47,8 +49,28 @@ class Display:
     note: str = ""               # shown above the cards when non-empty
 
 
-def _blocked_hosts() -> list[str]:
-    return [h for h in REQUIRED_HOSTS if not transport.host_reachable(h)]
+#: The two feeds a board cannot be called live without.
+REQUIRED_FEEDS = {"cot": "CFTC positioning", "calendar": "news calendar"}
+
+
+def _failed_feeds(sources: dict[str, SourceStamp]) -> list[str]:
+    """Required feeds whose REAL download did not arrive.
+
+    Until 2 Dec 2026 this was a separate preflight that loaded each
+    site's FRONT PAGE and treated any error there as "unreachable". On
+    2 Dec ForexFactory's front page started refusing GitHub while the
+    calendar file itself still downloaded fine — and the build declared
+    NO LIVE DATA and refused to save a perfectly good board. A front
+    page says nothing about the file we need, so the verdict now comes
+    from the file: downloaded live over http, or not. A replay from the
+    local cache does not count as live.
+    """
+    out = []
+    for key, label in REQUIRED_FEEDS.items():
+        stamp = sources.get(key)
+        if stamp is None or not stamp.ok or stamp.transport != "http":
+            out.append(f"{label} ({urlparse(SOURCE_URLS[key]).hostname})")
+    return out
 
 
 def run(as_of: date, *, sample: bool,
@@ -75,8 +97,6 @@ def run(as_of: date, *, sample: bool,
                       sources), False, banner,
                 Display(events=list(events), next_week=False))
 
-    blocked = _blocked_hosts()
-
     cot_payload = transport.fetch("cot", SOURCE_URLS["cot"])
     sources["cot"] = cot_payload.stamp
     try:
@@ -94,6 +114,8 @@ def run(as_of: date, *, sample: bool,
     week_events = cal.parse(cal_payload)
     events = cal.in_window(week_events, as_of)
     has_actuals = cal.feed_has_actuals(events)
+
+    blocked = _failed_feeds(sources)
 
     # What the cards show. Saturday and Sunday (Manila) switch to next
     # week. That feed is fetched WITHOUT the cache fallback: replaying an
@@ -145,8 +167,8 @@ def run(as_of: date, *, sample: bool,
     notices: list[str] = []
     if blocked:
         notices.append(
-            "NO LIVE DATA — these hosts are unreachable from this "
-            "environment: " + ", ".join(blocked) + ".")
+            "NO LIVE DATA — these feeds could not be downloaded: " +
+            ", ".join(blocked) + ". This board is shown but not saved.")
     if yield_set is None:
         notices.append(
             "Rates is scoring 0 for every currency: no yield publisher "

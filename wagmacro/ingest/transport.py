@@ -17,6 +17,7 @@ SourceStamp and surfaced on the dashboard.
 from __future__ import annotations
 
 import json
+import time
 import urllib.error
 import urllib.request
 from datetime import date, datetime, timezone
@@ -27,6 +28,20 @@ from ..core.types import RawPayload, SourceStamp
 CACHE_DIR = Path(__file__).resolve().parent.parent / "cache"
 USER_AGENT = "wagmacro/1.0 (research dashboard)"
 TIMEOUT_SECONDS = 20
+#: Pause before the single retry. A one-off hiccup (a timeout, a 503
+#: from a busy publisher) usually clears within seconds; a real outage
+#: does not, and is reported exactly as before.
+RETRY_PAUSE_SECONDS = 5.0
+
+
+def retryable(exc: BaseException) -> bool:
+    """Worth one more try: network trouble, a busy server, an empty
+    reply. NOT a 404 — the yields code probes paths that are expected
+    not to exist, and retrying those only slows the build."""
+    if isinstance(exc, urllib.error.HTTPError):
+        return exc.code == 429 or exc.code >= 500
+    return isinstance(exc, (urllib.error.URLError, TimeoutError, OSError,
+                            ValueError))
 
 
 def _now() -> datetime:
@@ -95,30 +110,41 @@ def fetch(name: str, url: str, *, allow_cache: bool = True) -> RawPayload:
     not an exception — the pipeline has to finish and report the gap.
     """
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    try:
-        with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
-            body = response.read().decode("utf-8", errors="replace")
-        if not body.strip():
-            raise ValueError("empty response body")
-        return RawPayload(
-            stamp=SourceStamp(
-                name=name, url=url, retrieved_at=_now(), data_dated=None,
-                transport="http", ok=True,
-            ),
-            body=body,
-        )
-    except (urllib.error.URLError, urllib.error.HTTPError, ValueError,
-            TimeoutError, OSError) as exc:
-        detail = f"live fetch failed: {type(exc).__name__}: {exc}"
-        if allow_cache:
-            return _read_cache(name, url, detail)
-        return RawPayload(
-            stamp=SourceStamp(
-                name=name, url=url, retrieved_at=None, data_dated=None,
-                transport="unavailable", ok=False, detail=detail,
-            ),
-            body="",
-        )
+    last: BaseException | None = None
+    for attempt in (1, 2):
+        try:
+            with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
+                body = response.read().decode("utf-8", errors="replace")
+            if not body.strip():
+                raise ValueError("empty response body")
+            return RawPayload(
+                stamp=SourceStamp(
+                    name=name, url=url, retrieved_at=_now(), data_dated=None,
+                    transport="http", ok=True,
+                    detail="" if attempt == 1 else "succeeded on retry",
+                ),
+                body=body,
+            )
+        except (urllib.error.URLError, urllib.error.HTTPError, ValueError,
+                TimeoutError, OSError) as exc:
+            last = exc
+            if attempt == 1 and retryable(exc):
+                time.sleep(RETRY_PAUSE_SECONDS)
+                continue
+            break
+
+    # Both attempts failed (or the first failed in a way not worth
+    # retrying): report it, falling back to the cache where allowed.
+    detail = f"live fetch failed: {type(last).__name__}: {last}"
+    if allow_cache:
+        return _read_cache(name, url, detail)
+    return RawPayload(
+        stamp=SourceStamp(
+            name=name, url=url, retrieved_at=None, data_dated=None,
+            transport="unavailable", ok=False, detail=detail,
+        ),
+        body="",
+    )
 
 
 def host_reachable(host: str) -> bool:

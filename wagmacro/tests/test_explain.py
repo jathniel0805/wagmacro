@@ -249,7 +249,11 @@ class Schedule(unittest.TestCase):
         self.assertNotIn(minute, (0, 30))
         # and that exact schedule must build without archiving
         cron = f"{minute} {h0}-{h1} * * 1-5"
-        self.assertIn(f"github.event.schedule == '{cron}' && '--no-save'", wf)
+        line = next(l for l in wf.splitlines()
+                    if "--no-save" in l and "${{" in l)       # the command, not a comment
+        self.assertIn(f"github.event.schedule == '{cron}'", line)
+        # and the outside timer's refresh runs must not archive either
+        self.assertIn("inputs.mode == 'refresh'", line)
 
     def test_early_run_is_dated_by_manila_calendar(self):
         # Mon 23:47 UTC is Tue 07:47 Manila: the board must say Tuesday.

@@ -71,6 +71,23 @@ It must agree with the scorer's direction table; a test enforces that.
 An event the table does not recognise gets no reaction line rather than
 a guessed one.
 
+## Keeping it on time
+
+GitHub's own schedule proved unreliable — from 30 Nov 2026 it stopped
+firing at all. So the build is started from outside as well:
+cron-job.org calls GitHub's workflow-dispatch API at exact Manila times,
+`mode=board` at 07:47 Mon–Sat and `mode=refresh` hourly from 15:17 to
+04:17 on weekdays. The key it uses is a fine-grained token limited to
+this repository with **Actions: read and write** only. The schedule in
+`daily.yml` stays as a backup; a duplicate run is harmless.
+
+Two guards stop a bad day from going unnoticed:
+
+* A board is **live** only if the CFTC file and the calendar file both
+  actually downloaded. Each download is retried once on a hiccup.
+* Every page carries the time by which the next morning board was due.
+  If a reader opens it after that, a red **OUT OF DATE** banner says so.
+
 ## Running it
 
 ```bash

@@ -74,6 +74,10 @@ h1{font-size:clamp(22px,3.4vw,30px); font-weight:700; letter-spacing:-.015em;
 .banner .tag{color:var(--warn); font-weight:700; letter-spacing:.07em;
              font-size:11px; padding-top:2px; white-space:nowrap}
 
+.banner.stale{border-color:var(--bear);
+              background:color-mix(in srgb,var(--bear) 12%,transparent)}
+.banner.stale .tag{color:var(--bear)}
+
 /* ---- ranked strip ---- */
 .strip{display:grid; grid-template-columns:repeat(auto-fit,minmax(118px,1fr));
        gap:9px; margin:22px 0 30px}
@@ -360,6 +364,23 @@ def render(view: BoardView) -> str:
         banner = (f'<div class="banner"><span class="tag">{tag}</span>'
                   f"<span>{escape(view.banner)}</span></div>")
 
+    # Hidden unless the reader's clock is past the deadline the build
+    # wrote in. Checked again every ten minutes for a page left open.
+    stale = ""
+    if view.stale_after_utc:
+        stale = (
+            f'<div class="banner stale" id="stale" hidden '
+            f'data-deadline="{escape(view.stale_after_utc)}">'
+            f'<span class="tag">OUT OF DATE</span>'
+            f'<span>This board has not updated since {escape(view.updated_manila)} '
+            f'Manila &mdash; the morning update did not run. Scores, news and '
+            f'results may be stale.</span></div>'
+            '<script>(function(){var el=document.getElementById("stale");'
+            'if(!el)return;var d=Date.parse(el.getAttribute("data-deadline"));'
+            'function check(){if(!isNaN(d)&&Date.now()>d){el.hidden=false;}}'
+            'check();setInterval(check,600000);})();</script>'
+        )
+
     sources = "".join(
         f'<div class="src"><span class="nm">{escape(s.name)}</span>'
         f'<span class="st{"" if s.ok else " bad"}">{escape(s.status.upper())}</span>'
@@ -386,6 +407,7 @@ def render(view: BoardView) -> str:
     </div>
   </header>
 
+  {stale}
   {banner}
 
   <div class="strip">{"".join(_chip(c) for c in view.currencies)}</div>

@@ -15,7 +15,7 @@ Which week is shown:
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, time, timedelta, timezone
 
 from ..core.types import Currency
 from ..ingest.actuals import style
@@ -33,6 +33,30 @@ def to_manila(when: datetime) -> datetime:
     if when.tzinfo is None:
         when = when.replace(tzinfo=timezone.utc)
     return when.astimezone(MANILA)
+
+
+#: The morning build, Manila time, Monday to Saturday.
+MORNING_BUILD = time(7, 47)
+#: How late the morning build may be before the page calls itself stale.
+STALE_GRACE = timedelta(hours=2)
+
+
+def stale_after(generated: datetime) -> datetime:
+    """The moment this page should already have been replaced.
+
+    That is the next morning build after `generated` — 07:47 Manila,
+    Monday to Saturday, never Sunday — plus two hours' grace. The page
+    carries this deadline and checks it in the reader's browser, so a
+    board that silently stopped updating says so the moment it is
+    opened, whatever the reason it stopped.
+    """
+    g = to_manila(generated)
+    slot = datetime.combine(g.date(), MORNING_BUILD, tzinfo=MANILA)
+    if slot <= g:
+        slot += timedelta(days=1)
+    while slot.weekday() == 6:                    # no Sunday build
+        slot += timedelta(days=1)
+    return slot + STALE_GRACE
 
 
 def shows_next_week(now: datetime) -> bool:

@@ -37,6 +37,7 @@ earned.
 
 from __future__ import annotations
 
+import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -44,6 +45,7 @@ from datetime import date
 
 from ...core.config import RATES_CHANGE_LOOKBACK_DAYS
 from ...core.types import Currency
+from .. import transport
 from . import boc, boe, ecb, mof, rba, treasury
 from .base import (ProviderResult, Series, YieldPoint, YieldSet, from_manual,
                    point_from_series)
@@ -86,14 +88,25 @@ def _get(url: str) -> tuple[int, bytes]:
     Shift-JIS and the BoE file is a zip archive — so they need the bytes
     exactly as sent.
     """
-    try:
-        request = urllib.request.Request(url, headers=_UA)
-        with urllib.request.urlopen(request, timeout=_TIMEOUT) as response:
-            return response.status, response.read()
-    except urllib.error.HTTPError as exc:
-        return exc.code, b""
-    except Exception:                        # noqa: BLE001 - never raise
-        return 0, b""
+    # One retry on network trouble or a busy server (0, 429, 5xx) — on
+    # 2 Dec 2026 the US Treasury feed dropped out for a single run. Never
+    # on a 404: several adapters probe paths that are expected to be
+    # missing, and retrying those would only slow every build.
+    status, body = 0, b""
+    for attempt in (1, 2):
+        try:
+            request = urllib.request.Request(url, headers=_UA)
+            with urllib.request.urlopen(request, timeout=_TIMEOUT) as response:
+                return response.status, response.read()
+        except urllib.error.HTTPError as exc:
+            status, body = exc.code, b""
+        except Exception:                    # noqa: BLE001 - never raise
+            status, body = 0, b""
+        if attempt == 1 and (status == 0 or status == 429 or status >= 500):
+            time.sleep(transport.RETRY_PAUSE_SECONDS)
+            continue
+        break
+    return status, body
 
 
 def fetch_providers() -> dict[Currency, ProviderResult]:

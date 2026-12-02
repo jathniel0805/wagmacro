@@ -28,6 +28,13 @@ name: Daily macro board
 # to 18:00, the US 21:30. The refresh rebuilds the page so released events
 # show their result and verdict within the hour. It passes --no-save:
 # nothing is archived, so the history stays one board per morning.
+#
+# THE OUTSIDE TIMER. From 30 Nov 2026 GitHub stopped firing this
+# workflow's schedule at all, while manual runs kept working. So the same
+# times are ALSO triggered from outside (cron-job.org) through the
+# workflow_dispatch API, with mode=board in the morning and mode=refresh
+# for the hourly runs. The schedule above stays as a backup; a duplicate
+# run is harmless, since a later board simply replaces an earlier one.
 on:
   schedule:
     - cron: "47 23 * * 0-4"
@@ -36,7 +43,13 @@ on:
     - cron: "47 23 * * 5"
     - cron: "17 2 * * 6"
     - cron: "17 7-20 * * 1-5"
-  workflow_dispatch:          # lets you run it by hand from the Actions tab
+  workflow_dispatch:          # by hand from the Actions tab, or the outside timer
+    inputs:
+      mode:
+        description: "board = the daily board, saved to history; refresh = update results only, not saved"
+        type: choice
+        options: [board, refresh]
+        default: board
 
 permissions:
   contents: write             # to commit the day's board JSON
@@ -78,12 +91,13 @@ jobs:
           python -m unittest wagmacro.tests.test_explain
           python -m unittest wagmacro.tests.test_probe
           python -m unittest wagmacro.tests.test_actuals
+          python -m unittest wagmacro.tests.test_reliability
 
       # The hourly refresh must not archive: see the schedule notes above.
       - name: Build board
         run: >-
           python -m wagmacro.cli --out site/index.html --history-dir history
-          ${{ github.event.schedule == '17 7-20 * * 1-5' && '--no-save' || '' }}
+          ${{ (github.event.schedule == '17 7-20 * * 1-5' || inputs.mode == 'refresh') && '--no-save' || '' }}
 
       # The archive is what the +/-5 band gets recalibrated against, so
       # it has to accumulate in the repo rather than in a container.
