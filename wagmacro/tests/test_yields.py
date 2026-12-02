@@ -220,6 +220,116 @@ class TestTreasury(unittest.TestCase):
         self.assertEqual(treasury.parse_xml("<not-xml"), ())
 
 
+def _atom(days: list[tuple[date, float]]) -> bytes:
+    """A year file in the shape the 2 Dec 2026 probe read live."""
+    entries = "".join(
+        "<entry><content type=\"application/xml\"><m:properties>"
+        f"<d:NEW_DATE m:type=\"Edm.DateTime\">{d.isoformat()}T00:00:00</d:NEW_DATE>"
+        f"<d:BC_2YEAR m:type=\"Edm.Double\">{v}</d:BC_2YEAR>"
+        "</m:properties></content></entry>" for d, v in days)
+    return ("<?xml version=\"1.0\" encoding=\"utf-8\"?>"
+            "<feed xmlns=\"http://www.w3.org/2005/Atom\" "
+            "xmlns:d=\"http://schemas.microsoft.com/ado/2007/08/dataservices\" "
+            "xmlns:m=\"http://schemas.microsoft.com/ado/2007/08/dataservices/metadata\">"
+            + entries + "</feed>").encode()
+
+
+def _days(year: int, month: int, n: int, start: float) -> list[tuple[date, float]]:
+    return [(date(year, month, 1 + i), round(start + i * 0.01, 2)) for i in range(n)]
+
+
+class TestTreasuryFetch(unittest.TestCase):
+    """The 1 Dec 2026 move to one static file per year, and January."""
+
+    def _get(self, files: dict[int, bytes | int]):
+        asked: list[str] = []
+
+        def get(url: str):
+            asked.append(url)
+            for year, body in files.items():
+                if url == treasury.ARCHIVE.format(year=year):
+                    return (body, b"") if isinstance(body, int) else (200, body)
+            return 404, b""
+        return get, asked
+
+    def test_new_address(self):
+        self.assertEqual(
+            treasury.ARCHIVE.format(year=2026),
+            "https://home.treasury.gov/resource-center/data-chart-center/"
+            "interest-rates/daily-treasury-rate-archives/"
+            "par-yield-curve-rates-2026.xml")
+
+    def test_normal_day_reads_this_year_only(self):
+        get, asked = self._get({2026: _atom(_days(2026, 11, 25, 4.50))})
+        r = treasury.fetch(get, today=date(2026, 12, 2))
+        self.assertTrue(r.ok)
+        self.assertEqual(len(r.series), 25)
+        self.assertEqual(r.latest, (date(2026, 11, 25), 4.74))
+        self.assertEqual(len(asked), 1)                 # no need for last year
+        self.assertIn("2026 file", r.detail)
+
+    def test_early_january_joins_last_year(self):
+        get, asked = self._get({2027: _atom(_days(2027, 1, 3, 4.00)),
+                                2026: _atom(_days(2026, 12, 25, 4.70))})
+        r = treasury.fetch(get, today=date(2027, 1, 6))
+        self.assertTrue(r.ok)
+        self.assertEqual(len(r.series), 28)
+        self.assertEqual(r.latest, (date(2027, 1, 3), 4.02))
+        self.assertIn("2026-2027 files", r.detail)
+        # enough history for the rate-change measure again
+        point = point_from_series(Currency.USD, r.series, lookback=20)
+        self.assertIsNotNone(point.yield_pct_prior)
+
+    def test_new_year_file_not_out_yet(self):
+        get, _ = self._get({2026: _atom(_days(2026, 12, 25, 4.70))})
+        r = treasury.fetch(get, today=date(2027, 1, 1))
+        self.assertTrue(r.ok)
+        self.assertEqual(r.latest, (date(2026, 12, 25), 4.94))
+        self.assertIn("2027 file: HTTP 404", r.detail)
+        self.assertTrue(r.url.endswith("-2026.xml"))
+
+    def test_this_year_wins_a_shared_date(self):
+        get, _ = self._get({2027: _atom([(date(2027, 1, 2), 4.10)]),
+                            2026: _atom([(date(2027, 1, 2), 9.99),
+                                         (date(2026, 12, 31), 4.05)])})
+        r = treasury.fetch(get, today=date(2027, 1, 3))
+        self.assertEqual(r.series, ((date(2026, 12, 31), 4.05),
+                                    (date(2027, 1, 2), 4.10)))
+
+    def test_both_missing_says_so(self):
+        get, _ = self._get({})
+        r = treasury.fetch(get, today=date(2026, 12, 2))
+        self.assertFalse(r.ok)
+        self.assertEqual(r.detail, "2026 file: HTTP 404; 2025 file: HTTP 404")
+
+    def test_field_renamed_is_reported(self):
+        body = _atom(_days(2026, 11, 25, 4.5)).replace(b"BC_2YEAR", b"BC_TWO")
+        get, _ = self._get({2026: body, 2025: body})
+        r = treasury.fetch(get, today=date(2026, 12, 2))
+        self.assertFalse(r.ok)
+        self.assertIn("no 'BC_2YEAR' field", r.detail)
+        self.assertIn("BC_TWO", r.detail)
+
+    def test_busy_server_in_january_uses_last_year(self):
+        get, _ = self._get({2027: 503, 2026: _atom(_days(2026, 12, 25, 4.7))})
+        r = treasury.fetch(get, today=date(2027, 1, 4))
+        self.assertTrue(r.ok)                     # December data, 9 days old
+        self.assertIn("2027 file: HTTP 503", r.detail)
+
+    def test_busy_server_mid_year_never_passes_off_december(self):
+        get, _ = self._get({2026: 503, 2025: _atom(_days(2025, 12, 25, 3.4))})
+        r = treasury.fetch(get, today=date(2026, 12, 2))
+        self.assertFalse(r.ok)
+        self.assertIn("2026 file: HTTP 503", r.detail)
+        self.assertIn("refused as stale", r.detail)
+
+    def test_this_years_file_stopped_updating(self):
+        get, _ = self._get({2026: _atom(_days(2026, 11, 25, 4.5))})
+        r = treasury.fetch(get, today=date(2026, 12, 20))
+        self.assertFalse(r.ok)
+        self.assertIn("newest day 2026-11-25 is 25 days old", r.detail)
+
+
 # ---------------------------------------------------------------- BoE ----
 
 def _boe_zip() -> bytes:
