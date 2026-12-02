@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-03",
-  "generated_at": "2026-12-02T22:03:10.321571+00:00",
+  "generated_at": "2026-12-02T23:47:35.559814+00:00",
   "methodology_version": "1.0.0",
   "readings": [
     {
@@ -297,7 +297,7 @@
   "sources": {
     "cot": {
       "url": "https://www.cftc.gov/dea/newcot/FinFutWk.txt",
-      "retrieved_at": "2026-12-02T22:03:01.602922+00:00",
+      "retrieved_at": "2026-12-02T23:47:27.722662+00:00",
       "data_dated": null,
       "transport": "http",
       "ok": true,
@@ -305,7 +305,7 @@
     },
     "calendar": {
       "url": "https://nfs.faireconomy.media/ff_calendar_thisweek.json",
-      "retrieved_at": "2026-12-02T22:03:01.738469+00:00",
+      "retrieved_at": "2026-12-02T23:47:27.777960+00:00",
       "data_dated": null,
       "transport": "http",
       "ok": true,
@@ -313,7 +313,7 @@
     },
     "actuals": {
       "url": "https://biquote.io/api/calendar",
-      "retrieved_at": "2026-12-02T22:03:01.529476+00:00",
+      "retrieved_at": "2026-12-02T23:47:27.654121+00:00",
       "data_dated": "2026-12-02",
       "transport": "http",
       "ok": true,
@@ -321,7 +321,7 @@
     },
     "yields": {
       "url": "https://github.com/jathniel0805/wagmacro/tree/main/wagmacro/ingest/yields",
-      "retrieved_at": "2026-12-02T22:03:10.321198+00:00",
+      "retrieved_at": "2026-12-02T23:47:35.559513+00:00",
       "data_dated": "2026-12-02",
       "transport": "http",
       "ok": true,
