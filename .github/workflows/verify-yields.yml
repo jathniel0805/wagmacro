@@ -8,6 +8,10 @@ name: Diagnose data sources
 #                 results the ForexFactory feed lacks (Phase 2, step 1).
 #                 See wagmacro/probe/actuals.py. It always passes; its
 #                 verdict is the PASS/FAIL line at the end of its log.
+#   3. Treasury — where the US 2-year lives now. Both addresses the USD
+#                 adapter uses answered 404 on 2 Dec 2026; this tries
+#                 the old and new addresses and lists the XML links on
+#                 Treasury's own pages. See wagmacro/probe/treasury.py.
 #
 # This replaces the earlier throwaway probe script. The probe answered
 # "which hosts are reachable and in what format"; those answers are now
@@ -34,9 +38,13 @@ jobs:
         run: |
           python -m unittest wagmacro.tests.test_yields -v
           python -m unittest wagmacro.tests.test_probe -v
+          python -m unittest wagmacro.tests.test_probe_treasury -v
 
       - name: Diagnose against live publishers
         run: python -m wagmacro.cli --diagnose
 
       - name: Probe biquote for actual results
         run: python -m wagmacro.probe.actuals
+
+      - name: Probe Treasury for the US 2-year
+        run: python -m wagmacro.probe.treasury
