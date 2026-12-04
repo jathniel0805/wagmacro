@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-04",
-  "generated_at": "2026-12-03T23:47:28.007873+00:00",
+  "generated_at": "2026-12-04T01:29:33.119112+00:00",
   "methodology_version": "1.0.0",
   "readings": [
     {
@@ -16,7 +16,7 @@
           "reason": "2y differential +0.99pp vs peers, narrowing 49bp over 20 days.",
           "confidence": "ok",
           "inputs": {
-            "differential_pp": 0.994,
+            "differential_pp": 0.992,
             "change_bps": -49.2,
             "yield_pct": 4.586,
             "yield_prior_pct": 4.951,
@@ -59,7 +59,7 @@
           "reason": "2y differential -0.38pp vs peers, widening 16bp over 20 days.",
           "confidence": "ok",
           "inputs": {
-            "differential_pp": -0.381,
+            "differential_pp": -0.384,
             "change_bps": 16.2,
             "yield_pct": 3.44,
             "yield_prior_pct": 3.26,
@@ -102,7 +102,7 @@
           "reason": "2y differential -0.80pp vs peers, widening 5bp over 20 days.",
           "confidence": "ok",
           "inputs": {
-            "differential_pp": -0.803,
+            "differential_pp": -0.805,
             "change_bps": 5.5,
             "yield_pct": 3.089,
             "yield_prior_pct": 2.998,
@@ -142,10 +142,10 @@
         {
           "kind": "rates",
           "value": 1,
-          "reason": "2y differential +1.16pp vs peers, widening 12bp over 20 days.",
+          "reason": "2y differential +1.15pp vs peers, widening 12bp over 20 days.",
           "confidence": "ok",
           "inputs": {
-            "differential_pp": 1.156,
+            "differential_pp": 1.153,
             "change_bps": 11.7,
             "yield_pct": 4.721,
             "yield_prior_pct": 4.578,
@@ -183,14 +183,14 @@
         {
           "kind": "rates",
           "value": -2,
-          "reason": "2y differential -2.29pp vs peers, narrowing 9bp over 20 days.",
+          "reason": "2y differential -2.28pp vs peers, narrowing 9bp over 20 days.",
           "confidence": "ok",
           "inputs": {
-            "differential_pp": -2.288,
+            "differential_pp": -2.277,
             "change_bps": -8.9,
-            "yield_pct": 1.851,
-            "yield_prior_pct": 1.88,
-            "yield_as_of": "2026-12-02"
+            "yield_pct": 1.862,
+            "yield_prior_pct": 1.891,
+            "yield_as_of": "2026-12-03"
           }
         },
         {
@@ -263,7 +263,7 @@
           "reason": "2y differential +1.32pp vs peers, widening 25bp over 20 days.",
           "confidence": "ok",
           "inputs": {
-            "differential_pp": 1.323,
+            "differential_pp": 1.32,
             "change_bps": 24.6,
             "yield_pct": 4.86,
             "yield_prior_pct": 4.61,
@@ -297,7 +297,7 @@
   "sources": {
     "cot": {
       "url": "https://www.cftc.gov/dea/newcot/FinFutWk.txt",
-      "retrieved_at": "2026-12-03T23:47:19.614840+00:00",
+      "retrieved_at": "2026-12-04T01:29:09.874704+00:00",
       "data_dated": null,
       "transport": "http",
       "ok": true,
@@ -305,7 +305,7 @@
     },
     "calendar": {
       "url": "https://nfs.faireconomy.media/ff_calendar_thisweek.json",
-      "retrieved_at": "2026-12-03T23:47:19.681664+00:00",
+      "retrieved_at": "2026-12-04T01:29:09.955447+00:00",
       "data_dated": null,
       "transport": "http",
       "ok": true,
@@ -313,15 +313,15 @@
     },
     "actuals": {
       "url": "https://biquote.io/api/calendar",
-      "retrieved_at": "2026-12-03T23:47:19.505204+00:00",
-      "data_dated": "2026-12-03",
+      "retrieved_at": "2026-12-04T01:29:09.776618+00:00",
+      "data_dated": "2026-12-04",
       "transport": "http",
       "ok": true,
-      "detail": "7 results attached; 201 events over 5 days \u2014 unofficial, display only, never scored"
+      "detail": "7 results attached; 256 events over 6 days \u2014 unofficial, display only, never scored"
     },
     "yields": {
       "url": "https://github.com/jathniel0805/wagmacro/tree/main/wagmacro/ingest/yields",
-      "retrieved_at": "2026-12-03T23:47:28.007563+00:00",
+      "retrieved_at": "2026-12-04T01:29:33.118741+00:00",
       "data_dated": "2026-12-03",
       "transport": "http",
       "ok": true,
