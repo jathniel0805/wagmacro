@@ -1,48 +1,34 @@
 name: Daily macro board
 
-# THREE START TIMES A MORNING, ALL IN MANILA TIME (cron itself is UTC):
+# WHO STARTS THIS WORKFLOW: ONLY THE OUTSIDE TIMER (and you, by hand).
 #
-#     07:47   first try                  47 23 * * 0-4   (Sun-Thu UTC)
-#     08:47   backup                     47 0  * * 1-5
-#     10:17   second backup              17 2  * * 1-5
+# cron-job.org calls GitHub's workflow-dispatch API at exact Manila times:
 #
-# GitHub does not promise to run a schedule on time. From 17 Nov 2026 the
-# single 08:30 run was landing 7 to 10 hours late, and on 1 Dec it never
-# came at all, so the board showed yesterday for most of the trading day.
-# Load is worst on the hour and half hour, hence the odd minutes. Whichever
-# run arrives first updates the board; the later ones simply rebuild it
-# with slightly fresher data, which is harmless.
+#     wagmacro morning   07:47  Mon-Sat            mode=board    saved
+#     wagmacro refresh   :17    00-04 and 15-23,   mode=refresh  not saved
+#                               Mon-Sat
 #
-# The board is dated by MANILA's calendar (see cli.py), so the 07:47 run —
-# still the previous day in UTC — carries today's date, not yesterday's.
+# The morning board is archived in history/ — one snapshot per day, for
+# recalibrating the +/-5 band later. The refresh rebuilds the page so
+# released events show their result within the hour (Europe lands 15:00
+# to 18:00 Manila, the US 21:30), and never archives.
 #
-# Saturday is the weekend rebuild: the event lists switch to NEXT week.
-# Nothing scored changes at the weekend, so it is published, not archived.
+# WHY GITHUB'S OWN SCHEDULE WAS REMOVED (4 Dec 2026). It failed both
+# ways: from 30 Nov it did not fire at all, and when it came back on
+# 2-4 Dec its runs landed up to about 20 hours late, saving boards at
+# 02:36, 06:03 and 06:21 Manila. A late run can replace the
+# morning snapshot in the archive with a night one, so a schedule that
+# cannot keep time is worse than none. cron-job.org has fired on the
+# minute every time since it was set up on 2 Dec.
 #
-#     Sat 07:47 Manila               47 23 * * 5     (Fri UTC)
-#     Sat 10:17 Manila, backup       17 2  * * 6
+# IF THE OUTSIDE TIMER EVER STOPS, nothing runs by itself. Three things
+# tell you: the page's red OUT OF DATE banner (two hours after a missed
+# morning), cron-job.org's failure history, and an empty Actions list.
+# Press Run workflow -> board to catch up.
 #
-# HOURLY REFRESH, 15:17 to 04:17 Manila, Mon-Fri    17 7-20 * * 1-5
-#
-# Most big releases land in the Manila afternoon and night — Europe 15:00
-# to 18:00, the US 21:30. The refresh rebuilds the page so released events
-# show their result and verdict within the hour. It passes --no-save:
-# nothing is archived, so the history stays one board per morning.
-#
-# THE OUTSIDE TIMER. From 30 Nov 2026 GitHub stopped firing this
-# workflow's schedule at all, while manual runs kept working. So the same
-# times are ALSO triggered from outside (cron-job.org) through the
-# workflow_dispatch API, with mode=board in the morning and mode=refresh
-# for the hourly runs. The schedule above stays as a backup; a duplicate
-# run is harmless, since a later board simply replaces an earlier one.
+# Saturday: the morning run publishes next week's events but does not
+# archive (cli.py skips saving at the weekend — nothing scored changes).
 on:
-  schedule:
-    - cron: "47 23 * * 0-4"
-    - cron: "47 0 * * 1-5"
-    - cron: "17 2 * * 1-5"
-    - cron: "47 23 * * 5"
-    - cron: "17 2 * * 6"
-    - cron: "17 7-20 * * 1-5"
   workflow_dispatch:          # by hand from the Actions tab, or the outside timer
     inputs:
       mode:
@@ -64,8 +50,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      # ref: main, not the commit the schedule fired on. With three runs
-      # a morning, a later run must start from the board an earlier one
+      # ref: main, not the commit the run was started on. A refresh can
+      # overlap the morning run; each must start from the latest board
       # already committed, or its push is rejected.
       # Versions chosen as the first release of each action that runs on
       # Node.js 24 (GitHub is retiring Node 20). Checked 2 Dec 2026.
@@ -93,11 +79,11 @@ jobs:
           python -m unittest wagmacro.tests.test_actuals
           python -m unittest wagmacro.tests.test_reliability
 
-      # The hourly refresh must not archive: see the schedule notes above.
+      # The hourly refresh must not archive: see the notes at the top.
       - name: Build board
         run: >-
           python -m wagmacro.cli --out site/index.html --history-dir history
-          ${{ (github.event.schedule == '17 7-20 * * 1-5' || inputs.mode == 'refresh') && '--no-save' || '' }}
+          ${{ inputs.mode == 'refresh' && '--no-save' || '' }}
 
       # The archive is what the +/-5 band gets recalibrated against, so
       # it has to accumulate in the repo rather than in a container.

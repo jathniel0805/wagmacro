@@ -73,13 +73,16 @@ a guessed one.
 
 ## Keeping it on time
 
-GitHub's own schedule proved unreliable — from 30 Nov 2026 it stopped
-firing at all. So the build is started from outside as well:
-cron-job.org calls GitHub's workflow-dispatch API at exact Manila times,
-`mode=board` at 07:47 Mon–Sat and `mode=refresh` hourly from 15:17 to
-04:17 on weekdays. The key it uses is a fine-grained token limited to
-this repository with **Actions: read and write** only. The schedule in
-`daily.yml` stays as a backup; a duplicate run is harmless.
+The build is started only from outside, plus by hand. cron-job.org
+calls GitHub's workflow-dispatch API at exact Manila times: `mode=board`
+at 07:47 Mon–Sat (archived) and `mode=refresh` at :17 past 00–04 and
+15–23 Mon–Sat (never archived). The key it uses is a fine-grained token
+limited to this repository with **Actions: read and write** only.
+
+GitHub's own schedule was removed on 4 Dec 2026. It failed both ways:
+from 30 Nov it did not fire at all, and when it returned its runs landed
+up to about 20 hours late, still saving boards — which can replace the
+morning snapshot in the archive with a night one.
 
 Two guards stop a bad day from going unnoticed:
 
@@ -131,11 +134,8 @@ restated.
 
 ## Scheduling
 
-`.github/workflows/daily.yml` runs at 22:30 UTC Sunday–Thursday, which is
-06:30 Manila Monday–Friday, after the New York close. Change the cron
-expression to move it.
-
-Two things to know about GitHub's scheduler: runs can be delayed by
-10–20 minutes at busy times, and scheduled workflows in a repository with
-no human activity for 60 days get disabled automatically — GitHub emails
-you first.
+The run times live in cron-job.org, not in this repository (see
+"Keeping it on time"). To move the morning board, change the
+**wagmacro morning** job there; its time zone is set to Asia/Manila.
+`.github/workflows/daily.yml` has no schedule of its own — it runs only
+when dispatched.

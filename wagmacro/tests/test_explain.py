@@ -202,58 +202,42 @@ class ManilaTime(unittest.TestCase):
 
 
 class Schedule(unittest.TestCase):
-    """The workflow's cron lines, translated to Manila, must be the
-    mornings we intend — a UTC slip here costs a whole day silently."""
+    """Since 4 Dec 2026 only the outside timer (cron-job.org) and a person
+    start the workflow. GitHub's own schedule ran up to 20 hours late and
+    a late run could overwrite the morning snapshot — it must not creep
+    back in, and the refresh must still never archive."""
 
-    def _fires(self):
-        import re
-        wf = Path(__file__).resolve().parents[2] / ".github/workflows/daily.yml"
-        out = []
-        for m in re.finditer(r'cron:\s*"(\d+) (\d+) \* \* (\d)(?:-(\d))?"',
-                             wf.read_text()):
-            minute, hour = int(m[1]), int(m[2])
-            lo, hi = int(m[3]), int(m[4] or m[3])
-            for dow in range(lo, hi + 1):          # cron: 0 = Sunday
-                # 2026-11-29 is a Sunday; pick that week's matching day
-                utc = (datetime(2026, 11, 29, hour, minute,
-                                tzinfo=timezone.utc) + timedelta(days=dow))
-                out.append(to_manila(utc))
-        return out
+    WF = Path(__file__).resolve().parents[2] / ".github/workflows/daily.yml"
 
-    def test_every_run_is_a_manila_morning_mon_to_sat(self):
-        fires = self._fires()
-        self.assertTrue(fires)
-        for f in fires:
-            with self.subTest(fire=f.strftime("%a %H:%M")):
-                self.assertTrue(7 <= f.hour <= 10)
-                self.assertLess(f.weekday(), 6)          # never Sunday
-                self.assertNotIn(f.minute, (0, 30))      # off the busy marks
+    def _triggers(self) -> str:
+        """The text of the `on:` block. Plain text, no YAML library: the
+        runner's Python has none and the suite must stay dependency-free."""
+        text = self.WF.read_text()
+        start = text.index("\non:\n") + 5
+        end = text.index("\npermissions:", start)
+        return text[start:end]
 
-    def test_each_weekday_gets_three_tries_saturday_two(self):
-        from collections import Counter
-        days = Counter(f.strftime("%a") for f in self._fires())
-        self.assertEqual(days, Counter({"Mon": 3, "Tue": 3, "Wed": 3,
-                                        "Thu": 3, "Fri": 3, "Sat": 2}))
+    def test_no_github_schedule(self):
+        self.assertNotIn("schedule:", self._triggers())
+        self.assertNotIn("cron:", self.WF.read_text())
 
-    def test_hourly_refresh_covers_manila_afternoon_and_night(self):
-        import re
-        wf = (Path(__file__).resolve().parents[2]
-              / ".github/workflows/daily.yml").read_text()
-        m = re.search(r'cron:\s*"(\d+) (\d+)-(\d+) \* \* 1-5"', wf)
-        self.assertIsNotNone(m)
-        minute, h0, h1 = int(m[1]), int(m[2]), int(m[3])
-        first = to_manila(datetime(2026, 11, 30, h0, minute, tzinfo=timezone.utc))
-        last = to_manila(datetime(2026, 11, 30, h1, minute, tzinfo=timezone.utc))
-        self.assertEqual(first.strftime("%a %H:%M"), "Mon 15:17")
-        self.assertEqual(last.strftime("%a %H:%M"), "Tue 04:17")
-        self.assertNotIn(minute, (0, 30))
-        # and that exact schedule must build without archiving
-        cron = f"{minute} {h0}-{h1} * * 1-5"
-        line = next(l for l in wf.splitlines()
-                    if "--no-save" in l and "${{" in l)       # the command, not a comment
-        self.assertIn(f"github.event.schedule == '{cron}'", line)
-        # and the outside timer's refresh runs must not archive either
+    def test_dispatch_offers_board_and_refresh(self):
+        on = self._triggers()
+        self.assertIn("workflow_dispatch:", on)
+        self.assertIn("options: [board, refresh]", on)
+        self.assertIn("default: board", on)
+
+    def test_refresh_never_archives(self):
+        line = next(l for l in self.WF.read_text().splitlines()
+                    if "--no-save" in l and "${{" in l)   # the command, not a comment
         self.assertIn("inputs.mode == 'refresh'", line)
+        self.assertNotIn("github.event.schedule", line)
+
+    def test_outside_timer_morning_is_a_manila_morning(self):
+        # cron-job.org fires 07:47 Asia/Manila, which is 23:47 UTC the
+        # day before: the board must carry the Manila date.
+        fire = datetime(2026, 12, 3, 23, 47, tzinfo=timezone.utc)
+        self.assertEqual(to_manila(fire).strftime("%a %d %H:%M"), "Fri 04 07:47")
 
     def test_early_run_is_dated_by_manila_calendar(self):
         # Mon 23:47 UTC is Tue 07:47 Manila: the board must say Tuesday.
