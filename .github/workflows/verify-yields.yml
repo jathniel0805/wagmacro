@@ -12,6 +12,11 @@ name: Diagnose data sources
 #                 adapter uses answered 404 on 2 Dec 2026; this tries
 #                 the old and new addresses and lists the XML links on
 #                 Treasury's own pages. See wagmacro/probe/treasury.py.
+#   4. News     — which free news feeds GitHub can read (central banks,
+#                 market news, GDELT), how fresh they are, and whether
+#                 a sample rule book of FX themes lights up on them.
+#                 Groundwork for "Events in play". See
+#                 wagmacro/probe/news.py.
 #
 # This replaces the earlier throwaway probe script. The probe answered
 # "which hosts are reachable and in what format"; those answers are now
@@ -39,6 +44,7 @@ jobs:
           python -m unittest wagmacro.tests.test_yields -v
           python -m unittest wagmacro.tests.test_probe -v
           python -m unittest wagmacro.tests.test_probe_treasury -v
+          python -m unittest wagmacro.tests.test_probe_news -v
 
       - name: Diagnose against live publishers
         run: python -m wagmacro.cli --diagnose
@@ -48,3 +54,6 @@ jobs:
 
       - name: Probe Treasury for the US 2-year
         run: python -m wagmacro.probe.treasury
+
+      - name: Probe news feeds for Events in play
+        run: python -m wagmacro.probe.news
