@@ -65,7 +65,9 @@ class LiveMeansDataArrived(unittest.TestCase):
              mock.patch.object(cli.cot_mod, "parse", lambda p: {}), \
              mock.patch.object(cli.yields_mod, "fetch_all", lambda a: (empty, {})), \
              mock.patch.object(cli.actuals_mod, "fetch",
-                               lambda d, n: ([], stamp("actuals"))):
+                               lambda d, n: ([], stamp("actuals"))), \
+             mock.patch.object(cli.news_mod, "fetch",
+                               lambda n: ([], stamp("news"))):
             return cli.run(now.date(), sample=False, now=now)
 
     def test_front_pages_blocked_but_data_fine_is_live(self):

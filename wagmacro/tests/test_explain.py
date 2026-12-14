@@ -79,6 +79,13 @@ def _line(title, when, impact="high", done=False, cur=Currency.JPY):
 # 1. The guide never contradicts the scorer
 # --------------------------------------------------------------------------
 
+
+def _no_news(now):
+    """The news feeds replaced too: these tests are about other things."""
+    from wagmacro.core.types import SourceStamp
+    return [], SourceStamp(name="news", url="u", retrieved_at=now, data_dated=None,
+                           transport="http", ok=True, detail="none in test")
+
 class GuideAgreesWithScorer(unittest.TestCase):
 
     def test_every_entry_matches_scorer_direction(self):
@@ -537,7 +544,8 @@ class PipelineWeekendSwitch(unittest.TestCase):
         with mock.patch.object(cli.transport, "fetch", fake_fetch), \
              mock.patch.object(cli.transport, "host_reachable", lambda h: True), \
              mock.patch.object(cli.yields_mod, "fetch_all",
-                               lambda as_of: (empty, {})):
+                               lambda as_of: (empty, {})), \
+             mock.patch.object(cli.news_mod, "fetch", _no_news):
             return cli.run(now.date(), sample=False, now=now)
 
     def test_weekday_shows_this_week(self):

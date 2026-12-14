@@ -31,15 +31,12 @@ It always exits 0: a failed probe is a finding, not a broken build.
 
 from __future__ import annotations
 
-import json
 import re
 import time
 import urllib.error
 import urllib.request
-import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
-from email.utils import parsedate_to_datetime
 from html import unescape
 from urllib.parse import quote, urljoin
 
@@ -149,93 +146,11 @@ SAMPLE_THEMES: tuple[tuple[str, str], ...] = (
 # Pure helpers — tested offline in tests/test_probe_news.py
 # --------------------------------------------------------------------------
 
-@dataclass(frozen=True)
-class Item:
-    title: str
-    link: str
-    when: datetime | None       # UTC, or None when the feed's date is unreadable
-    summary: str = ""
+# The readers live in ingest/news.py, which the board uses; the probe
+# reads with exactly the same code so its verdict holds for the board.
+from ..ingest.news import Item, parse_date, parse_feed  # noqa: E402
 
-
-_TAGS = re.compile(r"<[^>]+>")
-
-
-def _clean(text: str | None) -> str:
-    return " ".join(unescape(_TAGS.sub(" ", text or "")).split())
-
-
-def _local(tag: str) -> str:
-    return tag.rsplit("}", 1)[-1].lower()
-
-
-def parse_date(raw: str | None) -> datetime | None:
-    """RFC 822 (RSS), ISO 8601 (Atom, RDF), or GDELT's 20261214T031500Z."""
-    if not raw:
-        return None
-    raw = raw.strip()
-    try:
-        when = parsedate_to_datetime(raw)
-    except (TypeError, ValueError, IndexError):
-        when = None
-    if when is None:
-        m = re.fullmatch(r"(\d{8})T(\d{6})Z", raw)
-        if m:
-            when = datetime.strptime(m[1] + m[2], "%Y%m%d%H%M%S").replace(tzinfo=UTC)
-    if when is None:
-        try:
-            when = datetime.fromisoformat(raw.replace("Z", "+00:00"))
-        except ValueError:
-            return None
-    if when.tzinfo is None:
-        when = when.replace(tzinfo=UTC)
-    return when.astimezone(UTC)
-
-
-_DATE_TAGS = ("pubdate", "published", "updated", "date", "issued", "modified")
-
-
-def _child_text(node: ET.Element, names: tuple[str, ...]) -> str | None:
-    for name in names:
-        for child in node:
-            if _local(child.tag) == name and (child.text or "").strip():
-                return child.text
-    return None
-
-
-def _item_from(node: ET.Element) -> Item:
-    title = _clean(_child_text(node, ("title",)))
-    link = ""
-    for child in node:
-        if _local(child.tag) == "link":
-            link = (child.get("href") or child.text or "").strip()
-            if link and child.get("rel", "alternate") == "alternate":
-                break
-    summary = _clean(_child_text(node, ("description", "summary", "content")))
-    return Item(title, link, parse_date(_child_text(node, _DATE_TAGS)), summary[:300])
-
-
-def parse_feed(body: bytes) -> tuple[str, list[Item]]:
-    """(format, items). Format is rss | atom | rdf | json | html | unknown."""
-    text = body.decode("utf-8-sig", errors="replace").lstrip()
-    if text.startswith(("{", "[")):
-        try:
-            data = json.loads(text)
-        except ValueError:
-            return "unknown", []
-        arts = data.get("articles", []) if isinstance(data, dict) else []
-        return "json", [Item(_clean(a.get("title")), a.get("url", ""),
-                             parse_date(a.get("seendate")))
-                        for a in arts if isinstance(a, dict)]
-    head = text[:400].lower()
-    if "<html" in head or "<!doctype html" in head:
-        return "html", []
-    try:
-        root = ET.fromstring(text)
-    except ET.ParseError:
-        return "unknown", []
-    kind = {"rss": "rss", "feed": "atom", "rdf": "rdf"}.get(_local(root.tag), "unknown")
-    nodes = [n for n in root.iter() if _local(n.tag) in ("item", "entry")]
-    return kind, [_item_from(n) for n in nodes]
+READERS = (parse_date, parse_feed)   # re-exported for tests/test_probe_news.py
 
 
 def extract_feed_links(html: str, base: str) -> list[str]:

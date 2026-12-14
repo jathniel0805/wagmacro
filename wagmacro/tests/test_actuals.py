@@ -36,6 +36,13 @@ def bq(cc, cur, name, iso, actual):
             "actual": actual, "importance": "high"}
 
 
+
+def _no_news(now):
+    """The news feeds replaced too: these tests are about other things."""
+    from wagmacro.core.types import SourceStamp
+    return [], SourceStamp(name="news", url="u", retrieved_at=now, data_dated=None,
+                           transport="http", ok=True, detail="none in test")
+
 class Formatting(unittest.TestCase):
 
     def test_written_like_the_forecast(self):
@@ -209,7 +216,8 @@ class ScoresNeverMove(unittest.TestCase):
         with mock.patch.object(cli.transport, "fetch", fake_fetch), \
              mock.patch.object(cli.transport, "host_reachable", lambda h: True), \
              mock.patch.object(cli.yields_mod, "fetch_all", lambda a: (empty, {})), \
-             mock.patch.object(cli.actuals_mod, "fetch", fake_actuals):
+             mock.patch.object(cli.actuals_mod, "fetch", fake_actuals), \
+             mock.patch.object(cli.news_mod, "fetch", _no_news):
             return cli.run(now.date(), sample=False, now=now)
 
     def test_actuals_change_the_cards_not_the_scores(self):

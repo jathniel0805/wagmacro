@@ -22,11 +22,13 @@ from urllib.parse import urlparse
 
 from .core.config import SOURCE_URLS
 from .core.types import ComponentKind, Currency, SourceStamp
+from .explain import events as events_mod
 from .explain.story import build_story
 from .explain.week import lines_for, shows_next_week, to_manila
 from .ingest import actuals as actuals_mod
 from .ingest import calendar as cal
 from .ingest import cot as cot_mod
+from .ingest import news as news_mod
 from .ingest import transport
 from .ingest import yields as yields_mod
 from .model.aggregate import build_board, build_reading
@@ -47,6 +49,7 @@ class Display:
     events: list                 # EventReading, the whole week shown
     next_week: bool              # True on Saturday and Sunday, Manila
     note: str = ""               # shown above the cards when non-empty
+    inplay: dict | None = None   # Currency -> CardEvents; None = not run
 
 
 #: The two feeds a board cannot be called live without.
@@ -143,6 +146,20 @@ def run(as_of: date, *, sample: bool,
             data_dated=stamp.data_dated, transport=stamp.transport, ok=stamp.ok,
             detail=f"{added} results attached; {stamp.detail}")
         display = Display(events=shown, next_week=False)
+
+    # Events in play — headlines matched to the rule book. DISPLAY ONLY:
+    # nothing below reads them, and a dead feed only means fewer
+    # headlines. See ingest/news.py and explain/events.py.
+    headlines, news_stamp = news_mod.fetch(now)
+    inplay = events_mod.match(headlines, now)
+    lit = sum(len(card.themes) + card.more for card in inplay.values())
+    sources["news"] = SourceStamp(
+        name=news_stamp.name, url=news_stamp.url,
+        retrieved_at=news_stamp.retrieved_at, data_dated=news_stamp.data_dated,
+        transport=news_stamp.transport, ok=news_stamp.ok,
+        detail=f"{lit} themes lit across the cards; {news_stamp.detail}")
+    display = Display(events=display.events, next_week=display.next_week,
+                      note=display.note, inplay=inplay)
 
     # Six publishers, one per currency, fetched in parallel. NZD has no
     # reachable publisher and is absent by design — see ingest/yields/.
@@ -321,13 +338,19 @@ def main() -> int:
         # Friday, and a duplicate weekend board would put extra weight on
         # Fridays when the bands are refitted against this archive.
         repo.save(board)
+        if display.inplay is not None:
+            # Beside the board, never inside it: which themes were lit
+            # this morning, for checking later whether they lined up
+            # with how the pairs moved. Not read back into any score.
+            repo.save_events(board.as_of, events_mod.archive(display.inplay, now))
     elif weekend and live:
         print("weekend build — board shown but not archived")
 
     view = viewmodel.build(board, live=live, banner=banner,
                            stories=stories, weeks=weeks,
                            next_week=display.next_week,
-                           week_note=display.note)
+                           week_note=display.note,
+                           inplay=display.inplay, now=now)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(html.render(view), encoding="utf-8")
 

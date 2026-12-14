@@ -9,12 +9,14 @@ colour class and ordering is made here, where it can be tested.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import timezone
+from datetime import datetime, timezone
 from typing import Mapping, Sequence
 
 from ..core.types import (Band, Board, ComponentKind, Confidence, Currency,
                           CurrencyReading)
+from ..explain.events import CardEvents
 from ..explain.guide import NAME
+from ..explain.rulebook import card_lines
 from ..explain.story import Story
 from ..explain.week import EventLine, stale_after, to_manila
 
@@ -77,6 +79,29 @@ class EventView:
 
 
 @dataclass(frozen=True, slots=True)
+class HeadlineView:
+    title: str
+    link: str             # http(s) only, or "" for no link
+    source: str
+    age: str              # "2h ago"
+
+
+@dataclass(frozen=True, slots=True)
+class ThemeView:
+    name: str
+    status: str           # "2 stories · newest 2h ago" / "leaning hawkish · …"
+    lines: tuple[tuple[str, str], ...]     # ("If oil jumps → CAD ▲", why)
+    headlines: tuple[HeadlineView, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class InPlayView:
+    themes: tuple[ThemeView, ...]
+    more: int
+    coming_up: tuple[str, ...]            # "Tue 01:30  Speech: …  (BoC)"
+
+
+@dataclass(frozen=True, slots=True)
 class CurrencyView:
     code: str
     total: int
@@ -94,6 +119,7 @@ class CurrencyView:
     why: tuple[WhyView, ...] = ()
     events: tuple[EventView, ...] = ()
     watch: tuple[str, ...] = ()
+    inplay: InPlayView | None = None       # None = news not run (sample)
 
 
 @dataclass(frozen=True, slots=True)
@@ -155,6 +181,39 @@ def _event_view(line: EventLine) -> EventView:
     )
 
 
+def _age(when: datetime, now: datetime) -> str:
+    minutes = max(0, int((now - when).total_seconds() // 60))
+    if minutes < 60:
+        return f"{minutes}m ago"
+    hours = minutes // 60
+    return f"{hours}h ago" if hours < 48 else f"{hours // 24}d ago"
+
+
+TONE_LABEL = {"hawkish": "leaning hawkish", "dovish": "leaning dovish",
+              "mixed": "mixed signals", None: "in the news"}
+
+
+def _inplay_view(card: CardEvents, now: datetime) -> InPlayView:
+    themes = []
+    for lt in card.themes:
+        stories = f"{lt.count} {'story' if lt.count == 1 else 'stories'}"
+        status = f"{stories} · newest {_age(lt.newest, now)}"
+        if lt.theme.key.startswith("bank_"):
+            status = f"{TONE_LABEL[lt.tone]} · {status}"
+        themes.append(ThemeView(
+            name=lt.theme.name, status=status,
+            lines=card_lines(lt.theme, card.currency),
+            headlines=tuple(HeadlineView(
+                title=h.title, link=h.link,
+                source=h.feed.who if h.feed else "", age=_age(h.when, now))
+                for h in lt.headlines)))
+    coming = tuple(
+        f"{to_manila(i.when).strftime('%a %H:%M')}  {i.title}"
+        f"{f'  ({i.feed.who})' if i.feed else ''}"
+        for i in card.coming_up)
+    return InPlayView(tuple(themes), card.more, coming)
+
+
 def _flag_label(r: CurrencyReading) -> str:
     """What the warning tag on a card says.
 
@@ -175,9 +234,12 @@ def build(board: Board, *, live: bool, banner: str = "",
           stories: Mapping[Currency, Story] | None = None,
           weeks: Mapping[Currency, tuple[EventLine, ...]] | None = None,
           next_week: bool = False,
-          week_note: str = "") -> BoardView:
+          week_note: str = "",
+          inplay: Mapping[Currency, CardEvents] | None = None,
+          now: datetime | None = None) -> BoardView:
     stories = stories or {}
     weeks = weeks or {}
+    now = now or board.generated_at
 
     def story_fields(r: CurrencyReading) -> dict:
         story = stories.get(r.currency)
@@ -210,6 +272,8 @@ def build(board: Board, *, live: bool, banner: str = "",
             degraded=r.weakest_link is not Confidence.OK,
             bar_pct=max(0.0, min(100.0, (r.total + 9) / 18 * 100)),
             flag_label=_flag_label(r),
+            inplay=(_inplay_view(inplay[r.currency], now)
+                    if inplay is not None and r.currency in inplay else None),
             **story_fields(r),
         )
         for r in board.ranked()

@@ -37,6 +37,19 @@ class BoardRepository:
                         encoding="utf-8")
         return path
 
+    def save_events(self, as_of: date, payload: dict) -> Path:
+        """The morning's Events in play, in its own file beside the board.
+
+        A separate file on purpose: board-*.json holds what was SCORED and
+        is what the bands are refitted against; headlines were never
+        scored and must not be mistaken for an input. Nothing in this
+        class reads these files back.
+        """
+        path = self.directory / f"events-{as_of.isoformat()}.json"
+        path.write_text(json.dumps(payload, indent=2, ensure_ascii=False),
+                        encoding="utf-8")
+        return path
+
     @staticmethod
     def _encode(board: Board) -> dict:
         return {

@@ -210,6 +210,27 @@ details.tech > summary .sc{letter-spacing:.02em; font-weight:500;
   .chip .band{font-size:8.5px; letter-spacing:.05em}
 }
 
+/* ---- events in play ---- */
+.inplay{border-top:1px solid var(--line); padding:14px 16px 16px}
+.themes{list-style:none; margin:0; padding:0; display:grid; gap:14px;
+        grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.th{min-width:0; border-left:2px solid var(--accent); padding-left:11px}
+.th .nm{font-weight:600; font-size:13.5px; margin:0}
+.th .ss{font-size:11.5px; color:var(--faint); margin:1px 0 6px}
+.th .ln{font-size:12.5px; margin:0 0 2px; color:var(--fg)}
+.th .ln .up{color:var(--bull); font-style:normal}
+.th .ln .down{color:var(--bear); font-style:normal}
+.th .hl{font-size:12px; margin:6px 0 0; color:var(--muted); min-width:0;
+        overflow-wrap:anywhere}
+.th .hl a{color:var(--muted); text-decoration:underline;
+          text-decoration-color:var(--line); text-underline-offset:2px}
+.th .hl a:hover{color:var(--accent)}
+.th .hl .hs{color:var(--faint); white-space:nowrap}
+.soon{font-size:12px; color:var(--muted); margin:12px 0 0; overflow-wrap:anywhere}
+.soon b{font-size:10.5px; letter-spacing:.09em; color:var(--faint);
+        font-weight:600; margin-right:8px}
+.more{font-size:11.5px; color:var(--faint); margin:10px 0 0}
+
 /* ---- sources ---- */
 .sources{margin-top:34px; padding-top:18px; border-top:1px solid var(--line)}
 .sources h2{font-size:11px; letter-spacing:.1em; color:var(--muted);
@@ -297,6 +318,40 @@ def _events(c: CurrencyView, week_label: str) -> str:
     return head + f'<ul class="events">{"".join(items)}</ul>' + legend
 
 
+def _inplay(c: CurrencyView) -> str:
+    """Events in play: headlines matched to the rule book. Display only."""
+    p = c.inplay
+    if p is None:
+        return ""
+    head = ('<p class="lab">EVENTS IN PLAY'
+            '<span class="tz">from today\'s headlines</span></p>')
+    if not p.themes:
+        body = ('<p class="empty">Nothing in play — no recent headline '
+                'matched the rule book for this currency.</p>')
+    else:
+        items = []
+        for t in p.themes:
+            lines = "".join(
+                f'<p class="ln" title="{escape(why)}">{_arrows(text)}</p>'
+                for text, why in t.lines)
+            heads = "".join(
+                '<p class="hl">↳ '
+                + (f'<a href="{escape(h.link)}" target="_blank" rel="noopener noreferrer">'
+                   f'{escape(h.title)}</a>' if h.link else escape(h.title))
+                + f' <span class="hs">— {escape(h.source)}, {escape(h.age)}</span></p>'
+                for h in t.headlines)
+            items.append(f'<li class="th"><p class="nm">{escape(t.name)}</p>'
+                         f'<p class="ss">{escape(t.status)}</p>{lines}{heads}</li>')
+        body = f'<ul class="themes">{"".join(items)}</ul>'
+        if p.more:
+            body += (f'<p class="more">+{p.more} more theme'
+                     f'{"s" if p.more > 1 else ""} lit with older headlines.</p>')
+    if p.coming_up:
+        body += ('<p class="soon"><b>COMING UP</b>'
+                 + " · ".join(escape(x) for x in p.coming_up) + '</p>')
+    return f'<div class="inplay">{head}{body}</div>'
+
+
 def _row(c: CurrencyView, week_label: str = "THIS WEEK") -> str:
     flags = ""
     if c.derived:
@@ -332,12 +387,13 @@ def _row(c: CurrencyView, week_label: str = "THIS WEEK") -> str:
             f'<div class="a-week">{_events(c, week_label)}</div>'
             f'<div class="a-watch">{_watch(c)}</div>'
             f'</div>'
+            f'{_inplay(c)}'
         )
         detail = (f'<details class="tech"><summary>SCORE DETAIL'
                   f'<span class="sc mono">{escape(scores)}</span></summary>'
                   f'<div class="components">{components}</div>{note}</details>')
     else:
-        detail = f'<div class="components">{components}</div>{note}'
+        detail = f'{_inplay(c)}<div class="components">{components}</div>{note}'
 
     country = (f'<span class="country">{escape(c.country)}</span>'
                if c.country else "")
@@ -434,6 +490,10 @@ def render(view: BoardView) -> str:
          show how a currency usually responds to a release &mdash; markets
          do not always follow the textbook. A bias reading is a model, not
          a forecast.</p>
+      <p>Events in play are the one part built from outside text: headlines
+         from the central banks' own feeds and market news, matched to a
+         fixed rule book of themes. Each line says how a currency usually
+         reacts first, by direction only. They are shown, never scored.</p>
     </div>
   </div>
 </div>

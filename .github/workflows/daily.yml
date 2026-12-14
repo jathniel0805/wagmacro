@@ -78,6 +78,7 @@ jobs:
           python -m unittest wagmacro.tests.test_probe
           python -m unittest wagmacro.tests.test_actuals
           python -m unittest wagmacro.tests.test_reliability
+          python -m unittest wagmacro.tests.test_events
 
       # The hourly refresh must not archive: see the notes at the top.
       - name: Build board
