@@ -1,0 +1,267 @@
+{
+  "generated_at": "2026-12-14T23:47:16.881325+00:00",
+  "note": "Events in play — display only, never scored",
+  "cards": {
+    "AUD": {
+      "themes": [
+        {
+          "theme": "bank_aud",
+          "name": "Reserve Bank of Australia",
+          "tone": "dovish",
+          "stories": 2,
+          "headlines": [
+            {
+              "title": "Speech: Managing Australia’s Official Reserve Assets",
+              "link": "https://www.rba.gov.au/speeches/2026/sp-ag-2026-12-15.html",
+              "source": "RBA",
+              "at": "2026-12-14T22:30:00+00:00"
+            },
+            {
+              "title": "NAB now sees four RBA rate cuts in 2027 starting in May, taking the cash rate to 3.85%",
+              "link": "https://investinglive.com/central-banks/nab-now-sees-four-rba-rate-cuts-in-2027-starting-in-may-taking-the-cash-rate-to-3-85/",
+              "source": "investingLive",
+              "at": "2026-12-14T03:29:11+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "war",
+          "name": "War and geopolitics",
+          "tone": null,
+          "stories": 2,
+          "headlines": [
+            {
+              "title": "'Finish it all up': Trump says U.S. could go on the 'offensive' against Iran",
+              "link": "https://www.cnbc.com/2026/12/14/trump-iran-war-hormuz-oil-.html",
+              "source": "CNBC",
+              "at": "2026-12-14T18:46:10+00:00"
+            },
+            {
+              "title": "Trump: We will discuss war, trade and peace at G20",
+              "link": "https://investinglive.com/news/trump-we-will-discuss-war-trade-and-peace-at-g20/",
+              "source": "investingLive",
+              "at": "2026-12-14T16:25:16+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "CAD": {
+      "themes": [
+        {
+          "theme": "bank_cad",
+          "name": "Bank of Canada",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "RBC sees Canada's economy improving in 2027, forecasts another 50 bps from the BOC",
+              "link": "https://investinglive.com/news/rbc-sees-canada-s-economy-improving-in-2027-forecasts-another-50-bps-from-the-boc/",
+              "source": "investingLive",
+              "at": "2026-12-14T20:28:37+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "inflation",
+          "name": "Inflation scare",
+          "tone": null,
+          "stories": 2,
+          "headlines": [
+            {
+              "title": "Loonie slips after Canadian headline CPI posts largest monthly fall since Dec 2022",
+              "link": "https://www.investing.com/news/forex-news/loonie-slips-after-canadian-headline-cpi-posts-largest-monthly-fall-since-dec-2022-5085777",
+              "source": "Investing.com",
+              "at": "2026-12-14T19:32:33+00:00"
+            },
+            {
+              "title": "Canada November CPI 2.4% y/y vs 2.6% expected",
+              "link": "https://investinglive.com/news/canada-november-cpi-2-4-y-y-vs-2-6-expected/",
+              "source": "investingLive",
+              "at": "2026-12-14T13:30:12+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": [
+        {
+          "title": "Speech: Greater Vancouver Board of Trade",
+          "link": "https://www.bankofcanada.ca/multimedia/speech-greater-vancouver-board-of-trade-2026-12-15/",
+          "source": "BoC",
+          "at": "2026-12-15T14:35:23+00:00"
+        },
+        {
+          "title": "Media Availability: Greater Vancouver Board of Trade",
+          "link": "https://www.bankofcanada.ca/multimedia/media-availability-greater-vancouver-board-trade-2026-12-15/",
+          "source": "BoC",
+          "at": "2026-12-15T16:00:09+00:00"
+        }
+      ]
+    },
+    "EUR": {
+      "themes": [],
+      "more": 0,
+      "coming_up": []
+    },
+    "GBP": {
+      "themes": [],
+      "more": 0,
+      "coming_up": []
+    },
+    "JPY": {
+      "themes": [
+        {
+          "theme": "war",
+          "name": "War and geopolitics",
+          "tone": null,
+          "stories": 2,
+          "headlines": [
+            {
+              "title": "'Finish it all up': Trump says U.S. could go on the 'offensive' against Iran",
+              "link": "https://www.cnbc.com/2026/12/14/trump-iran-war-hormuz-oil-.html",
+              "source": "CNBC",
+              "at": "2026-12-14T18:46:10+00:00"
+            },
+            {
+              "title": "Trump: We will discuss war, trade and peace at G20",
+              "link": "https://investinglive.com/news/trump-we-will-discuss-war-trade-and-peace-at-g20/",
+              "source": "investingLive",
+              "at": "2026-12-14T16:25:16+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "bank_jpy",
+          "name": "Bank of Japan",
+          "tone": "hawkish",
+          "stories": 3,
+          "headlines": [
+            {
+              "title": "Japanese Government Bonds Held by the Bank of Japan",
+              "link": "http://www.boj.or.jp/en/statistics/boj/other/mei/release/2026/mei261210.xlsx",
+              "source": "BoJ",
+              "at": "2026-12-14T08:00:00+00:00"
+            },
+            {
+              "title": "Tankan (Dec.): Summary and Outline",
+              "link": "http://www.boj.or.jp/en/statistics/tk/tankan12a.htm",
+              "source": "BoJ",
+              "at": "2026-12-13T23:50:00+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "inflation",
+          "name": "Inflation scare",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Japan firms trim inflation view to 2.5% as big manufacturers' mood hits a 35-year high",
+              "link": "https://investinglive.com/central-banks/japan-firms-trim-inflation-view-to-2-5-as-big-manufacturers-mood-hits-a-35-year-high/",
+              "source": "investingLive",
+              "at": "2026-12-14T00:02:49+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "NZD": {
+      "themes": [
+        {
+          "theme": "war",
+          "name": "War and geopolitics",
+          "tone": null,
+          "stories": 2,
+          "headlines": [
+            {
+              "title": "'Finish it all up': Trump says U.S. could go on the 'offensive' against Iran",
+              "link": "https://www.cnbc.com/2026/12/14/trump-iran-war-hormuz-oil-.html",
+              "source": "CNBC",
+              "at": "2026-12-14T18:46:10+00:00"
+            },
+            {
+              "title": "Trump: We will discuss war, trade and peace at G20",
+              "link": "https://investinglive.com/news/trump-we-will-discuss-war-trade-and-peace-at-g20/",
+              "source": "investingLive",
+              "at": "2026-12-14T16:25:16+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "USD": {
+      "themes": [
+        {
+          "theme": "war",
+          "name": "War and geopolitics",
+          "tone": null,
+          "stories": 2,
+          "headlines": [
+            {
+              "title": "'Finish it all up': Trump says U.S. could go on the 'offensive' against Iran",
+              "link": "https://www.cnbc.com/2026/12/14/trump-iran-war-hormuz-oil-.html",
+              "source": "CNBC",
+              "at": "2026-12-14T18:46:10+00:00"
+            },
+            {
+              "title": "Trump: We will discuss war, trade and peace at G20",
+              "link": "https://investinglive.com/news/trump-we-will-discuss-war-trade-and-peace-at-g20/",
+              "source": "investingLive",
+              "at": "2026-12-14T16:25:16+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "bank_usd",
+          "name": "Federal Reserve",
+          "tone": "hawkish",
+          "stories": 5,
+          "headlines": [
+            {
+              "title": "Fed's Musalem: Economy strong enough to support rate hikes, core inflation near 3.5% and broad",
+              "link": "https://investinglive.com/central-banks/fed-s-musalem-economy-strong-enough-to-support-rate-hikes-core-inflation-near-3-5-and-broad/",
+              "source": "investingLive",
+              "at": "2026-12-14T13:48:51+00:00"
+            },
+            {
+              "title": "Fed's Warsh may not be able to avoid the Cook case much longer",
+              "link": "https://www.cnbc.com/2026/12/13/lisa-cook-white-house-hearing-kevin-warsh-fed.html",
+              "source": "CNBC",
+              "at": "2026-12-14T13:08:20+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "inflation",
+          "name": "Inflation scare",
+          "tone": null,
+          "stories": 2,
+          "headlines": [
+            {
+              "title": "Fed's Musalem: Economy strong enough to support rate hikes, core inflation near 3.5% and broad",
+              "link": "https://investinglive.com/central-banks/fed-s-musalem-economy-strong-enough-to-support-rate-hikes-core-inflation-near-3-5-and-broad/",
+              "source": "investingLive",
+              "at": "2026-12-14T13:48:51+00:00"
+            },
+            {
+              "title": "Fed's Kashkari says inflation is 'still way too high' after two hikes, more seen in 2027",
+              "link": "https://investinglive.com/central-banks/fed-s-kashkari-says-inflation-is-still-way-too-high-after-two-hikes-more-seen-in-2027/",
+              "source": "investingLive",
+              "at": "2026-12-13T22:37:23+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 1,
+      "coming_up": []
+    }
+  }
+}
