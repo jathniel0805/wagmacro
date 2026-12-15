@@ -80,6 +80,7 @@ jobs:
           python -m unittest wagmacro.tests.test_reliability
           python -m unittest wagmacro.tests.test_events
           python -m unittest wagmacro.tests.test_sessions
+          python -m unittest wagmacro.tests.test_links
 
       # The hourly refresh must not archive: see the notes at the top.
       - name: Build board
