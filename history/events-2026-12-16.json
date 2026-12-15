@@ -1,0 +1,358 @@
+{
+  "generated_at": "2026-12-15T23:47:21.370232+00:00",
+  "note": "Events in play — display only, never scored",
+  "cards": {
+    "AUD": {
+      "themes": [
+        {
+          "theme": "riskoff",
+          "name": "Risk-off and market stress",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "10-year Treasury yield slides as traders once again seek safety from equity sell-off",
+              "link": "https://www.cnbc.com/2026/12/15/treasury-yields-wholesale-inflation-data.html",
+              "source": "CNBC",
+              "at": "2026-12-15T21:02:35+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "gold",
+          "name": "Gold",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Australian central bank sells almost half its gold reserves as U.S. dollar strength weighs",
+              "link": "https://www.cnbc.com/2026/12/15/australia-central-bank-gold-sale.html",
+              "source": "CNBC",
+              "at": "2026-12-15T12:45:08+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "tariffs",
+          "name": "Tariffs and trade war",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Trump touts $500 billion India trade deal as 'one of the biggest ever.' Here are 3 big takeaways",
+              "link": "https://www.cnbc.com/2026/12/15/india-us-trade-g20-trump-modi.html",
+              "source": "CNBC",
+              "at": "2026-12-15T08:33:48+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 2,
+      "coming_up": []
+    },
+    "CAD": {
+      "themes": [
+        {
+          "theme": "riskoff",
+          "name": "Risk-off and market stress",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "10-year Treasury yield slides as traders once again seek safety from equity sell-off",
+              "link": "https://www.cnbc.com/2026/12/15/treasury-yields-wholesale-inflation-data.html",
+              "source": "CNBC",
+              "at": "2026-12-15T21:02:35+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "bank_cad",
+          "name": "Bank of Canada",
+          "tone": null,
+          "stories": 6,
+          "headlines": [
+            {
+              "title": "Bank of Canada's Macklem warns AI's \"leverage on leverage\" could turn a tech correction into something bigger",
+              "link": "https://investinglive.com/central-banks/bank-of-canada-s-macklem-warns-ai-s-leverage-on-leverage-could-turn-a-tech-correction-into-something-bigger/",
+              "source": "investingLive",
+              "at": "2026-12-15T19:23:35+00:00"
+            },
+            {
+              "title": "Media Availability: Greater Vancouver Board of Trade",
+              "link": "https://www.bankofcanada.ca/multimedia/media-availability-greater-vancouver-board-trade-2026-12-15/",
+              "source": "BoC",
+              "at": "2026-12-15T16:00:09+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "inflation",
+          "name": "Inflation scare",
+          "tone": null,
+          "stories": 3,
+          "headlines": [
+            {
+              "title": "Canadian dollar ticks up as greenback dips on mixed U.S. producer inflation data",
+              "link": "https://www.investing.com/news/forex-news/canadian-dollar-ticks-up-as-greenback-dips-on-mixed-us-producer-inflation-data-5088074",
+              "source": "Investing.com",
+              "at": "2026-12-15T18:53:41+00:00"
+            },
+            {
+              "title": "Loonie slips after Canadian headline CPI posts largest monthly fall since Dec 2022",
+              "link": "https://www.investing.com/news/forex-news/loonie-slips-after-canadian-headline-cpi-posts-largest-monthly-fall-since-dec-2022-5085777",
+              "source": "Investing.com",
+              "at": "2026-12-14T19:32:33+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 1,
+      "coming_up": []
+    },
+    "EUR": {
+      "themes": [
+        {
+          "theme": "tariffs",
+          "name": "Tariffs and trade war",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Trump touts $500 billion India trade deal as 'one of the biggest ever.' Here are 3 big takeaways",
+              "link": "https://www.cnbc.com/2026/12/15/india-us-trade-g20-trump-modi.html",
+              "source": "CNBC",
+              "at": "2026-12-15T08:33:48+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "bank_eur",
+          "name": "European Central Bank",
+          "tone": null,
+          "stories": 2,
+          "headlines": [
+            {
+              "title": "Spain inflation cools in November but the ECB can't take much comfort just yet",
+              "link": "https://investinglive.com/news/spain-inflation-cools-in-november-but-the-ecb-can-t-take-much-comfort-just-yet/",
+              "source": "investingLive",
+              "at": "2026-12-15T08:00:22+00:00"
+            },
+            {
+              "title": "The central bank bonanza rolls on with BOE, ECB and BOJ up next this week",
+              "link": "https://investinglive.com/central-banks/the-central-bank-bonanza-rolls-on-with-boe-ecb-and-boj-up-next-this-week/",
+              "source": "investingLive",
+              "at": "2026-12-15T05:37:48+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "inflation",
+          "name": "Inflation scare",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Spain inflation cools in November but the ECB can't take much comfort just yet",
+              "link": "https://investinglive.com/news/spain-inflation-cools-in-november-but-the-ecb-can-t-take-much-comfort-just-yet/",
+              "source": "investingLive",
+              "at": "2026-12-15T08:00:22+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "GBP": {
+      "themes": [
+        {
+          "theme": "riskoff",
+          "name": "Risk-off and market stress",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "10-year Treasury yield slides as traders once again seek safety from equity sell-off",
+              "link": "https://www.cnbc.com/2026/12/15/treasury-yields-wholesale-inflation-data.html",
+              "source": "CNBC",
+              "at": "2026-12-15T21:02:35+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "bank_gbp",
+          "name": "Bank of England",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "The central bank bonanza rolls on with BOE, ECB and BOJ up next this week",
+              "link": "https://investinglive.com/central-banks/the-central-bank-bonanza-rolls-on-with-boe-ecb-and-boj-up-next-this-week/",
+              "source": "investingLive",
+              "at": "2026-12-15T05:37:48+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "JPY": {
+      "themes": [
+        {
+          "theme": "riskoff",
+          "name": "Risk-off and market stress",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "10-year Treasury yield slides as traders once again seek safety from equity sell-off",
+              "link": "https://www.cnbc.com/2026/12/15/treasury-yields-wholesale-inflation-data.html",
+              "source": "CNBC",
+              "at": "2026-12-15T21:02:35+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "gold",
+          "name": "Gold",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Australian central bank sells almost half its gold reserves as U.S. dollar strength weighs",
+              "link": "https://www.cnbc.com/2026/12/15/australia-central-bank-gold-sale.html",
+              "source": "CNBC",
+              "at": "2026-12-15T12:45:08+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "tariffs",
+          "name": "Tariffs and trade war",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Trump touts $500 billion India trade deal as 'one of the biggest ever.' Here are 3 big takeaways",
+              "link": "https://www.cnbc.com/2026/12/15/india-us-trade-g20-trump-modi.html",
+              "source": "CNBC",
+              "at": "2026-12-15T08:33:48+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 3,
+      "coming_up": []
+    },
+    "NZD": {
+      "themes": [
+        {
+          "theme": "riskoff",
+          "name": "Risk-off and market stress",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "10-year Treasury yield slides as traders once again seek safety from equity sell-off",
+              "link": "https://www.cnbc.com/2026/12/15/treasury-yields-wholesale-inflation-data.html",
+              "source": "CNBC",
+              "at": "2026-12-15T21:02:35+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "tariffs",
+          "name": "Tariffs and trade war",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Trump touts $500 billion India trade deal as 'one of the biggest ever.' Here are 3 big takeaways",
+              "link": "https://www.cnbc.com/2026/12/15/india-us-trade-g20-trump-modi.html",
+              "source": "CNBC",
+              "at": "2026-12-15T08:33:48+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "war",
+          "name": "War and geopolitics",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Trump: We will discuss war, trade and peace at G20",
+              "link": "https://investinglive.com/news/trump-we-will-discuss-war-trade-and-peace-at-g20/",
+              "source": "investingLive",
+              "at": "2026-12-14T16:25:16+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "USD": {
+      "themes": [
+        {
+          "theme": "riskoff",
+          "name": "Risk-off and market stress",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "10-year Treasury yield slides as traders once again seek safety from equity sell-off",
+              "link": "https://www.cnbc.com/2026/12/15/treasury-yields-wholesale-inflation-data.html",
+              "source": "CNBC",
+              "at": "2026-12-15T21:02:35+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "inflation",
+          "name": "Inflation scare",
+          "tone": null,
+          "stories": 4,
+          "headlines": [
+            {
+              "title": "Dollar halts relentless rally after mixed U.S. producer inflation report",
+              "link": "https://www.investing.com/news/forex-news/asia-fx-weakens-as-yuan-falls-on-soft-data-dollar-hits-21mth-high-5086371",
+              "source": "Investing.com",
+              "at": "2026-12-15T20:45:00+00:00"
+            },
+            {
+              "title": "Canadian dollar ticks up as greenback dips on mixed U.S. producer inflation data",
+              "link": "https://www.investing.com/news/forex-news/canadian-dollar-ticks-up-as-greenback-dips-on-mixed-us-producer-inflation-data-5088074",
+              "source": "Investing.com",
+              "at": "2026-12-15T18:53:41+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "bank_usd",
+          "name": "Federal Reserve",
+          "tone": "mixed",
+          "stories": 7,
+          "headlines": [
+            {
+              "title": "New York Fed President Williams points to more rate hikes, cites AI's impact",
+              "link": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+              "source": "CNBC",
+              "at": "2026-12-15T20:34:26+00:00"
+            },
+            {
+              "title": "Fed's Williams: 'Some further tightening' of monetary policy likely in 2027",
+              "link": "https://investinglive.com/central-banks/fed-s-williams-some-further-tightening-of-monetary-policy-likely-in-2027/",
+              "source": "investingLive",
+              "at": "2026-12-15T18:17:50+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 4,
+      "coming_up": []
+    }
+  }
+}
