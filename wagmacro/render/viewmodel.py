@@ -18,6 +18,7 @@ from ..explain.events import CardEvents
 from ..explain.guide import NAME
 from ..explain.rulebook import card_lines
 from ..explain.story import Story
+from ..explain import sessions as sess
 from ..explain.week import EventLine, stale_after, to_manila
 
 BAND_LABEL = {
@@ -144,6 +145,151 @@ class BoardView:
     stale_after_utc: str = ""   # ISO time after which the page warns it is old
     week_label: str = "THIS WEEK"
     week_note: str = ""
+    sessions: "SessionsView | None" = None    # None = strip left off
+
+
+@dataclass(frozen=True, slots=True)
+class SessionChip:
+    code: str
+    href: str             # "#eur" for a scored currency, "" otherwise
+    display: str          # "▲+3", or "" for a watch-only currency
+    cls: str              # "up" | "down" | "mid" | "wo"
+    lit: int              # themes lit in Events in play
+    title: str            # hover text
+
+
+@dataclass(frozen=True, slots=True)
+class SessionTile:
+    key: str
+    name: str
+    centres: str
+    chips: tuple[SessionChip, ...]
+    on: bool              # open when the page was built
+    status: str           # as at build time; the page's script updates it
+    hours: str
+
+
+@dataclass(frozen=True, slots=True)
+class WatchList:
+    key: str
+    title: str
+    items: tuple[str, ...]
+    shown: bool
+
+
+@dataclass(frozen=True, slots=True)
+class SessionsView:
+    tiles: tuple[SessionTile, ...]
+    watch: tuple[WatchList, ...]
+    next_up: str
+    data_json: str        # windows and events for the page's clock
+
+
+def _dur(ms: int) -> str:
+    """Same wording as the page's script: 42m, 3h 12m, 1d 4h."""
+    m = max(0, ms // 60000)
+    if m < 60:
+        return f"{m}m"
+    h = m // 60
+    if h < 24:
+        return f"{h}h {m % 60}m"
+    return f"{h // 24}d {h % 24}h"
+
+
+def _arrow(total: int) -> str:
+    if total == 0:
+        return "0"
+    return ("▲" if total > 0 else "▼") + f"{total:+d}"
+
+
+def _session_chip(code: str, by_code: Mapping[str, "CurrencyView"]) -> SessionChip:
+    c = by_code.get(code)
+    if c is None:
+        return SessionChip(code, "", "", "wo", 0,
+                           "Watched in this session; not scored on this board")
+    lit = (len(c.inplay.themes) + c.inplay.more) if c.inplay else 0
+    cls = "up" if c.total > 0 else "down" if c.total < 0 else "mid"
+    title = f"{c.code}: {c.band_label} {c.total_display}"
+    if lit:
+        title += f" · {lit} in play"
+    return SessionChip(code, f"#{code.lower()}", _arrow(c.total), cls, lit, title)
+
+
+def _tile_status(key: str, t: datetime,
+                 wins: tuple[sess.Window, ...]) -> tuple[bool, str, str]:
+    mine = [w for w in wins if w.key == key]
+    cur = next((w for w in mine if w.start <= t < w.end), None)
+    if cur:
+        return (True,
+                f"OPEN · closes in {_dur(sess.epoch_ms(cur.end) - sess.epoch_ms(t))}",
+                f"{sess.manila_hm(cur.start)} – {sess.manila_hm(cur.end)}")
+    nxt = next((w for w in mine if w.start > t), None)
+    if nxt:
+        return (False,
+                f"opens {sess.manila_day(nxt.start)} · in "
+                f"{_dur(sess.epoch_ms(nxt.start) - sess.epoch_ms(t))}",
+                f"{sess.manila_hm(nxt.start)} – {sess.manila_hm(nxt.end)}")
+    return (False, "times unavailable", "")
+
+
+def _next_label(e: EventLine, code: str) -> str:
+    return f"{code} · {e.title} · {e.when.strftime('%a %H:%M')}"
+
+
+def sessions_view(now: datetime,
+                  currencies: Sequence["CurrencyView"],
+                  weeks: Mapping[Currency, tuple[EventLine, ...]]) -> SessionsView:
+    """The session strip. Raises if the time-zone database is missing."""
+    import json
+    wins = sess.windows(now)
+    closed = sess.closed_periods(now)
+    state = sess.state_at(now, wins, closed)
+    by_code = {c.code: c for c in currencies}
+
+    tiles = []
+    for s in sess.SESSIONS:
+        on, status, hours = _tile_status(s.key, now, wins)
+        if state.closed:
+            status = "closed"
+        tiles.append(SessionTile(
+            key=s.key, name=s.name, centres=s.centres,
+            chips=tuple(_session_chip(code, by_code) for code in s.currencies),
+            on=on, status=status, hours=hours))
+
+    # The current weekend if we are in one, else the next — the page may
+    # be read long after it was built, so the closed list always has it.
+    reopen = next((c.end for c in closed if now < c.end), None)
+    watch = []
+    for key, items in sess.watch_lists().items():
+        if key == "closed" and reopen is not None:
+            items = (f"Reopens {sess.manila_day(reopen)} Manila "
+                     f"(Sunday 17:00 New York)",) + items
+        watch.append(WatchList(key, sess.WATCH_TITLE[key], items,
+                               key == state.watch_key))
+
+    upcoming = sorted(
+        ((e.when, c.value, e) for c, lines in weeks.items() for e in lines
+         if e.impact == "high" and e.when > now),
+        key=lambda x: (x[0], x[1], x[2].title))[:24]
+    events = [{"t": sess.epoch_ms(w), "x": _next_label(e, code)}
+              for w, code, e in upcoming]
+    next_up = (f"{events[0]['x']} · in "
+               f"{_dur(events[0]['t'] - sess.epoch_ms(now))}"
+               if events else "")
+
+    data = {
+        "w": [{"k": w.key, "s": sess.epoch_ms(w.start), "e": sess.epoch_ms(w.end),
+               "sd": sess.manila_day(w.start), "sh": sess.manila_hm(w.start),
+               "eh": sess.manila_hm(w.end)} for w in wins],
+        "c": [{"s": sess.epoch_ms(c.start), "e": sess.epoch_ms(c.end),
+               "ed": sess.manila_day(c.end)} for c in closed],
+        "ev": events,
+    }
+    # Safe inside <script>: no "<", ">" or "&" can survive as themselves.
+    blob = (json.dumps(data, ensure_ascii=True, separators=(",", ":"))
+            .replace("<", "\\u003c").replace(">", "\\u003e")
+            .replace("&", "\\u0026"))
+    return SessionsView(tuple(tiles), tuple(watch), next_up, blob)
 
 
 def _component_view(reading: CurrencyReading, kind: ComponentKind) -> ComponentView:
@@ -236,7 +382,8 @@ def build(board: Board, *, live: bool, banner: str = "",
           next_week: bool = False,
           week_note: str = "",
           inplay: Mapping[Currency, CardEvents] | None = None,
-          now: datetime | None = None) -> BoardView:
+          now: datetime | None = None,
+          sessions: bool = False) -> BoardView:
     stories = stories or {}
     weeks = weeks or {}
     now = now or board.generated_at
@@ -303,4 +450,14 @@ def build(board: Board, *, live: bool, banner: str = "",
             .astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         week_label="NEXT WEEK" if next_week else "THIS WEEK",
         week_note=week_note,
+        sessions=_sessions_or_none(now, currencies, weeks) if sessions else None,
     )
+
+
+def _sessions_or_none(now, currencies, weeks) -> SessionsView | None:
+    # A missing time-zone database must cost the strip, never the board.
+    try:
+        return sessions_view(now, currencies, weeks)
+    except Exception as exc:                      # noqa: BLE001
+        print(f"sessions: strip left off ({type(exc).__name__}: {exc})")
+        return None

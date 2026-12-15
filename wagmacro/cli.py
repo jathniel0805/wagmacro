@@ -350,7 +350,8 @@ def main() -> int:
                            stories=stories, weeks=weeks,
                            next_week=display.next_week,
                            week_note=display.note,
-                           inplay=display.inplay, now=now)
+                           inplay=display.inplay, now=now,
+                           sessions=True)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(html.render(view), encoding="utf-8")
 

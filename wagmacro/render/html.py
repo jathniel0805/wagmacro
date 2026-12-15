@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from html import escape
 
-from .viewmodel import BoardView, CurrencyView
+from .viewmodel import BoardView, CurrencyView, SessionsView
 
 # Layout: a ranked summary strip over expanded per-currency rows — the
 # order a trader scans in, summary before detail.
@@ -231,6 +231,40 @@ details.tech > summary .sc{letter-spacing:.02em; font-weight:500;
         font-weight:600; margin-right:8px}
 .more{font-size:11.5px; color:var(--faint); margin:10px 0 0}
 
+/* ---- market sessions ---- */
+.sess{margin:18px 0 22px; background:var(--surface); border:1px solid var(--line);
+      border-radius:8px; padding:14px 16px 16px}
+.ses-hd{display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline;
+        margin-bottom:10px}
+.ses-hd b{font-size:10.5px; letter-spacing:.1em; color:var(--faint); font-weight:600}
+.ses-hd .ses-clk{margin-left:auto; font-size:12px; color:var(--muted)}
+.ses-row{display:grid; gap:8px;
+         grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.ses-t{background:var(--raised); border:1px solid var(--line); border-radius:7px;
+       padding:10px 12px; min-width:0}
+.ses-t.on{border-color:var(--accent)}
+.ses-nm{font-size:11px; letter-spacing:.09em; font-weight:600; color:var(--muted)}
+.ses-t.on .ses-nm{color:var(--accent)}
+.ses-cen{font-size:11px; color:var(--faint); margin:1px 0 0}
+.ses-st{font-size:12px; color:var(--muted); margin:6px 0 0}
+.ses-t.on .ses-st{color:var(--fg); font-weight:500}
+.ses-hr{font-size:11px; color:var(--faint); margin:1px 0 0}
+.ses-cc{display:flex; flex-wrap:wrap; gap:4px; margin-top:8px}
+.ses-c{font-size:11.5px; padding:2px 6px; border-radius:4px; border:1px solid var(--line);
+       background:var(--surface); color:var(--fg); text-decoration:none; white-space:nowrap}
+a.ses-c:hover{border-color:var(--accent)}
+.ses-c.up .v{color:var(--bull)} .ses-c.down .v{color:var(--bear)}
+.ses-c.mid .v{color:var(--flat)}
+.ses-c.wo{color:var(--faint); border-style:dashed}
+.ses-c .lit{color:var(--warn); margin-left:3px}
+.ses-w{margin-top:12px}
+.ses-w .lab{margin-bottom:6px}
+.ses-w ul{margin:0; padding-left:18px; font-size:12.5px; line-height:1.55}
+.ses-next{font-size:12.5px; color:var(--muted); margin:10px 0 0; overflow-wrap:anywhere}
+.ses-next b{font-size:10.5px; letter-spacing:.09em; color:var(--faint);
+            font-weight:600; margin-right:8px}
+.ses-key{font-size:11px; color:var(--faint); margin:8px 0 0}
+
 /* ---- sources ---- */
 .sources{margin-top:34px; padding-top:18px; border-top:1px solid var(--line)}
 .sources h2{font-size:11px; letter-spacing:.1em; color:var(--muted);
@@ -413,6 +447,102 @@ def _row(c: CurrencyView, week_label: str = "THIS WEEK") -> str:
     )
 
 
+# Mirrors explain.sessions.state_at and viewmodel._tile_status, so the
+# strip keeps telling the time between hourly rebuilds. It only toggles
+# classes and the hidden flag and writes textContent — never markup.
+_SESSIONS_JS = (
+    '<script>(function(){'
+    'var d;try{d=JSON.parse(document.getElementById("ses-data").textContent);}'
+    'catch(e){return;}'
+    'var K=["asia","london","ny"];'
+    'function dur(ms){var m=Math.max(0,Math.floor(ms/60000));'
+    'if(m<60)return m+"m";var h=Math.floor(m/60);'
+    'if(h<24)return h+"h "+(m%60)+"m";return Math.floor(h/24)+"d "+(h%24)+"h";}'
+    'function tick(){var t=Date.now(),open=[],shut=null,i;'
+    'for(i=0;i<d.c.length;i++){if(d.c[i].s<=t&&t<d.c[i].e)shut=d.c[i];}'
+    'K.forEach(function(k){var el=document.getElementById("ses-"+k);if(!el)return;'
+    'var st=el.querySelector(".ses-st"),hr=el.querySelector(".ses-hr");'
+    'var cur=null,nx=null;d.w.forEach(function(w){if(w.k!==k)return;'
+    'if(w.s<=t&&t<w.e)cur=w;else if(w.s>t&&(!nx||w.s<nx.s))nx=w;});'
+    'if(cur){open.push(k);el.classList.add("on");'
+    'st.textContent="OPEN \\u00b7 closes in "+dur(cur.e-t);hr.textContent=cur.sh+" \\u2013 "+cur.eh;}'
+    'else{el.classList.remove("on");'
+    'st.textContent=shut?"closed":(nx?"opens "+nx.sd+" \\u00b7 in "+dur(nx.s-t):"times unavailable");'
+    'hr.textContent=nx?nx.sh+" \\u2013 "+nx.eh:"";}});'
+    'var last=0;d.w.forEach(function(w){if(w.e>last)last=w.e;});'
+    'var key=t>=last?"":shut?"closed":(open.indexOf("london")>=0&&open.indexOf("ny")>=0)?"overlap":'
+    'open.indexOf("ny")>=0?"ny":open.indexOf("london")>=0?"london":'
+    'open.indexOf("asia")>=0?"asia":"between";'
+    'document.querySelectorAll(".ses-w").forEach(function(w){'
+    'w.hidden=w.getAttribute("data-k")!==key;});'
+    'var ro=document.getElementById("ses-reopen");'
+    'if(ro&&shut)ro.textContent="Reopens "+shut.ed+" Manila (Sunday 17:00 New York)";'
+    'var nu=document.getElementById("ses-next"),ev=null;'
+    'for(i=0;i<d.ev.length;i++){if(d.ev[i].t>t){ev=d.ev[i];break;}}'
+    'if(nu){nu.textContent=!key?"Session times are out of date \\u2014 the board has not updated":'
+    'ev?ev.x+" \\u00b7 in "+dur(ev.t-t):"No more high-impact releases on this calendar";}'
+    'var ck=document.getElementById("ses-clk");'
+    'if(ck){try{ck.textContent=new Date(t).toLocaleString("en-GB",{timeZone:"Asia/Manila",'
+    'weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false})+" Manila";}catch(e){}}}'
+    'tick();setInterval(tick,30000);})();</script>'
+)
+
+
+def _sessions(sv: SessionsView | None) -> str:
+    if sv is None:
+        return ""
+
+    def chip(c) -> str:
+        lit = f'<span class="lit">&bull;{c.lit}</span>' if c.lit else ""
+        if c.cls == "wo":
+            return (f'<span class="ses-c wo mono" title="{escape(c.title)}">'
+                    f"{escape(c.code)}</span>")
+        return (f'<a class="ses-c {c.cls} mono" href="{escape(c.href)}" '
+                f'title="{escape(c.title)}">{escape(c.code)} '
+                f'<span class="v">{escape(c.display)}</span>{lit}</a>')
+
+    tiles = "".join(
+        f'<div class="ses-t{" on" if t.on else ""}" id="ses-{escape(t.key)}">'
+        f'<div class="ses-nm">{escape(t.name)}</div>'
+        f'<p class="ses-cen">{escape(t.centres)}</p>'
+        f'<p class="ses-st mono">{escape(t.status)}</p>'
+        f'<p class="ses-hr mono">{escape(t.hours)}</p>'
+        f'<div class="ses-cc">{"".join(chip(c) for c in t.chips)}</div>'
+        f"</div>"
+        for t in sv.tiles)
+
+    def items(w) -> str:
+        out = []
+        for i, item in enumerate(w.items):
+            rid = ' id="ses-reopen"' if w.key == "closed" and i == 0 \
+                and item.startswith("Reopens") else ""
+            out.append(f"<li{rid}>{escape(item)}</li>")
+        return "".join(out)
+
+    watch = "".join(
+        f'<div class="ses-w" data-k="{escape(w.key)}"{"" if w.shown else " hidden"}>'
+        f'<div class="lab">{escape(w.title)}</div><ul>{items(w)}</ul></div>'
+        for w in sv.watch)
+    nxt = escape(sv.next_up) if sv.next_up else \
+        "No more high-impact releases on this calendar"
+    return (
+        '<section class="sess" aria-label="Market sessions">'
+        '<div class="ses-hd"><b>MARKET SESSIONS &middot; MANILA TIME</b>'
+        '<span class="ses-clk mono" id="ses-clk"></span></div>'
+        f'<div class="ses-row">{tiles}</div>'
+        f"{watch}"
+        f'<p class="ses-next"><b>NEXT HIGH-IMPACT</b>'
+        f'<span id="ses-next">{nxt}</span></p>'
+        '<p class="ses-key">Chips show each currency&rsquo;s bias and score; '
+        '<span style="color:var(--warn)">&bull;n</span> = themes lit in Events '
+        'in play. Dashed = watched, not scored. A session open is context, '
+        'not a trade signal.</p>'
+        f'<script type="application/json" id="ses-data">{sv.data_json}</script>'
+        f"{_SESSIONS_JS}"
+        "</section>"
+    )
+
+
 def render(view: BoardView) -> str:
     banner = ""
     if view.banner:
@@ -468,6 +598,8 @@ def render(view: BoardView) -> str:
 
   <div class="strip">{"".join(_chip(c) for c in view.currencies)}</div>
 
+  {_sessions(view.sessions)}
+
   {f'<p class="weeknote">{escape(view.week_note)}</p>' if view.week_note else ""}
   {"".join(_row(c, view.week_label) for c in view.currencies)}
 
@@ -494,6 +626,12 @@ def render(view: BoardView) -> str:
          from the central banks' own feeds and market news, matched to a
          fixed rule book of themes. Each line says how a currency usually
          reacts first, by direction only. They are shown, never scored.</p>
+      <p>Market sessions follow each centre&rsquo;s own clock &mdash; Sydney
+         08:00 to Tokyo 17:00, London 08:00&ndash;17:00 and New York
+         08:00&ndash;17:00 local time &mdash; so daylight saving shifts the
+         Manila hours automatically. The FX week runs Sunday 17:00 to Friday
+         17:00 New York time. The things to watch are general guidance for
+         each session, not signals.</p>
     </div>
   </div>
 </div>
