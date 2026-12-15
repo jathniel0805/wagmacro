@@ -9,8 +9,8 @@ from __future__ import annotations
 
 from html import escape
 
-from .viewmodel import (BoardView, CurrencyView, LinksView, SessionsView,
-                        WatchCardView)
+from .viewmodel import (BoardView, CurrencyView, LinksView, MarketsView,
+                        SessionsView, WatchCardView)
 
 # Layout: a ranked summary strip over expanded per-currency rows — the
 # order a trader scans in, summary before detail.
@@ -286,6 +286,55 @@ a.ses-c:hover{border-color:var(--accent)}
          margin:30px 0 10px}
 @media (max-width:460px){ .lk-grid{grid-template-columns:minmax(0,1fr)} }
 
+/* ---- risk mood and pairs monitor ---- */
+.mkt{margin:0 0 22px; background:var(--surface); border:1px solid var(--line);
+     border-radius:8px; padding:14px 16px 16px}
+.mk-hd{display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline; margin-bottom:10px}
+.mk-hd b{font-size:10.5px; letter-spacing:.1em; color:var(--faint); font-weight:600}
+.mk-hd .mk-r{margin-left:auto; font-size:12px; color:var(--muted)}
+.mood-l{font-size:18px; font-weight:600}
+.mood-l.up{color:var(--bull)} .mood-l.down{color:var(--bear)} .mood-l.mid{color:var(--flat)}
+.mk-k{font-size:12px; color:var(--muted)}
+.sig{display:grid; gap:8px; grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
+.sg{background:var(--raised); border:1px solid var(--line); border-radius:7px;
+    padding:9px 11px; min-width:0}
+.sg .n{font-size:10.5px; letter-spacing:.07em; color:var(--muted); font-weight:600}
+.sg .v{font-size:14px; margin-top:3px; overflow-wrap:anywhere}
+.sg .r{font-size:11.5px; margin-top:3px; color:var(--flat)}
+.sg.up .r{color:var(--bull)} .sg.down .r{color:var(--bear)}
+.mk-ctx{font-size:12px; color:var(--faint); margin:8px 0 0}
+.mk-sw{display:flex; flex-wrap:wrap; gap:4px; align-items:baseline; margin-top:10px}
+.mk-c{font-size:11.5px; padding:2px 7px; border-radius:4px; border:1px solid var(--line);
+      background:var(--raised)}
+.mk-c.up{color:var(--bull)} .mk-c.down{color:var(--bear)} .mk-c.mid{color:var(--flat)}
+.mk-why{font-size:13px; line-height:1.55; margin:10px 0 0; max-width:80ch}
+.mk-sum{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px}
+.mk-s{font-size:12px; padding:3px 8px; border-radius:4px; border:1px solid var(--line);
+      background:var(--raised)}
+.mk-s.il{color:var(--bull)} .mk-s.ag{color:var(--bear)} .mk-s.fl,.mk-s.nv{color:var(--flat)}
+.mk-s.bg{color:var(--warn)}
+.mon-w{overflow-x:auto}
+.mon{width:100%; border-collapse:collapse; font-size:12.5px; min-width:640px}
+.mon th{color:var(--faint); font-weight:600; text-align:left; padding:6px 8px;
+        border-bottom:1px solid var(--line); font-size:10.5px; letter-spacing:.06em}
+.mon td{padding:6px 8px; border-bottom:1px solid var(--raised); vertical-align:middle}
+.mon .grp td{color:var(--faint); font-size:10.5px; letter-spacing:.08em; font-weight:600;
+             padding-top:12px; border-bottom:none}
+.mon .pc{font-weight:600; white-space:nowrap}
+.mon .pc small{display:block; font-weight:400; color:var(--faint); font-size:10.5px}
+.mon .up{color:var(--bull)} .mon .down{color:var(--bear)} .mon .mid{color:var(--flat)}
+.mon .ex{color:var(--muted); min-width:160px}
+.mon .ex.up b{color:var(--bull)} .mon .ex.down b{color:var(--bear)}
+.st-b{font-size:11px; padding:2px 8px; border-radius:4px; white-space:nowrap;
+      border:1px solid var(--line)}
+.st-b.il{color:var(--bull); border-color:var(--bull-dim)}
+.st-b.ag{color:var(--bear); border-color:var(--bear-dim)}
+.st-b.fl,.st-b.nv{color:var(--flat)}
+.rg{position:relative; height:6px; width:72px; background:var(--raised); border-radius:3px}
+.rg i{position:absolute; top:-2px; width:3px; height:10px; background:var(--fg);
+      border-radius:1px; margin-left:-1px}
+.mk-foot{font-size:11px; color:var(--faint); margin:10px 0 0}
+
 /* ---- sources ---- */
 .sources{margin-top:34px; padding-top:18px; border-top:1px solid var(--line)}
 .sources h2{font-size:11px; letter-spacing:.1em; color:var(--muted);
@@ -405,6 +454,82 @@ def _inplay(c: CurrencyView) -> str:
         body += ('<p class="soon"><b>COMING UP</b>'
                  + " · ".join(escape(x) for x in p.coming_up) + '</p>')
     return f'<div class="inplay">{head}{body}</div>'
+
+
+def _markets(mv: MarketsView | None) -> str:
+    """Risk mood, then the pairs monitor. Display only."""
+    if mv is None:
+        return ""
+    md, mo = mv.mood, mv.monitor
+    sigs = "".join(
+        f'<div class="sg {s.cls}"><div class="n">{escape(s.name)}</div>'
+        f'<div class="v mono">{escape(s.value)}</div>'
+        f'<div class="r">{escape(s.reading)}</div></div>'
+        for s in md.signals)
+    strength = "".join(
+        f'<span class="mk-c mono {c}">{escape(code)} {escape(v)}</span>'
+        for code, v, c in md.strength)
+    strength = (f'<div class="mk-sw"><span class="mk-k">Strength today:</span>'
+                f'{strength}</div>') if strength else ""
+    arrow = {"up": "&#9650; ", "down": "&#9660; ", "mid": ""}[md.cls]
+    mood = (
+        '<section class="mkt" aria-label="Risk mood">'
+        f'<div class="mk-hd"><b>RISK MOOD</b>'
+        f'<span class="mood-l {md.cls}">{arrow}{escape(md.label)}</span>'
+        f'<span class="mk-k">{escape(md.counts)}</span>'
+        f'<span class="mk-r mono">{escape(mo.as_of)}</span></div>'
+        f'<div class="sig">{sigs}</div>'
+        f'<p class="mk-ctx">{escape(md.context)}</p>'
+        f"{strength}"
+        f'<p class="mk-why">{escape(md.sentence)}</p>'
+        "</section>")
+
+    def rowhtml(r) -> str:
+        name = f"<small>{escape(r.name)}</small>" if r.name else ""
+        note = f"<small>{escape(r.note)}</small>" if r.note else ""
+        pos = (f'<div class="rg" title="where it sits in today\'s range">'
+               f'<i style="left:{r.pos * 100:.0f}%"></i></div>') if r.pos is not None else ""
+        return (f"<tr><td class=\"pc\">{escape(r.code)}{name}</td>"
+                f'<td class="mono">{escape(r.price)}{note}</td>'
+                f'<td class="mono {r.today_cls}">{escape(r.today)}</td>'
+                f'<td><span class="st-b {r.status_cls}">{escape(r.status)}</span></td>'
+                f'<td class="ex {r.expects_cls}">{_bold_arrow(r.expects)}</td>'
+                f'<td class="mono {r.session_cls}">{escape(r.session)}</td>'
+                f"<td>{pos}</td></tr>")
+
+    body = "".join(
+        f'<tr class="grp"><td colspan="7">{escape(title)}</td></tr>'
+        + "".join(rowhtml(r) for r in rows)
+        for title, rows in mo.groups)
+    tally = "".join(f'<span class="mk-s {c} mono">{escape(lbl)} {n}</span>'
+                    for lbl, n, c in mo.counts)
+    if mo.biggest:
+        tally += f'<span class="mk-s bg">{escape(mo.biggest)}</span>'
+    missing = f'<p class="mk-foot">{escape(mo.missing)}</p>' if mo.missing else ""
+    monitor = (
+        '<section class="mkt" aria-label="Pairs monitor">'
+        f'<div class="mk-hd"><b>PAIRS MONITOR &middot; 28 PAIRS, METALS AND OIL</b>'
+        f'<span class="mk-r mono">{escape(mo.as_of)}</span></div>'
+        f'<div class="mk-sum">{tally}</div>'
+        '<div class="mon-w"><table class="mon"><thead><tr>'
+        '<th>PAIR</th><th>PRICE</th><th>TODAY</th><th>STATUS</th>'
+        f'<th>BOARD EXPECTS</th><th>{escape(mo.session_title)}</th>'
+        "<th>DAY RANGE</th></tr></thead>"
+        f"<tbody>{body}</tbody></table></div>"
+        f"{missing}"
+        '<p class="mk-foot">Today = since the 17:00 New York close. Flat = moved '
+        "less than a quarter of its usual daily range. Board expects = base "
+        "score against quote score (a gap of 2 or more). Prices: Yahoo Finance, "
+        "unofficial, for testing; metals and oil are futures.</p>"
+        "</section>")
+    return mood + monitor
+
+
+def _bold_arrow(text: str) -> str:
+    """Bold the leading ▲/▼ so it takes the row's colour."""
+    if text[:1] in ("▲", "▼"):
+        return f"<b>{escape(text[:1])}</b>{escape(text[1:])}"
+    return escape(text)
 
 
 def _links(lv: LinksView | None) -> str:
@@ -683,6 +808,7 @@ def render(view: BoardView) -> str:
   <div class="strip">{"".join(_chip(c) for c in view.currencies)}</div>
 
   {_sessions(view.sessions)}
+  {_markets(view.markets)}
 
   {f'<p class="weeknote">{escape(view.week_note)}</p>' if view.week_note else ""}
   {"".join(_row(c, view.week_label) for c in view.currencies)}
@@ -724,6 +850,13 @@ def render(view: BoardView) -> str:
          flags links that have recently changed. They describe the past
          month, not the next one, and are never scored. CHF, CNH and SGD
          are shown for context only.</p>
+      <p>Risk mood and the pairs monitor read hourly prices from Yahoo
+         Finance &mdash; an unofficial source used for testing &mdash; with
+         the ECB&rsquo;s daily fixes as a fallback for the pairs. Gold, silver,
+         oil and copper are futures, so their level sits a little apart from
+         a broker&rsquo;s spot price. &ldquo;Board expects&rdquo; compares the
+         two currencies&rsquo; scores; it is a description of the board, not a
+         forecast, and nothing here is scored.</p>
     </div>
   </div>
 </div>

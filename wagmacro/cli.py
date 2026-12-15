@@ -296,9 +296,42 @@ def _links(now: datetime):
         built = links_mod.build(series, fx_rates.ECB_CODE) if series else None
         if series and built is None:
             print("links: not enough exchange-rate history yet")
-        return built, (stamp,)
+        return built, (stamp,), series
     except Exception as exc:                              # noqa: BLE001
         print(f"links: left off ({type(exc).__name__}: {exc})")
+        return None, (), {}
+
+
+def _markets(now: datetime, board, fx_series: dict):
+    """Prices -> risk mood and pairs monitor. A failure costs the two
+    panels, never the board."""
+    from .explain import markets as mk
+    from .explain import sessions as sess
+    from .ingest import prices as prices_mod
+    try:
+        got = prices_mod.fetch(fx_series)
+        wins = sess.windows(now)
+        open_now = [w for w in wins if w.start <= now < w.end]
+        session_start = max((w.start for w in open_now), default=None)
+        name = None
+        if open_now:
+            key = max(open_now, key=lambda w: w.start).key
+            name = next(s.name for s in sess.SESSIONS if s.key == key)
+        weekend = any(c.start <= now < c.end for c in sess.closed_periods(now))
+        moves = {code: mk.move(p, now, session_start) for code, p in got.items()}
+        scores = {r.currency.value: r.total for r in board.readings}
+        ok = sum(1 for p in got.values() if p.source == "yahoo")
+        fell = sorted(c for c, p in got.items() if p.source != "yahoo")
+        stamp = SourceStamp(
+            name="prices", url=prices_mod.yahoo_url("EURUSD=X"),
+            retrieved_at=datetime.now(timezone.utc), data_dated=now.date(),
+            transport="http" if ok else "unavailable", ok=ok == len(got),
+            detail=f"Yahoo {ok}/{len(got)} instruments (unofficial, testing)"
+                   + (f"; fallback or missing: {' '.join(fell)}" if fell else ""))
+        view = viewmodel.markets_view(moves, scores, now, name, weekend)
+        return view, (stamp,)
+    except Exception as exc:                              # noqa: BLE001
+        print(f"markets: left off ({type(exc).__name__}: {exc})")
         return None, ()
 
 
@@ -364,9 +397,11 @@ def main() -> int:
 
     # Linked currencies — DISPLAY ONLY, read after the board is scored
     # and archived, so nothing here can reach a score or the history.
-    links, fx_stamps = None, ()
+    links, fx_stamps, markets_view = None, (), None
     if not args.sample:
-        links, fx_stamps = _links(now)
+        links, fx_stamps, fx_series = _links(now)
+        markets_view, price_stamps = _markets(now, board, fx_series)
+        fx_stamps = fx_stamps + price_stamps
 
     view = viewmodel.build(board, live=live, banner=banner,
                            stories=stories, weeks=weeks,
@@ -375,7 +410,8 @@ def main() -> int:
                            inplay=display.inplay, now=now,
                            sessions=True,
                            links=links, links_run=not args.sample,
-                           extra_sources=fx_stamps)
+                           extra_sources=fx_stamps,
+                           markets=markets_view)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(html.render(view), encoding="utf-8")
 

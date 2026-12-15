@@ -19,6 +19,7 @@ from ..explain.guide import NAME
 from ..explain.rulebook import card_lines
 from ..explain.story import Story
 from ..explain import links as lk
+from ..explain import markets as mk
 from ..explain import sessions as sess
 from ..explain.week import EventLine, stale_after, to_manila
 
@@ -130,6 +131,58 @@ class WatchCardView:
 
 
 @dataclass(frozen=True, slots=True)
+class SignalView:
+    name: str
+    value: str
+    reading: str
+    cls: str              # "up" (risk-on) | "down" (risk-off) | "mid"
+
+
+@dataclass(frozen=True, slots=True)
+class MoodView:
+    label: str
+    cls: str
+    counts: str           # "5 of 7 point risk-off · 1 risk-on"
+    signals: tuple[SignalView, ...]
+    context: str          # oil, shown but not counted
+    sentence: str
+    strength: tuple[tuple[str, str, str], ...]   # (code, "+0.6", cls)
+
+
+@dataclass(frozen=True, slots=True)
+class RowView:
+    code: str
+    name: str
+    price: str
+    today: str
+    today_cls: str
+    session: str
+    session_cls: str
+    expects: str
+    expects_cls: str
+    status: str           # shown label
+    status_cls: str       # "il" | "ag" | "fl" | "nv"
+    pos: float | None     # 0..1 in today's range
+    note: str             # "last session", "ECB daily fix", ...
+
+
+@dataclass(frozen=True, slots=True)
+class MonitorView:
+    as_of: str
+    session_title: str    # "SINCE LONDON OPEN"
+    counts: tuple[tuple[str, int, str], ...]     # (label, n, cls)
+    biggest: str          # "Biggest divergence: GBPJPY" or ""
+    groups: tuple[tuple[str, tuple[RowView, ...]], ...]
+    missing: str          # "Unavailable: NIKKEI" or ""
+
+
+@dataclass(frozen=True, slots=True)
+class MarketsView:
+    mood: MoodView
+    monitor: MonitorView
+
+
+@dataclass(frozen=True, slots=True)
 class CurrencyView:
     code: str
     total: int
@@ -175,6 +228,7 @@ class BoardView:
     week_note: str = ""
     sessions: "SessionsView | None" = None    # None = strip left off
     watch_cards: tuple[WatchCardView, ...] = ()
+    markets: MarketsView | None = None        # None = prices not run
 
 
 @dataclass(frozen=True, slots=True)
@@ -349,6 +403,101 @@ def links_view(code: str, links: lk.Links | None) -> LinksView:
     )
 
 
+def _signed(x: float | None, fmt: str = "{:+.2f}%") -> str:
+    """Signed number with a real minus; a value that rounds to zero shows
+    no sign at all, never "−0.00"."""
+    if x is None:
+        return "—"
+    out = fmt.format(x)
+    if not any(ch in "123456789" for ch in out):
+        return out.lstrip("+-")
+    return out.replace("-", "−")
+
+
+def _cls(x: float | None) -> str:
+    return "mid" if not x else ("up" if x > 0 else "down")
+
+
+STATUS_LABEL = {"against": ("Against", "ag"), "in line": ("In line", "il"),
+                "flat": ("Flat", "fl"), "no view": ("No view", "nv"),
+                "no data": ("No data", "nv")}
+
+
+def _row_view(r: mk.Row) -> RowView:
+    from ..ingest.prices import BY_CODE
+    m, inst = r.move, BY_CODE[r.move.code]
+    price = "—" if m.price is None else f"{m.price:,.{inst.decimals}f}"
+    note = m.note if m.source in ("ecb", "coingecko", "") else (
+        "" if m.live else "last session")
+    arrow = "▲ " if r.expects > 0 else "▼ " if r.expects < 0 else ""
+    label, cls = STATUS_LABEL[r.status]
+    return RowView(
+        code=m.code, name=inst.name if inst.name != m.code else "",
+        price=price, today=_signed(m.pct), today_cls=_cls(m.pct),
+        session=_signed(m.session_pct), session_cls=_cls(m.session_pct),
+        expects=arrow + r.why,
+        expects_cls="up" if r.expects > 0 else "down" if r.expects < 0 else "mid",
+        status=label, status_cls=cls, pos=m.day_pos, note=note)
+
+
+def markets_view(moves: dict[str, "mk.Move"], scores: dict[str, int],
+                 now: datetime, session_name: str | None,
+                 weekend: bool) -> MarketsView:
+    from ..ingest.prices import INSTRUMENTS
+    strong = mk.strength(moves)
+    md = mk.mood(moves, strong, weekend)
+    cls = {"Risk-off": "down", "Risk-on": "up", "Mixed": "mid"}[md.label]
+    counts = f"{md.off} of {mk.SIGNALS} point risk-off · {md.on} risk-on"
+    sig_cls = {1: "up", -1: "down", 0: "mid"}
+    oil = [moves.get(c) for c in ("WTI", "BRENT")]
+    context = "Oil WTI " + _signed(oil[0].pct if oil[0] else None, "{:+.1f}%") \
+        + " · Brent " + _signed(oil[1].pct if oil[1] else None, "{:+.1f}%") \
+        + " — shown, not counted"
+    mood_view = MoodView(
+        label=md.label, cls=cls, counts=counts,
+        signals=tuple(SignalView(x.name, x.value, x.reading, sig_cls[x.vote])
+                      for x in md.signals),
+        context=context, sentence=md.sentence,
+        strength=tuple((c, _signed(v, "{:+.2f}"), _cls(round(v, 2)))
+                       for c, v in sorted(strong.items(), key=lambda kv: -kv[1])))
+
+    rows = [mk.row(moves[i.code], scores) for i in INSTRUMENTS
+            if i.kind in ("fx", "metal", "energy") and i.code in moves]
+    fx = [r for r in rows if _is_fx(r)]
+    other = [r for r in rows if not _is_fx(r)]
+    order = (("AGAINST THE BOARD", "against"), ("IN LINE", "in line"),
+             ("FLAT", "flat"), ("NO VIEW", "no view"), ("NO DATA", "no data"))
+    groups = []
+    for title, key in order:
+        g = sorted((r for r in fx if r.status == key),
+                   key=lambda r: (-r.stretch, r.move.code))
+        if g:
+            groups.append((title, tuple(_row_view(r) for r in g)))
+    groups.append(("METALS AND OIL · FUTURES",
+                   tuple(_row_view(r) for r in other)))
+    tally = [("In line", sum(r.status == "in line" for r in rows), "il"),
+             ("Against", sum(r.status == "against" for r in rows), "ag"),
+             ("Flat", sum(r.status == "flat" for r in rows), "fl"),
+             ("No view", sum(r.status in ("no view", "no data") for r in rows), "nv")]
+    against = sorted((r for r in rows if r.status == "against"),
+                     key=lambda r: -r.stretch)
+    missing = [c for c, m in moves.items() if m.price is None]
+    monitor = MonitorView(
+        as_of=f"as of {to_manila(now).strftime('%a %H:%M')} Manila · hourly",
+        session_title=(f"SINCE {session_name} OPEN" if session_name
+                       else "THIS SESSION"),
+        counts=tuple(tally),
+        biggest=f"Biggest divergence: {against[0].move.code}" if against else "",
+        groups=tuple(groups),
+        missing=("Unavailable this run: " + " ".join(sorted(missing))) if missing else "")
+    return MarketsView(mood_view, monitor)
+
+
+def _is_fx(r: "mk.Row") -> bool:
+    from ..ingest.prices import BY_CODE
+    return BY_CODE[r.move.code].kind == "fx"
+
+
 def _component_view(reading: CurrencyReading, kind: ComponentKind) -> ComponentView:
     score = reading.component(kind)
     if score is None:
@@ -443,7 +592,8 @@ def build(board: Board, *, live: bool, banner: str = "",
           sessions: bool = False,
           links: "lk.Links | None" = None,
           links_run: bool = False,
-          extra_sources: Sequence[SourceStamp] = ()) -> BoardView:
+          extra_sources: Sequence[SourceStamp] = (),
+          markets: "MarketsView | None" = None) -> BoardView:
     stories = stories or {}
     weeks = weeks or {}
     now = now or board.generated_at
@@ -521,6 +671,7 @@ def build(board: Board, *, live: bool, banner: str = "",
                                     {w.code for w in watch_cards})
                   if sessions else None),
         watch_cards=watch_cards,
+        markets=markets,
     )
 
 
