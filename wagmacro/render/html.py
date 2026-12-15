@@ -9,7 +9,8 @@ from __future__ import annotations
 
 from html import escape
 
-from .viewmodel import BoardView, CurrencyView, SessionsView
+from .viewmodel import (BoardView, CurrencyView, LinksView, SessionsView,
+                        WatchCardView)
 
 # Layout: a ranked summary strip over expanded per-currency rows — the
 # order a trader scans in, summary before detail.
@@ -265,6 +266,26 @@ a.ses-c:hover{border-color:var(--accent)}
             font-weight:600; margin-right:8px}
 .ses-key{font-size:11px; color:var(--faint); margin:8px 0 0}
 
+/* ---- linked currencies ---- */
+.links{border-top:1px solid var(--line); padding:14px 16px 16px}
+.lk-grid{display:grid; gap:6px 14px; grid-template-columns:110px minmax(0,1fr);
+         align-items:baseline}
+.lk-k{font-size:11px; letter-spacing:.06em; color:var(--faint); font-weight:600}
+.lk-v{min-width:0; display:flex; flex-direction:column; gap:4px}
+.lk-i{font-size:12.5px; color:var(--muted); min-width:0; overflow-wrap:anywhere}
+.lk-i .lk-c{color:var(--fg); font-weight:600; margin-right:6px}
+.lk-i .lk-n{margin-right:8px}
+.lk-i .lk-n.up{color:var(--bull)} .lk-i .lk-n.down{color:var(--bear)}
+.lk-i .lk-s{color:var(--warn); margin-left:6px; white-space:nowrap}
+.lk-none{font-size:12.5px; color:var(--faint)}
+.lk-basis{font-size:11px; color:var(--faint); margin:10px 0 0}
+.row.watch .head{padding-bottom:12px}
+.wo-pill{font-size:10.5px; letter-spacing:.09em; font-weight:600; padding:4px 9px;
+         border-radius:999px; border:1px dashed var(--line); color:var(--faint)}
+.watch-h{font-size:11px; letter-spacing:.1em; color:var(--faint); font-weight:600;
+         margin:30px 0 10px}
+@media (max-width:460px){ .lk-grid{grid-template-columns:minmax(0,1fr)} }
+
 /* ---- sources ---- */
 .sources{margin-top:34px; padding-top:18px; border-top:1px solid var(--line)}
 .sources h2{font-size:11px; letter-spacing:.1em; color:var(--muted);
@@ -386,6 +407,64 @@ def _inplay(c: CurrencyView) -> str:
     return f'<div class="inplay">{head}{body}</div>'
 
 
+def _links(lv: LinksView | None) -> str:
+    """Linked currencies. Display only."""
+    if lv is None:
+        return ""
+    head = ('<p class="lab">LINKED CURRENCIES'
+            '<span class="tz">how they have moved together</span></p>')
+    if not lv.available:
+        body = ('<p class="empty">Exchange-rate history is unavailable on this '
+                'run — the links will return when the ECB rates load.</p>')
+        if lv.spillover:
+            body += (f'<div class="lk-grid" style="margin-top:8px">'
+                     f'<span class="lk-k">SPILLOVER</span>'
+                     f'<div class="lk-v"><span class="lk-i">{escape(lv.spillover)}'
+                     f'</span></div></div>')
+        return f'<div class="links">{head}{body}</div>'
+
+    def items(xs, empty: str) -> str:
+        if not xs:
+            return f'<span class="lk-none">{escape(empty)}</span>'
+        out = []
+        for x in xs:
+            note = f'<span class="lk-s">&#9888; {escape(x.note)}</span>' if x.note else ""
+            why = f'<span>{escape(x.reason)}</span>' if x.reason else ""
+            out.append(f'<span class="lk-i"><span class="lk-c mono">{escape(x.code)}</span>'
+                       f'<span class="lk-n mono {x.cls}">{escape(x.value)}</span>'
+                       f'{why}{note}</span>')
+        return "".join(out)
+
+    rows = [
+        ("MOVES WITH", items(lv.with_, "No strong partner lately")),
+        ("MOVES AGAINST", items(lv.against, "No strong opposite lately")),
+    ]
+    if lv.changed:
+        rows.append(("LINK CHANGED", items(lv.changed, "")))
+    rows.append(("SPILLOVER",
+                 f'<span class="lk-i">{escape(lv.spillover)}</span>'))
+    grid = "".join(f'<span class="lk-k">{k}</span><div class="lk-v">{v}</div>'
+                   for k, v in rows)
+    basis = (f'<p class="lk-basis">Correlation of daily strength against the '
+             f'other nine currencies, {escape(lv.basis)}. +1 = always together, '
+             f'&minus;1 = always opposite. Source: ECB. CNH uses the onshore '
+             f'yuan rate (CNY).</p>')
+    return f'<div class="links">{head}<div class="lk-grid">{grid}</div>{basis}</div>'
+
+
+def _watch_card(w: WatchCardView) -> str:
+    return (
+        f'<section class="row watch" id="{escape(w.code.lower())}">'
+        f'<div class="head">'
+        f'<span class="code">{escape(w.code)}</span>'
+        f'<span class="country">{escape(w.country)}</span>'
+        f'<span class="wo-pill">WATCH ONLY &middot; NOT SCORED</span>'
+        f"</div>"
+        f"{_links(w.links)}"
+        f"</section>"
+    )
+
+
 def _row(c: CurrencyView, week_label: str = "THIS WEEK") -> str:
     flags = ""
     if c.derived:
@@ -422,12 +501,14 @@ def _row(c: CurrencyView, week_label: str = "THIS WEEK") -> str:
             f'<div class="a-watch">{_watch(c)}</div>'
             f'</div>'
             f'{_inplay(c)}'
+            f'{_links(c.links)}'
         )
         detail = (f'<details class="tech"><summary>SCORE DETAIL'
                   f'<span class="sc mono">{escape(scores)}</span></summary>'
                   f'<div class="components">{components}</div>{note}</details>')
     else:
-        detail = f'{_inplay(c)}<div class="components">{components}</div>{note}'
+        detail = (f'{_inplay(c)}{_links(c.links)}'
+                  f'<div class="components">{components}</div>{note}')
 
     country = (f'<span class="country">{escape(c.country)}</span>'
                if c.country else "")
@@ -495,6 +576,9 @@ def _sessions(sv: SessionsView | None) -> str:
     def chip(c) -> str:
         lit = f'<span class="lit">&bull;{c.lit}</span>' if c.lit else ""
         if c.cls == "wo":
+            if c.href:
+                return (f'<a class="ses-c wo mono" href="{escape(c.href)}" '
+                        f'title="{escape(c.title)}">{escape(c.code)}</a>')
             return (f'<span class="ses-c wo mono" title="{escape(c.title)}">'
                     f"{escape(c.code)}</span>")
         return (f'<a class="ses-c {c.cls} mono" href="{escape(c.href)}" '
@@ -602,6 +686,8 @@ def render(view: BoardView) -> str:
 
   {f'<p class="weeknote">{escape(view.week_note)}</p>' if view.week_note else ""}
   {"".join(_row(c, view.week_label) for c in view.currencies)}
+  {('<p class="watch-h">WATCH ONLY &middot; NOT SCORED</p>'
+    + "".join(_watch_card(w) for w in view.watch_cards)) if view.watch_cards else ""}
 
   <div class="sources">
     <h2>DATA PROVENANCE</h2>
@@ -632,6 +718,12 @@ def render(view: BoardView) -> str:
          Manila hours automatically. The FX week runs Sunday 17:00 to Friday
          17:00 New York time. The things to watch are general guidance for
          each session, not signals.</p>
+      <p>Linked currencies compare each currency&rsquo;s daily strength
+         against the other nine over the last 20 trading days, from the
+         ECB&rsquo;s euro reference rates (Source: ECB). A 60-day reading
+         flags links that have recently changed. They describe the past
+         month, not the next one, and are never scored. CHF, CNH and SGD
+         are shown for context only.</p>
     </div>
   </div>
 </div>

@@ -286,6 +286,22 @@ def diagnose() -> int:
     return 0
 
 
+def _links(now: datetime):
+    """ECB rates -> linked currencies. A failure costs the links, never
+    the board: the cards then say the links are unavailable."""
+    from .explain import links as links_mod
+    from .ingest import fx_rates
+    try:
+        series, stamp = fx_rates.fetch(now)
+        built = links_mod.build(series, fx_rates.ECB_CODE) if series else None
+        if series and built is None:
+            print("links: not enough exchange-rate history yet")
+        return built, (stamp,)
+    except Exception as exc:                              # noqa: BLE001
+        print(f"links: left off ({type(exc).__name__}: {exc})")
+        return None, ()
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="wagmacro daily board")
     parser.add_argument("--diagnose", action="store_true",
@@ -346,12 +362,20 @@ def main() -> int:
     elif weekend and live:
         print("weekend build — board shown but not archived")
 
+    # Linked currencies — DISPLAY ONLY, read after the board is scored
+    # and archived, so nothing here can reach a score or the history.
+    links, fx_stamps = None, ()
+    if not args.sample:
+        links, fx_stamps = _links(now)
+
     view = viewmodel.build(board, live=live, banner=banner,
                            stories=stories, weeks=weeks,
                            next_week=display.next_week,
                            week_note=display.note,
                            inplay=display.inplay, now=now,
-                           sessions=True)
+                           sessions=True,
+                           links=links, links_run=not args.sample,
+                           extra_sources=fx_stamps)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(html.render(view), encoding="utf-8")
 
