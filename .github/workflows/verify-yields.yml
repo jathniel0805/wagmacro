@@ -17,6 +17,12 @@ name: Diagnose data sources
 #                 a sample rule book of FX themes lights up on them.
 #                 Groundwork for "Events in play". See
 #                 wagmacro/probe/news.py.
+#   5. Markets  — ECB daily exchange rates for the linked-currency
+#                 numbers, and two free price sources (Yahoo, Stooq)
+#                 plus CoinGecko for the pairs monitor and risk mood:
+#                 28 pairs, gold, silver, WTI, Brent, S&P 500, Nikkei,
+#                 DAX, VIX, US 10-year, copper, Bitcoin. See
+#                 wagmacro/probe/markets.py.
 #
 # This replaces the earlier throwaway probe script. The probe answered
 # "which hosts are reachable and in what format"; those answers are now
@@ -45,6 +51,7 @@ jobs:
           python -m unittest wagmacro.tests.test_probe -v
           python -m unittest wagmacro.tests.test_probe_treasury -v
           python -m unittest wagmacro.tests.test_probe_news -v
+          python -m unittest wagmacro.tests.test_probe_markets -v
 
       - name: Diagnose against live publishers
         run: python -m wagmacro.cli --diagnose
@@ -57,3 +64,6 @@ jobs:
 
       - name: Probe news feeds for Events in play
         run: python -m wagmacro.probe.news
+
+      - name: Probe market prices for linked currencies and the pairs monitor
+        run: python -m wagmacro.probe.markets
