@@ -1,0 +1,356 @@
+{
+  "generated_at": "2026-12-16T23:47:27.843748+00:00",
+  "note": "Events in play — display only, never scored",
+  "cards": {
+    "AUD": {
+      "themes": [
+        {
+          "theme": "war",
+          "name": "War and geopolitics",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Trump’s AI terminology makes it into the G20 declaration, which omits the Ukraine war and climate change",
+              "link": "https://www.cnbc.com/2026/12/16/g20-communique-trump-ai-ukraine-war-climate.html",
+              "source": "CNBC",
+              "at": "2026-12-16T10:21:11+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "housing",
+          "name": "Housing market",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "AMP forecasts mild Australian recession in 2027, with house prices falling 18% from peak",
+              "link": "https://investinglive.com/news/amp-forecasts-mild-australian-recession-in-2027-with-house-prices-falling-18-from-peak/",
+              "source": "investingLive",
+              "at": "2026-12-16T01:37:34+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "gold",
+          "name": "Gold",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Australian central bank sells almost half its gold reserves as U.S. dollar strength weighs",
+              "link": "https://www.cnbc.com/2026/12/15/australia-central-bank-gold-sale.html",
+              "source": "CNBC",
+              "at": "2026-12-15T12:45:08+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "CAD": {
+      "themes": [
+        {
+          "theme": "oil",
+          "name": "Oil price shock",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "investingLive Americas FX news wrap 16 Dec: Nasdaq rebounds as the dollar. yields and oil climb",
+              "link": "https://investinglive.com/news/investinglive-americas-fx-news-wrap-16-dec-nasdaq-rebounds-as-the-dollar-yields-and-oil-climb/",
+              "source": "investingLive",
+              "at": "2026-12-16T21:30:39+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "bank_cad",
+          "name": "Bank of Canada",
+          "tone": null,
+          "stories": 5,
+          "headlines": [
+            {
+              "title": "Bank of Canada's Macklem warns AI's \"leverage on leverage\" could turn a tech correction into something bigger",
+              "link": "https://investinglive.com/central-banks/bank-of-canada-s-macklem-warns-ai-s-leverage-on-leverage-could-turn-a-tech-correction-into-something-bigger/",
+              "source": "investingLive",
+              "at": "2026-12-15T19:23:35+00:00"
+            },
+            {
+              "title": "Media Availability: Greater Vancouver Board of Trade",
+              "link": "https://www.bankofcanada.ca/multimedia/media-availability-greater-vancouver-board-trade-2026-12-15/",
+              "source": "BoC",
+              "at": "2026-12-15T16:00:09+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "inflation",
+          "name": "Inflation scare",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Canadian dollar ticks up as greenback dips on mixed U.S. producer inflation data",
+              "link": "https://www.investing.com/news/forex-news/canadian-dollar-ticks-up-as-greenback-dips-on-mixed-us-producer-inflation-data-5088074",
+              "source": "Investing.com",
+              "at": "2026-12-15T18:53:41+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "EUR": {
+      "themes": [
+        {
+          "theme": "oil",
+          "name": "Oil price shock",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "investingLive Americas FX news wrap 16 Dec: Nasdaq rebounds as the dollar. yields and oil climb",
+              "link": "https://investinglive.com/news/investinglive-americas-fx-news-wrap-16-dec-nasdaq-rebounds-as-the-dollar-yields-and-oil-climb/",
+              "source": "investingLive",
+              "at": "2026-12-16T21:30:39+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "bank_eur",
+          "name": "European Central Bank",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "The central bank bonanza rolls on with BOE, ECB and BOJ up next this week",
+              "link": "https://investinglive.com/central-banks/the-central-bank-bonanza-rolls-on-with-boe-ecb-and-boj-up-next-this-week/",
+              "source": "investingLive",
+              "at": "2026-12-15T05:37:48+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "GBP": {
+      "themes": [
+        {
+          "theme": "bank_gbp",
+          "name": "Bank of England",
+          "tone": null,
+          "stories": 5,
+          "headlines": [
+            {
+              "title": "Index-linked Treasury Stock",
+              "link": "https://www.bankofengland.co.uk/news/2026/december/index-linked-treasury-stock-dec-2026",
+              "source": "BoE",
+              "at": "2026-12-16T14:30:00+00:00"
+            },
+            {
+              "title": "Announcement of the publication of the Governor's interview transcript",
+              "link": "https://www.bankofengland.co.uk/news/2026/december/statement-announcing-governors-interview",
+              "source": "BoE",
+              "at": "2026-12-16T10:00:00+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "inflation",
+          "name": "Inflation scare",
+          "tone": null,
+          "stories": 2,
+          "headlines": [
+            {
+              "title": "UK inflation comes in a touch softer in November but the BOE is unlikely to budge",
+              "link": "https://investinglive.com/news/uk-inflation-comes-in-a-touch-softer-in-november-but-the-boe-is-unlikely-to-budge/",
+              "source": "investingLive",
+              "at": "2026-12-16T07:00:21+00:00"
+            },
+            {
+              "title": "UK inflation to offer one last test for the BOE before tomorrow",
+              "link": "https://investinglive.com/news/uk-inflation-to-offer-one-last-test-for-the-boe-before-tomorrow/",
+              "source": "investingLive",
+              "at": "2026-12-16T05:06:19+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "JPY": {
+      "themes": [
+        {
+          "theme": "oil",
+          "name": "Oil price shock",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "investingLive Americas FX news wrap 16 Dec: Nasdaq rebounds as the dollar. yields and oil climb",
+              "link": "https://investinglive.com/news/investinglive-americas-fx-news-wrap-16-dec-nasdaq-rebounds-as-the-dollar-yields-and-oil-climb/",
+              "source": "investingLive",
+              "at": "2026-12-16T21:30:39+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "war",
+          "name": "War and geopolitics",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Trump’s AI terminology makes it into the G20 declaration, which omits the Ukraine war and climate change",
+              "link": "https://www.cnbc.com/2026/12/16/g20-communique-trump-ai-ukraine-war-climate.html",
+              "source": "CNBC",
+              "at": "2026-12-16T10:21:11+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "bank_jpy",
+          "name": "Bank of Japan",
+          "tone": null,
+          "stories": 3,
+          "headlines": [
+            {
+              "title": "BOJ Current Account Balances by Sector (Nov.)",
+              "link": "http://www.boj.or.jp/en/statistics/boj/other/cabs/cabs.xlsx",
+              "source": "BoJ",
+              "at": "2026-12-16T08:00:00+00:00"
+            },
+            {
+              "title": "The central bank bonanza rolls on with BOE, ECB and BOJ up next this week",
+              "link": "https://investinglive.com/central-banks/the-central-bank-bonanza-rolls-on-with-boe-ecb-and-boj-up-next-this-week/",
+              "source": "investingLive",
+              "at": "2026-12-15T05:37:48+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 2,
+      "coming_up": []
+    },
+    "NZD": {
+      "themes": [
+        {
+          "theme": "bank_nzd",
+          "name": "Reserve Bank of New Zealand",
+          "tone": null,
+          "stories": 2,
+          "headlines": [
+            {
+              "title": "New Zealand Q3 GDP grows just 0.3%, half the RBNZ's estimate, as Q2 is revised to zero",
+              "link": "https://investinglive.com/news/new-zealand-q3-gdp-grows-just-0-3-half-the-rbnz-s-estimate-as-q2-is-revised-to-zero/",
+              "source": "investingLive",
+              "at": "2026-12-16T21:48:59+00:00"
+            },
+            {
+              "title": "New Zealand GDP preview: a 0.5% rise may still fall short of the RBNZ's estimate",
+              "link": "https://investinglive.com/news/new-zealand-gdp-preview-a-0-5-rise-may-still-fall-short-of-the-rbnz-s-estimate/",
+              "source": "investingLive",
+              "at": "2026-12-16T21:14:45+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "politics",
+          "name": "Politics and elections",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Uncertainty around election result may be prompting employers to pause recruitment",
+              "link": "https://www.rnz.co.nz/news/business/3242055/uncertainty-around-election-result-may-be-prompting-employers-to-pause-recruitment",
+              "source": "RNZ",
+              "at": "2026-12-16T15:42:53+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "war",
+          "name": "War and geopolitics",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Trump’s AI terminology makes it into the G20 declaration, which omits the Ukraine war and climate change",
+              "link": "https://www.cnbc.com/2026/12/16/g20-communique-trump-ai-ukraine-war-climate.html",
+              "source": "CNBC",
+              "at": "2026-12-16T10:21:11+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "USD": {
+      "themes": [
+        {
+          "theme": "bank_usd",
+          "name": "Federal Reserve",
+          "tone": "mixed",
+          "stories": 7,
+          "headlines": [
+            {
+              "title": "Dollar jumps amid elevated Fed rate hike expectations, weighs on euro and sterling",
+              "link": "https://www.investing.com/news/forex-news/asia-fx-weakens-as-dollar-holds-at-21mth-peak-on-rate-hike-bets-5088908",
+              "source": "Investing.com",
+              "at": "2026-12-16T20:49:22+00:00"
+            },
+            {
+              "title": "Atlanta Fed GDPNow Q4 tracker 1.7% vs 1.5% prior",
+              "link": "https://investinglive.com/news/atlanta-fed-gdpnow-q4-tracker-1-7-vs-1-5-prior/",
+              "source": "investingLive",
+              "at": "2026-12-16T17:18:54+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "inflation",
+          "name": "Inflation scare",
+          "tone": null,
+          "stories": 4,
+          "headlines": [
+            {
+              "title": "Fed's Bowman: Process of lower inflation has stalled over the past two years",
+              "link": "https://investinglive.com/central-banks/fed-s-bowman-process-of-lower-inflation-has-stalled-over-the-past-two-years/",
+              "source": "investingLive",
+              "at": "2026-12-16T14:02:53+00:00"
+            },
+            {
+              "title": "Dollar halts relentless rally after mixed U.S. producer inflation report",
+              "link": "https://www.investing.com/news/forex-news/asia-fx-weakens-as-yuan-falls-on-soft-data-dollar-hits-21mth-high-5086371",
+              "source": "Investing.com",
+              "at": "2026-12-15T20:45:00+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "war",
+          "name": "War and geopolitics",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Trump’s AI terminology makes it into the G20 declaration, which omits the Ukraine war and climate change",
+              "link": "https://www.cnbc.com/2026/12/16/g20-communique-trump-ai-ukraine-war-climate.html",
+              "source": "CNBC",
+              "at": "2026-12-16T10:21:11+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 1,
+      "coming_up": []
+    }
+  }
+}

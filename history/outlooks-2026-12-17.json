@@ -1,0 +1,105 @@
+{
+  "generated_at": "2026-12-16T23:47:27.843748+00:00",
+  "window_end": "2026-12-17T23:47:27.843748+00:00",
+  "note": "Outlooks — display only, never scored; graded on ECB fixes",
+  "cards": {
+    "AUD": {
+      "lean": 0,
+      "label": "Two-way risk",
+      "kind": "two-way",
+      "signals": {
+        "News": -1,
+        "Expectation": 0,
+        "Bias": 1
+      }
+    },
+    "CAD": {
+      "lean": 0,
+      "label": "Two-way risk",
+      "kind": "two-way",
+      "signals": {
+        "News": 1,
+        "Expectation": 0,
+        "Bias": -1
+      }
+    },
+    "EUR": {
+      "lean": -1,
+      "label": "Might lean lower",
+      "kind": "lean",
+      "signals": {
+        "News": -1,
+        "Expectation": 0,
+        "Bias": -1
+      }
+    },
+    "GBP": {
+      "lean": 0,
+      "label": "No outlook — nothing scheduled and no news lean",
+      "kind": "none",
+      "signals": {
+        "News": 0,
+        "Expectation": 0,
+        "Bias": 0
+      }
+    },
+    "JPY": {
+      "lean": 0,
+      "label": "No outlook — nothing scheduled and no news lean",
+      "kind": "none",
+      "signals": {
+        "News": 0,
+        "Expectation": 0,
+        "Bias": 0
+      }
+    },
+    "NZD": {
+      "lean": 0,
+      "label": "No clear lean — only news points down",
+      "kind": "one",
+      "signals": {
+        "News": -1,
+        "Expectation": 0,
+        "Bias": 0
+      }
+    },
+    "USD": {
+      "lean": 0,
+      "label": "Two-way risk",
+      "kind": "two-way",
+      "signals": {
+        "News": 1,
+        "Expectation": 0,
+        "Bias": -1
+      }
+    },
+    "CHF": {
+      "lean": 0,
+      "label": "No clear lean — only news points up",
+      "kind": "one",
+      "signals": {
+        "News": 1,
+        "Expectation": 0,
+        "Risk mood": 0
+      }
+    },
+    "CNH": {
+      "lean": 0,
+      "label": "No outlook — nothing scheduled and no news lean",
+      "kind": "none",
+      "signals": {
+        "News": 0,
+        "Expectation": 0
+      }
+    },
+    "SGD": {
+      "lean": 0,
+      "label": "No clear lean — only news points up",
+      "kind": "one",
+      "signals": {
+        "News": 1,
+        "Expectation": 0
+      }
+    }
+  }
+}
