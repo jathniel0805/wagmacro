@@ -358,6 +358,19 @@ a.ses-c:hover{border-color:var(--accent)}
 .ol-note{font-size:12px; color:var(--warn); margin:8px 0 0}
 .ol-disc{font-size:11px; color:var(--faint); margin:8px 0 0}
 
+/* ---- back to top ---- */
+.totop{position:fixed; z-index:50;
+       right:calc(16px + env(safe-area-inset-right, 0px));
+       bottom:calc(16px + env(safe-area-inset-bottom, 0px));
+       width:44px; height:44px; border-radius:50%; display:flex;
+       align-items:center; justify-content:center; font-size:20px; line-height:1;
+       background:var(--surface); color:var(--fg); border:1px solid var(--line);
+       text-decoration:none; box-shadow:0 2px 10px rgba(0,0,0,.28);
+       transition:opacity .2s, visibility .2s}
+.totop:hover{border-color:var(--accent); color:var(--accent)}
+.totop:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.totop.hide{opacity:0; visibility:hidden}
+
 /* ---- sources ---- */
 .sources{margin-top:34px; padding-top:18px; border-top:1px solid var(--line)}
 .sources h2{font-size:11px; letter-spacing:.1em; color:var(--muted);
@@ -809,6 +822,26 @@ def _sessions(sv: SessionsView | None) -> str:
     )
 
 
+# Back-to-top button. Without the script it is a plain link to the top
+# and always shown; with it, it appears after one screen of scrolling,
+# glides up (jumps, for readers who ask for reduced motion), and clears a
+# "#jpy" from the address so a reload does not land back on that card.
+_TOTOP = (
+    '<a class="totop" id="totop" href="#" aria-label="Back to top" '
+    'title="Back to top">&#8593;</a>'
+    '<script>(function(){var b=document.getElementById("totop");if(!b)return;'
+    'function f(){b.classList.toggle("hide",window.scrollY<window.innerHeight);}'
+    'f();window.addEventListener("scroll",f,{passive:true});'
+    'b.addEventListener("click",function(e){e.preventDefault();'
+    'var r=false;try{r=window.matchMedia("(prefers-reduced-motion: reduce)").matches;}'
+    'catch(x){}'
+    'window.scrollTo({top:0,behavior:r?"auto":"smooth"});'
+    'try{if(location.hash)history.replaceState(null,"",location.pathname+location.search);}'
+    'catch(x){}'
+    'b.blur();});})();</script>'
+)
+
+
 def render(view: BoardView) -> str:
     banner = ""
     if view.banner:
@@ -925,4 +958,5 @@ def render(view: BoardView) -> str:
     </div>
   </div>
 </div>
+{_TOTOP}
 """

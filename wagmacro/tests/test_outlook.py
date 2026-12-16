@@ -341,6 +341,15 @@ class Page(unittest.TestCase):
         self.assertNotIn("<b>x</b>", out)
         self.assertNotIn("<i>y</i>", out)
 
+    def test_back_to_top_button(self):
+        out = html._TOTOP
+        self.assertIn('aria-label="Back to top"', out)
+        self.assertIn('href="#"', out)                  # works without the script
+        self.assertIn("prefers-reduced-motion", out)
+        self.assertIn("replaceState", out)              # clears "#jpy"
+        self.assertEqual(out.count("<script>"), 1)
+        self.assertIn(".totop.hide{", html.STYLE)
+
     def test_never_scored(self):
         src = Path(O.__file__).read_text(encoding="utf-8")
         self.assertIsNone(re.search(r"^\s*from \.\.(model|store)", src, re.M))
