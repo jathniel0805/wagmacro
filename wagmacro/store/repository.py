@@ -50,6 +50,14 @@ class BoardRepository:
                         encoding="utf-8")
         return path
 
+    def save_outlooks(self, as_of: date, payload: dict) -> Path:
+        """The morning's outlooks, in their own file, for grading later.
+        Never read back into a score — only into the outlook record."""
+        path = self.directory / f"outlooks-{as_of.isoformat()}.json"
+        path.write_text(json.dumps(payload, indent=2, ensure_ascii=False),
+                        encoding="utf-8")
+        return path
+
     @staticmethod
     def _encode(board: Board) -> dict:
         return {

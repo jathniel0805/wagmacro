@@ -20,6 +20,7 @@ from ..explain.rulebook import card_lines
 from ..explain.story import Story
 from ..explain import links as lk
 from ..explain import markets as mk
+from ..explain import outlook as olk
 from ..explain import sessions as sess
 from ..explain.week import EventLine, stale_after, to_manila
 
@@ -124,10 +125,25 @@ class LinksView:
 
 
 @dataclass(frozen=True, slots=True)
+class OutlookView:
+    label: str
+    cls: str              # "up" | "down" | "mid"
+    agree: str
+    window: str           # "to Thu 07:47"
+    release: str          # "into …" target, or ""
+    signals: tuple[tuple[str, str, str, str], ...]   # (arrow, cls, name, text)
+    ifs: tuple[str, ...]  # (above line, below line) or ()
+    note: str
+    record: str
+
+
+@dataclass(frozen=True, slots=True)
 class WatchCardView:
     code: str
     country: str
     links: LinksView
+    inplay: "InPlayView | None" = None
+    outlook: OutlookView | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -202,6 +218,7 @@ class CurrencyView:
     watch: tuple[str, ...] = ()
     inplay: InPlayView | None = None       # None = news not run (sample)
     links: LinksView | None = None         # None = links not run
+    outlook: OutlookView | None = None     # None = outlooks not run
 
 
 @dataclass(frozen=True, slots=True)
@@ -498,6 +515,36 @@ def _is_fx(r: "mk.Row") -> bool:
     return BY_CODE[r.move.code].kind == "fx"
 
 
+def outlook_view(o: "olk.Outlook | None") -> OutlookView | None:
+    if o is None:
+        return None
+    cls = "up" if o.lean > 0 else "down" if o.lean < 0 else "mid"
+    arrow = {1: "▲", -1: "▼", 0: "–"}
+    sig_cls = {1: "up", -1: "down", 0: "mid"}
+    return OutlookView(
+        label=o.label, cls=cls, agree=o.agree, window=o.window,
+        release=o.release,
+        signals=tuple((arrow[s.direction], sig_cls[s.direction], s.name, s.text)
+                      for s in o.signals),
+        ifs=tuple(o.ifs) if o.ifs else (), note=o.note, record=o.record)
+
+
+def watch_inplay_view(lits: "list[olk.Lit]", now: datetime) -> InPlayView:
+    themes = []
+    for lt in lits[:3]:
+        stories = f"{lt.count} {'story' if lt.count == 1 else 'stories'}"
+        point = ("pointing ▲ · " if lt.direction > 0 else
+                 "pointing ▼ · " if lt.direction < 0 else "")
+        themes.append(ThemeView(
+            name=lt.name, status=f"{point}{stories} · newest {_age(lt.newest, now)}",
+            lines=lt.lines,
+            headlines=tuple(HeadlineView(
+                title=h.title, link=h.link,
+                source=h.feed.who if h.feed else "", age=_age(h.when, now))
+                for h in lt.headlines)))
+    return InPlayView(tuple(themes), max(0, len(lits) - 3), ())
+
+
 def _component_view(reading: CurrencyReading, kind: ComponentKind) -> ComponentView:
     score = reading.component(kind)
     if score is None:
@@ -593,7 +640,9 @@ def build(board: Board, *, live: bool, banner: str = "",
           links: "lk.Links | None" = None,
           links_run: bool = False,
           extra_sources: Sequence[SourceStamp] = (),
-          markets: "MarketsView | None" = None) -> BoardView:
+          markets: "MarketsView | None" = None,
+          outlooks: "Mapping[str, olk.Outlook] | None" = None,
+          watch_lit: "Mapping[str, list] | None" = None) -> BoardView:
     stories = stories or {}
     weeks = weeks or {}
     now = now or board.generated_at
@@ -632,6 +681,7 @@ def build(board: Board, *, live: bool, banner: str = "",
             inplay=(_inplay_view(inplay[r.currency], now)
                     if inplay is not None and r.currency in inplay else None),
             links=links_view(r.currency.value, links) if links_run else None,
+            outlook=outlook_view(outlooks.get(r.currency.value)) if outlooks else None,
             **story_fields(r),
         )
         for r in board.ranked()
@@ -650,7 +700,11 @@ def build(board: Board, *, live: bool, banner: str = "",
             + [(st.name, st) for st in extra_sources])
     )
     watch_cards = tuple(
-        WatchCardView(code, lk.WATCH_NAME[code], links_view(code, links))
+        WatchCardView(
+            code, lk.WATCH_NAME[code], links_view(code, links),
+            inplay=(watch_inplay_view(watch_lit.get(code, []), now)
+                    if watch_lit is not None else None),
+            outlook=outlook_view(outlooks.get(code)) if outlooks else None)
         for code in lk.WATCH_ONLY) if links_run else ()
 
     return BoardView(

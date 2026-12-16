@@ -9,8 +9,8 @@ from __future__ import annotations
 
 from html import escape
 
-from .viewmodel import (BoardView, CurrencyView, LinksView, MarketsView,
-                        SessionsView, WatchCardView)
+from .viewmodel import (BoardView, CurrencyView, InPlayView, LinksView,
+                        MarketsView, OutlookView, SessionsView, WatchCardView)
 
 # Layout: a ranked summary strip over expanded per-currency rows — the
 # order a trader scans in, summary before detail.
@@ -279,7 +279,7 @@ a.ses-c:hover{border-color:var(--accent)}
 .lk-i .lk-s{color:var(--warn); margin-left:6px; white-space:nowrap}
 .lk-none{font-size:12.5px; color:var(--faint)}
 .lk-basis{font-size:11px; color:var(--faint); margin:10px 0 0}
-.row.watch .head{padding-bottom:12px}
+.row.wcard .head{padding-bottom:12px}
 .wo-pill{font-size:10.5px; letter-spacing:.09em; font-weight:600; padding:4px 9px;
          border-radius:999px; border:1px dashed var(--line); color:var(--faint)}
 .watch-h{font-size:11px; letter-spacing:.1em; color:var(--faint); font-weight:600;
@@ -334,6 +334,29 @@ a.ses-c:hover{border-color:var(--accent)}
 .rg i{position:absolute; top:-2px; width:3px; height:10px; background:var(--fg);
       border-radius:1px; margin-left:-1px}
 .mk-foot{font-size:11px; color:var(--faint); margin:10px 0 0}
+
+/* ---- outlook ---- */
+.outlook{border-top:1px solid var(--line); padding:14px 16px 16px}
+.ol-box{background:var(--raised); border:1px solid var(--line); border-radius:7px;
+        padding:10px 12px}
+.ol-h{display:flex; flex-wrap:wrap; gap:4px 10px; align-items:baseline}
+.ol-lean{font-size:14px; font-weight:600}
+.ol-lean.up{color:var(--bull)} .ol-lean.down{color:var(--bear)} .ol-lean.mid{color:var(--flat)}
+.ol-rel{font-size:12px; color:var(--muted)}
+.ol-ag{font-size:11px; padding:2px 7px; border-radius:4px; border:1px solid var(--line);
+       color:var(--muted)}
+.ol-why{margin:8px 0 0; padding-left:0; list-style:none; font-size:12.5px; line-height:1.55}
+.ol-why li{display:flex; gap:6px; min-width:0}
+.ol-why .a{flex:0 0 auto; width:14px}
+.ol-why .a.up{color:var(--bull)} .ol-why .a.down{color:var(--bear)} .ol-why .a.mid{color:var(--faint)}
+.ol-why b{font-weight:600; color:var(--fg)}
+.ol-why span.t{min-width:0; overflow-wrap:anywhere; color:var(--muted)}
+.ol-ifs{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));
+        gap:8px; margin-top:8px}
+.ol-if{font-size:12px; line-height:1.5; padding:6px 8px; border-radius:6px;
+       border:1px solid var(--line); color:var(--muted)}
+.ol-note{font-size:12px; color:var(--warn); margin:8px 0 0}
+.ol-disc{font-size:11px; color:var(--faint); margin:8px 0 0}
 
 /* ---- sources ---- */
 .sources{margin-top:34px; padding-top:18px; border-top:1px solid var(--line)}
@@ -424,7 +447,10 @@ def _events(c: CurrencyView, week_label: str) -> str:
 
 def _inplay(c: CurrencyView) -> str:
     """Events in play: headlines matched to the rule book. Display only."""
-    p = c.inplay
+    return _inplay_block(c.inplay)
+
+
+def _inplay_block(p: InPlayView | None) -> str:
     if p is None:
         return ""
     head = ('<p class="lab">EVENTS IN PLAY'
@@ -532,6 +558,34 @@ def _bold_arrow(text: str) -> str:
     return escape(text)
 
 
+def _outlook(ov: OutlookView | None) -> str:
+    """Possible lean for the coming hours. Display only; graded, never scored."""
+    if ov is None:
+        return ""
+    arrow = {"up": "&#9650; ", "down": "&#9660; ", "mid": ""}[ov.cls]
+    rel = f'<span class="ol-rel">into {escape(ov.release)}</span>' if ov.release else ""
+    agree = f'<span class="ol-ag">{escape(ov.agree)}</span>' if ov.agree else ""
+    why = "".join(
+        f'<li><span class="a {cls}">{escape(a)}</span>'
+        f'<span class="t"><b>{escape(name)}:</b> {escape(text)}</span></li>'
+        for a, cls, name, text in ov.signals)
+    ifs = ""
+    if ov.ifs:
+        ifs = '<div class="ol-ifs">' + "".join(
+            f'<div class="ol-if">{_arrows(x)}</div>' for x in ov.ifs) + "</div>"
+    note = f'<p class="ol-note">{escape(ov.note)}</p>' if ov.note else ""
+    record = f" {escape(ov.record)}" if ov.record else ""
+    return (
+        '<div class="outlook"><p class="lab">OUTLOOK'
+        f'<span class="tz">possible, not a prediction &middot; {escape(ov.window)}</span></p>'
+        f'<div class="ol-box"><div class="ol-h"><span class="ol-lean {ov.cls}">'
+        f'{arrow}{escape(ov.label)}</span>{rel}{agree}</div>'
+        f'<ul class="ol-why">{why}</ul>{ifs}{note}'
+        '<p class="ol-disc">Built from today&rsquo;s news, the calendar&rsquo;s '
+        "forecast and the board&rsquo;s bias. Markets often do the opposite. "
+        f"Not advice and not a signal.{record}</p></div></div>")
+
+
 def _links(lv: LinksView | None) -> str:
     """Linked currencies. Display only."""
     if lv is None:
@@ -579,12 +633,14 @@ def _links(lv: LinksView | None) -> str:
 
 def _watch_card(w: WatchCardView) -> str:
     return (
-        f'<section class="row watch" id="{escape(w.code.lower())}">'
+        f'<section class="row wcard" id="{escape(w.code.lower())}">'
         f'<div class="head">'
         f'<span class="code">{escape(w.code)}</span>'
         f'<span class="country">{escape(w.country)}</span>'
         f'<span class="wo-pill">WATCH ONLY &middot; NOT SCORED</span>'
         f"</div>"
+        f"{_inplay_block(w.inplay)}"
+        f"{_outlook(w.outlook)}"
         f"{_links(w.links)}"
         f"</section>"
     )
@@ -626,13 +682,14 @@ def _row(c: CurrencyView, week_label: str = "THIS WEEK") -> str:
             f'<div class="a-watch">{_watch(c)}</div>'
             f'</div>'
             f'{_inplay(c)}'
+            f'{_outlook(c.outlook)}'
             f'{_links(c.links)}'
         )
         detail = (f'<details class="tech"><summary>SCORE DETAIL'
                   f'<span class="sc mono">{escape(scores)}</span></summary>'
                   f'<div class="components">{components}</div>{note}</details>')
     else:
-        detail = (f'{_inplay(c)}{_links(c.links)}'
+        detail = (f'{_inplay(c)}{_outlook(c.outlook)}{_links(c.links)}'
                   f'<div class="components">{components}</div>{note}')
 
     country = (f'<span class="country">{escape(c.country)}</span>'
@@ -857,6 +914,14 @@ def render(view: BoardView) -> str:
          a broker&rsquo;s spot price. &ldquo;Board expects&rdquo; compares the
          two currencies&rsquo; scores; it is a description of the board, not a
          forecast, and nothing here is scored.</p>
+      <p>Outlooks combine today&rsquo;s news themes, the next release&rsquo;s
+         forecast against its previous figure, and the board&rsquo;s bias
+         (risk mood for CHF). A lean shows only when two or more agree and
+         none points the other way. Each morning&rsquo;s leans are archived
+         and graded on the next ECB rates; the record is shown once 20 are
+         graded. CHF, CNH and SGD news comes from the SNB, SCMP, the Straits
+         Times and Business Times. Outlooks are possibilities, never
+         predictions, and are never scored.</p>
     </div>
   </div>
 </div>

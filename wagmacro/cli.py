@@ -50,6 +50,8 @@ class Display:
     next_week: bool              # True on Saturday and Sunday, Manila
     note: str = ""               # shown above the cards when non-empty
     inplay: dict | None = None   # Currency -> CardEvents; None = not run
+    headlines: tuple = ()        # every news Item read, for the outlooks
+    calendar_raw: str = ""       # the displayed week's raw feed, for CHF/CNY
 
 
 #: The two feeds a board cannot be called live without.
@@ -133,7 +135,8 @@ def run(as_of: date, *, sample: bool,
             events=nxt_events, next_week=True,
             note="" if nxt_events else
                  "Next week's calendar isn't published yet — event lists "
-                 "will fill in on a later run.")
+                 "will fill in on a later run.",
+            calendar_raw=nxt.body if nxt.ok else "")
     else:
         # Actual results for releases already out — DISPLAY ONLY. They go
         # onto a COPY of the displayed events; `events` above, which the
@@ -145,7 +148,8 @@ def run(as_of: date, *, sample: bool,
             name=stamp.name, url=stamp.url, retrieved_at=stamp.retrieved_at,
             data_dated=stamp.data_dated, transport=stamp.transport, ok=stamp.ok,
             detail=f"{added} results attached; {stamp.detail}")
-        display = Display(events=shown, next_week=False)
+        display = Display(events=shown, next_week=False,
+                          calendar_raw=cal_payload.body if cal_payload.ok else "")
 
     # Events in play — headlines matched to the rule book. DISPLAY ONLY:
     # nothing below reads them, and a dead feed only means fewer
@@ -159,7 +163,9 @@ def run(as_of: date, *, sample: bool,
         transport=news_stamp.transport, ok=news_stamp.ok,
         detail=f"{lit} themes lit across the cards; {news_stamp.detail}")
     display = Display(events=display.events, next_week=display.next_week,
-                      note=display.note, inplay=inplay)
+                      note=display.note, inplay=inplay,
+                      headlines=tuple(headlines),
+                      calendar_raw=display.calendar_raw)
 
     # Six publishers, one per currency, fetched in parallel. NZD has no
     # reachable publisher and is absent by design — see ingest/yields/.
@@ -335,6 +341,78 @@ def _markets(now: datetime, board, fx_series: dict):
         return None, ()
 
 
+def _outlooks(now: datetime, board, display, markets_view, fx_series: dict,
+              history_dir, save: bool):
+    """Outlooks for all ten cards, plus the watch-only Events in play.
+    DISPLAY ONLY: read after the board is scored and archived. A failure
+    costs the outlooks, never the board."""
+    import json as _json
+    from .explain import links as links_mod
+    from .explain import outlook as ol
+    from .ingest import fx_rates
+    from .explain.guide import impact_for
+    try:
+        watch_items, watch_stamp = news_mod.fetch(now, feeds=ol.WATCH_FEEDS)
+        items = list(display.headlines) + list(watch_items)
+        watch_lit = ol.watch_match(items, now)
+        scored_lit = ol.scored_news(list(display.headlines), now)
+        risk = markets_view.mood.label if markets_view is not None else None
+        missing = bool(display.next_week and not display.events)
+        archives = []
+        for f in sorted(history_dir.glob("outlooks-*.json"))[-120:]:
+            try:
+                archives.append(_json.loads(f.read_text(encoding="utf-8")))
+            except (OSError, ValueError):
+                continue
+        days, moves = ([], {})
+        if fx_series:
+            days, moves = links_mod.strength(
+                links_mod.usd_values(fx_series, fx_rates.ECB_CODE))
+        records = ol.grade(archives, days, moves)
+
+        out = {}
+        for r in board.readings:
+            code = r.currency.value
+            cands = [e for e in display.events
+                     if e.currency is r.currency and e.impact >= 2]
+            nxt = ol.next_release(cands, now)
+            release = ifs = None
+            if nxt is not None:
+                release = (nxt.title, nxt.when, nxt.forecast, nxt.previous,
+                           nxt.forecast_text, nxt.previous_text)
+                imp = impact_for(nxt.title, r.currency)
+                ifs = (imp.up, imp.down) if imp else None
+            out[code] = ol.build(code, now, scored_lit.get(code, []),
+                                 release=release, ifs=ifs, score=r.total,
+                                 risk_label=risk, calendar_missing=missing)
+        watch_rel = ol.watch_releases(display.calendar_raw)
+        for code in ol.WATCH:
+            nxt = ol.next_release([x for x in watch_rel if x.code == code], now)
+            release = ifs = None
+            if nxt is not None:
+                release = (nxt.title, nxt.when, nxt.forecast, nxt.previous,
+                           nxt.forecast_text, nxt.previous_text)
+                ifs = ol.watch_ifs(nxt.title, code)
+            out[code] = ol.build(code, now, watch_lit.get(code, []),
+                                 release=release, ifs=ifs, score=None,
+                                 risk_label=risk,
+                                 calendar_missing=missing and code != "SGD")
+        out = {code: ol.Outlook(**{**o.__dict__, "record": ol.record_line(code, records)})
+               for code, o in out.items()}
+        if save:
+            BoardRepository(history_dir).save_outlooks(
+                to_manila(now).date(), ol.archive(out, now))
+        leans = sum(1 for o in out.values() if o.lean)
+        stamp = SourceStamp(
+            name="outlooks", url="rule book: Outlooks", retrieved_at=now,
+            data_dated=now.date(), transport="computed", ok=True,
+            detail=f"{leans} of {len(out)} cards lean; {watch_stamp.detail}")
+        return out, watch_lit, (stamp,)
+    except Exception as exc:                              # noqa: BLE001
+        print(f"outlooks: left off ({type(exc).__name__}: {exc})")
+        return None, None, ()
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="wagmacro daily board")
     parser.add_argument("--diagnose", action="store_true",
@@ -398,10 +476,15 @@ def main() -> int:
     # Linked currencies — DISPLAY ONLY, read after the board is scored
     # and archived, so nothing here can reach a score or the history.
     links, fx_stamps, markets_view = None, (), None
+    outlooks, watch_lit = None, None
     if not args.sample:
         links, fx_stamps, fx_series = _links(now)
         markets_view, price_stamps = _markets(now, board, fx_series)
         fx_stamps = fx_stamps + price_stamps
+        save_ol = not args.no_save and live and not display.next_week
+        outlooks, watch_lit, ol_stamps = _outlooks(
+            now, board, display, markets_view, fx_series, repo.directory, save_ol)
+        fx_stamps = fx_stamps + ol_stamps
 
     view = viewmodel.build(board, live=live, banner=banner,
                            stories=stories, weeks=weeks,
@@ -411,7 +494,8 @@ def main() -> int:
                            sessions=True,
                            links=links, links_run=not args.sample,
                            extra_sources=fx_stamps,
-                           markets=markets_view)
+                           markets=markets_view,
+                           outlooks=outlooks, watch_lit=watch_lit)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(html.render(view), encoding="utf-8")
 
