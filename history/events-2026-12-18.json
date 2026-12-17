@@ -1,0 +1,303 @@
+{
+  "generated_at": "2026-12-17T23:47:24.544153+00:00",
+  "note": "Events in play — display only, never scored",
+  "cards": {
+    "AUD": {
+      "themes": [],
+      "more": 0,
+      "coming_up": []
+    },
+    "CAD": {
+      "themes": [
+        {
+          "theme": "oil",
+          "name": "Oil price shock",
+          "tone": null,
+          "stories": 4,
+          "headlines": [
+            {
+              "title": "Treasury yields rise for a second day as stocks recover and oil climbs",
+              "link": "https://www.cnbc.com/2026/12/17/treasury-yields-bonds-fed.html",
+              "source": "CNBC",
+              "at": "2026-12-17T21:04:09+00:00"
+            },
+            {
+              "title": "Oil prices surge 4% as Iran escalates attacks on Middle East tankers",
+              "link": "https://www.cnbc.com/2026/12/17/oil-price-iran-war-strait-hormuz-tanker-attack.html",
+              "source": "CNBC",
+              "at": "2026-12-17T19:47:04+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "EUR": {
+      "themes": [
+        {
+          "theme": "oil",
+          "name": "Oil price shock",
+          "tone": null,
+          "stories": 4,
+          "headlines": [
+            {
+              "title": "Treasury yields rise for a second day as stocks recover and oil climbs",
+              "link": "https://www.cnbc.com/2026/12/17/treasury-yields-bonds-fed.html",
+              "source": "CNBC",
+              "at": "2026-12-17T21:04:09+00:00"
+            },
+            {
+              "title": "Oil prices surge 4% as Iran escalates attacks on Middle East tankers",
+              "link": "https://www.cnbc.com/2026/12/17/oil-price-iran-war-strait-hormuz-tanker-attack.html",
+              "source": "CNBC",
+              "at": "2026-12-17T19:47:04+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "bank_eur",
+          "name": "European Central Bank",
+          "tone": "mixed",
+          "stories": 11,
+          "headlines": [
+            {
+              "title": "European stocks rally as the ECB hikes and the Bank of England holds",
+              "link": "https://investinglive.com/news/european-stocks-rally-as-the-ecb-hikes-and-the-bank-of-england-holds/",
+              "source": "investingLive",
+              "at": "2026-12-17T17:14:10+00:00"
+            },
+            {
+              "title": "European Central Bank follows Fed with rate hike after surprise UK hold",
+              "link": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
+              "source": "CNBC",
+              "at": "2026-12-17T15:09:51+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "inflation",
+          "name": "Inflation scare",
+          "tone": null,
+          "stories": 3,
+          "headlines": [
+            {
+              "title": "U.S. yields hit 1-week highs as Fed hawks, ECB hike fuel prolonged inflation fear",
+              "link": "https://www.investing.com/news/forex-news/euro-yields-hold-steady-ahead-of-expected-ecb-boe-rate-hikes-5091906",
+              "source": "Investing.com",
+              "at": "2026-12-17T14:26:14+00:00"
+            },
+            {
+              "title": "ECB's Lagarde: Inflation to remain somewhat above target in 2028",
+              "link": "https://investinglive.com/central-banks/ecb-s-lagarde-inflation-to-remain-somewhat-above-target-in-2028/",
+              "source": "investingLive",
+              "at": "2026-12-17T14:01:30+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "GBP": {
+      "themes": [
+        {
+          "theme": "bank_gbp",
+          "name": "Bank of England",
+          "tone": "hawkish",
+          "stories": 12,
+          "headlines": [
+            {
+              "title": "European stocks rally as the ECB hikes and the Bank of England holds",
+              "link": "https://investinglive.com/news/european-stocks-rally-as-the-ecb-hikes-and-the-bank-of-england-holds/",
+              "source": "investingLive",
+              "at": "2026-12-17T17:14:10+00:00"
+            },
+            {
+              "title": "Transcript of the Governor's pooled broadcast interview given on 17 December 2026",
+              "link": "https://www.bankofengland.co.uk/news/2026/december/the-governor-interview-transcript-17-december-2026",
+              "source": "BoE",
+              "at": "2026-12-17T15:00:00+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "JPY": {
+      "themes": [
+        {
+          "theme": "bank_jpy",
+          "name": "Bank of Japan",
+          "tone": "hawkish",
+          "stories": 5,
+          "headlines": [
+            {
+              "title": "Japan core inflation surges to highest in a year as markets brace for BOJ decision",
+              "link": "https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html",
+              "source": "CNBC",
+              "at": "2026-12-17T23:38:20+00:00"
+            },
+            {
+              "title": "Economic calendar in Asia December 18, 2026 - Bank of Japan rate hike expected",
+              "link": "https://investinglive.com/central-banks/economic-calendar-in-asia-december-18-2026-bank-of-japan-rate-hike-expected/",
+              "source": "investingLive",
+              "at": "2026-12-17T21:13:40+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "inflation",
+          "name": "Inflation scare",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Japan core inflation surges to highest in a year as markets brace for BOJ decision",
+              "link": "https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html",
+              "source": "CNBC",
+              "at": "2026-12-17T23:38:20+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "oil",
+          "name": "Oil price shock",
+          "tone": null,
+          "stories": 4,
+          "headlines": [
+            {
+              "title": "Treasury yields rise for a second day as stocks recover and oil climbs",
+              "link": "https://www.cnbc.com/2026/12/17/treasury-yields-bonds-fed.html",
+              "source": "CNBC",
+              "at": "2026-12-17T21:04:09+00:00"
+            },
+            {
+              "title": "Oil prices surge 4% as Iran escalates attacks on Middle East tankers",
+              "link": "https://www.cnbc.com/2026/12/17/oil-price-iran-war-strait-hormuz-tanker-attack.html",
+              "source": "CNBC",
+              "at": "2026-12-17T19:47:04+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "NZD": {
+      "themes": [
+        {
+          "theme": "debt",
+          "name": "Debt and fiscal stress",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "New Zealand trade deficit halves in November, but food inflation jumps to 3.2%",
+              "link": "https://investinglive.com/news/new-zealand-trade-deficit-halves-in-november-but-food-inflation-jumps-to-3-2/",
+              "source": "investingLive",
+              "at": "2026-12-17T21:53:42+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "inflation",
+          "name": "Inflation scare",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "New Zealand trade deficit halves in November, but food inflation jumps to 3.2%",
+              "link": "https://investinglive.com/news/new-zealand-trade-deficit-halves-in-november-but-food-inflation-jumps-to-3-2/",
+              "source": "investingLive",
+              "at": "2026-12-17T21:53:42+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "bank_nzd",
+          "name": "Reserve Bank of New Zealand",
+          "tone": null,
+          "stories": 2,
+          "headlines": [
+            {
+              "title": "New Zealand Q3 GDP grows just 0.3%, half the RBNZ's estimate, as Q2 is revised to zero",
+              "link": "https://investinglive.com/news/new-zealand-q3-gdp-grows-just-0-3-half-the-rbnz-s-estimate-as-q2-is-revised-to-zero/",
+              "source": "investingLive",
+              "at": "2026-12-16T21:48:59+00:00"
+            },
+            {
+              "title": "New Zealand GDP preview: a 0.5% rise may still fall short of the RBNZ's estimate",
+              "link": "https://investinglive.com/news/new-zealand-gdp-preview-a-0-5-rise-may-still-fall-short-of-the-rbnz-s-estimate/",
+              "source": "investingLive",
+              "at": "2026-12-16T21:14:45+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "USD": {
+      "themes": [
+        {
+          "theme": "bank_usd",
+          "name": "Federal Reserve",
+          "tone": "hawkish",
+          "stories": 12,
+          "headlines": [
+            {
+              "title": "UBS sees two more Fed hikes but says 10-year Treasury yield has probably peaked",
+              "link": "https://investinglive.com/central-banks/ubs-sees-two-more-fed-hikes-but-says-10-year-treasury-yield-has-probably-peaked/",
+              "source": "investingLive",
+              "at": "2026-12-17T21:42:14+00:00"
+            },
+            {
+              "title": "Peterson: The financial system’s biggest cyber risk is the Fed’s $5 trillion-a-day Venmo on steroids",
+              "link": "https://www.cnbc.com/2026/12/17/fedwire-outage-bank-payments-cyber-risk-ai.html",
+              "source": "CNBC",
+              "at": "2026-12-17T19:27:45+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "housing",
+          "name": "Housing market",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "US November pending home sales -0.6% vs -0.1% expected",
+              "link": "https://investinglive.com/news/us-november-pending-home-sales-0-6-vs-0-1-expected/",
+              "source": "investingLive",
+              "at": "2026-12-17T15:01:17+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "inflation",
+          "name": "Inflation scare",
+          "tone": null,
+          "stories": 3,
+          "headlines": [
+            {
+              "title": "U.S. yields hit 1-week highs as Fed hawks, ECB hike fuel prolonged inflation fear",
+              "link": "https://www.investing.com/news/forex-news/euro-yields-hold-steady-ahead-of-expected-ecb-boe-rate-hikes-5091906",
+              "source": "Investing.com",
+              "at": "2026-12-17T14:26:14+00:00"
+            },
+            {
+              "title": "Fed's Goolsbee: Inflation drivers shifting from supply shocks to demand overheating",
+              "link": "https://investinglive.com/central-banks/fed-s-goolsbee-inflation-drivers-shifting-from-supply-shocks-to-demand-overheating/",
+              "source": "investingLive",
+              "at": "2026-12-17T13:51:29+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    }
+  }
+}
