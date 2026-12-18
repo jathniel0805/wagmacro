@@ -31,6 +31,9 @@ name: Diagnose data sources
 #                 momentum, risk beta and regime from the ECB rates, for
 #                 the proposed Quant part of the score. See
 #                 wagmacro/probe/quant.py.
+#   8. Accuracy — the RBNZ 2-year yield (NZD has no rates source yet)
+#                 and the CFTC yearly files for 52 weeks of positioning
+#                 history. See wagmacro/probe/accuracy.py.
 #
 # This replaces the earlier throwaway probe script. The probe answered
 # "which hosts are reachable and in what format"; those answers are now
@@ -62,6 +65,7 @@ jobs:
           python -m unittest wagmacro.tests.test_probe_markets -v
           python -m unittest wagmacro.tests.test_probe_outlook -v
           python -m unittest wagmacro.tests.test_probe_quant -v
+          python -m unittest wagmacro.tests.test_probe_accuracy -v
 
       - name: Diagnose against live publishers
         run: python -m wagmacro.cli --diagnose
@@ -83,3 +87,6 @@ jobs:
 
       - name: Probe data and today's values for the Quant part
         run: python -m wagmacro.probe.quant
+
+      - name: Probe NZD 2-year yield and CFTC positioning history
+        run: python -m wagmacro.probe.accuracy
