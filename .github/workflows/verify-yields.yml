@@ -27,6 +27,10 @@ name: Diagnose data sources
 #                 and calendar coverage for the three watch-only
 #                 currencies, CHF, CNH and SGD. Groundwork for their
 #                 outlooks (Part 4). See wagmacro/probe/outlook.py.
+#   7. Quant    — daily S&P 500 and VIX (Yahoo and FRED) and today's
+#                 momentum, risk beta and regime from the ECB rates, for
+#                 the proposed Quant part of the score. See
+#                 wagmacro/probe/quant.py.
 #
 # This replaces the earlier throwaway probe script. The probe answered
 # "which hosts are reachable and in what format"; those answers are now
@@ -57,6 +61,7 @@ jobs:
           python -m unittest wagmacro.tests.test_probe_news -v
           python -m unittest wagmacro.tests.test_probe_markets -v
           python -m unittest wagmacro.tests.test_probe_outlook -v
+          python -m unittest wagmacro.tests.test_probe_quant -v
 
       - name: Diagnose against live publishers
         run: python -m wagmacro.cli --diagnose
@@ -75,3 +80,6 @@ jobs:
 
       - name: Probe news and calendar for CHF, CNH and SGD
         run: python -m wagmacro.probe.outlook
+
+      - name: Probe data and today's values for the Quant part
+        run: python -m wagmacro.probe.quant
