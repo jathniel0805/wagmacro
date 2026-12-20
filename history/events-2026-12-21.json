@@ -1,0 +1,197 @@
+{
+  "generated_at": "2026-12-20T23:47:42.292360+00:00",
+  "note": "Events in play — display only, never scored",
+  "cards": {
+    "AUD": {
+      "themes": [
+        {
+          "theme": "china",
+          "name": "China growth and stimulus",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "China signals bigger fiscal push for 2027 and gives a nod to a gradually stronger yuan",
+              "link": "https://investinglive.com/news/china-signals-bigger-fiscal-push-for-2027-and-gives-a-nod-to-a-gradually-stronger-yuan/",
+              "source": "investingLive",
+              "at": "2026-12-20T21:39:24+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "CAD": {
+      "themes": [],
+      "more": 0,
+      "coming_up": []
+    },
+    "EUR": {
+      "themes": [
+        {
+          "theme": "bank_eur",
+          "name": "European Central Bank",
+          "tone": "hawkish",
+          "stories": 5,
+          "headlines": [
+            {
+              "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
+              "link": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261218~2d21328f73.en.html",
+              "source": "ECB",
+              "at": "2026-12-18T14:00:00+00:00"
+            },
+            {
+              "title": "investingLive European news wrap: BoJ Ueda disappoints hawks, ECB policymakers keep 2027 hike on the table",
+              "link": "https://investinglive.com/news/investinglive-european-news-wrap-boj-ueda-disappoints-hawks-ecb-policymakers-keep-2027-hike-on-the-table/",
+              "source": "investingLive",
+              "at": "2026-12-18T12:39:39+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "inflation",
+          "name": "Inflation scare",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "ECB policymakers keep another rate hike on the table as inflation concerns persist, but data will have the final say",
+              "link": "https://investinglive.com/news/ecb-policymakers-keep-another-rate-hike-on-the-table-as-inflation-concerns-persist-but-data-will-have-the-final-say/",
+              "source": "investingLive",
+              "at": "2026-12-18T10:55:10+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "GBP": {
+      "themes": [
+        {
+          "theme": "bank_gbp",
+          "name": "Bank of England",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Five reasons for 50 − speech by Catherine L. Mann",
+              "link": "https://www.bankofengland.co.uk/speech/2026/december/five-reasons-for-50-speech-by-catherine-l-mann",
+              "source": "BoE",
+              "at": "2026-12-18T10:00:00+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "JPY": {
+      "themes": [
+        {
+          "theme": "bank_jpy",
+          "name": "Bank of Japan",
+          "tone": "hawkish",
+          "stories": 10,
+          "headlines": [
+            {
+              "title": "investingLive European news wrap: BoJ Ueda disappoints hawks, ECB policymakers keep 2027 hike on the table",
+              "link": "https://investinglive.com/news/investinglive-european-news-wrap-boj-ueda-disappoints-hawks-ecb-policymakers-keep-2027-hike-on-the-table/",
+              "source": "investingLive",
+              "at": "2026-12-18T12:39:39+00:00"
+            },
+            {
+              "title": "Bank of Japan raises interest rates to their highest level since 1995 - Yen still weak?",
+              "link": "https://www.marketpulse.com/markets/bank-of-japan-raises-interest-rates-to-their-highest-level-since-1995-yen-still-weak/",
+              "source": "MarketPulse",
+              "at": "2026-12-18T11:06:00+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "inflation",
+          "name": "Inflation scare",
+          "tone": null,
+          "stories": 2,
+          "headlines": [
+            {
+              "title": "Japan raises rates to fresh 31-year high as core inflation surges to highest in a year",
+              "link": "https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html",
+              "source": "CNBC",
+              "at": "2026-12-18T03:58:03+00:00"
+            },
+            {
+              "title": "Japan core inflation hits one-year high, but the BoJ's underlying gauge hasn't moved",
+              "link": "https://investinglive.com/central-banks/japan-core-inflation-hits-one-year-high-but-the-boj-s-underlying-gauge-hasn-t-moved/",
+              "source": "investingLive",
+              "at": "2026-12-18T00:31:15+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "NZD": {
+      "themes": [
+        {
+          "theme": "china",
+          "name": "China growth and stimulus",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "China signals bigger fiscal push for 2027 and gives a nod to a gradually stronger yuan",
+              "link": "https://investinglive.com/news/china-signals-bigger-fiscal-push-for-2027-and-gives-a-nod-to-a-gradually-stronger-yuan/",
+              "source": "investingLive",
+              "at": "2026-12-20T21:39:24+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "USD": {
+      "themes": [
+        {
+          "theme": "bank_usd",
+          "name": "Federal Reserve",
+          "tone": "hawkish",
+          "stories": 2,
+          "headlines": [
+            {
+              "title": "US PCE preview: core inflation near a peak or still climbing, as Fed hike path is tested",
+              "link": "https://investinglive.com/news/us-pce-preview-core-inflation-near-a-peak-or-still-climbing-as-fed-hike-path-is-tested/",
+              "source": "investingLive",
+              "at": "2026-12-20T22:11:05+00:00"
+            },
+            {
+              "title": "Bowman, Opening Remarks",
+              "link": "https://www.federalreserve.gov/newsevents/speech/bowman20261218a.htm",
+              "source": "Fed",
+              "at": "2026-12-18T16:00:00+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "inflation",
+          "name": "Inflation scare",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "US PCE preview: core inflation near a peak or still climbing, as Fed hike path is tested",
+              "link": "https://investinglive.com/news/us-pce-preview-core-inflation-near-a-peak-or-still-climbing-as-fed-hike-path-is-tested/",
+              "source": "investingLive",
+              "at": "2026-12-20T22:11:05+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    }
+  }
+}
