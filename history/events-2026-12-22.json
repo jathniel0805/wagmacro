@@ -1,0 +1,277 @@
+{
+  "generated_at": "2026-12-21T23:47:25.413550+00:00",
+  "note": "Events in play — display only, never scored",
+  "cards": {
+    "AUD": {
+      "themes": [
+        {
+          "theme": "bank_aud",
+          "name": "Reserve Bank of Australia",
+          "tone": "hawkish",
+          "stories": 4,
+          "headlines": [
+            {
+              "title": "Economic and event calendar in Asia Tuesday, December 22, 2026 - we hear from the RBA",
+              "link": "https://investinglive.com/central-banks/economic-and-event-calendar-in-asia-tuesday-december-22-2026-we-hear-from-the-rba/",
+              "source": "investingLive",
+              "at": "2026-12-21T21:11:39+00:00"
+            },
+            {
+              "title": "RBA minutes preview: 5 things to watch as the debate turns from hikes to cuts",
+              "link": "https://investinglive.com/central-banks/rba-minutes-preview-5-things-to-watch-as-the-debate-turns-from-hikes-to-cuts/",
+              "source": "investingLive",
+              "at": "2026-12-21T04:12:13+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "war",
+          "name": "War and geopolitics",
+          "tone": null,
+          "stories": 2,
+          "headlines": [
+            {
+              "title": "Rocket Lab flies first missile defence mission under launch contract with US Space Force",
+              "link": "https://www.rnz.co.nz/news/business/3308350/rocket-lab-flies-first-missile-defence-mission-under-launch-contract-with-us-space-force",
+              "source": "RNZ",
+              "at": "2026-12-21T17:07:57+00:00"
+            },
+            {
+              "title": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
+              "link": "https://www.cnbc.com/2026/12/21/us-iran-war-trump-hormuz-rubio.html",
+              "source": "CNBC",
+              "at": "2026-12-21T16:02:38+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "china",
+          "name": "China growth and stimulus",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "China signals bigger fiscal push for 2027 and gives a nod to a gradually stronger yuan",
+              "link": "https://investinglive.com/news/china-signals-bigger-fiscal-push-for-2027-and-gives-a-nod-to-a-gradually-stronger-yuan/",
+              "source": "investingLive",
+              "at": "2026-12-20T21:39:24+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "CAD": {
+      "themes": [],
+      "more": 0,
+      "coming_up": []
+    },
+    "EUR": {
+      "themes": [
+        {
+          "theme": "bank_eur",
+          "name": "European Central Bank",
+          "tone": null,
+          "stories": 3,
+          "headlines": [
+            {
+              "title": "ECB updates macroprudential policy strategy for banking sector focusing on build-up of releasable capital buffers",
+              "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221_1~3342f1c4a1.en.html",
+              "source": "ECB",
+              "at": "2026-12-21T11:00:00+00:00"
+            },
+            {
+              "title": "Eurosystem position paper outlines concrete proposals related to upcoming reform of EU prudential framework",
+              "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221~54ea4b183b.en.html",
+              "source": "ECB",
+              "at": "2026-12-21T11:00:00+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "GBP": {
+      "themes": [
+        {
+          "theme": "bank_gbp",
+          "name": "Bank of England",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Minutes of the Money Market Committee meeting – December 2026",
+              "link": "https://www.bankofengland.co.uk/minutes/2026/money-markets-committee-minutes-december-2026",
+              "source": "BoE",
+              "at": "2026-12-21T12:38:39+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "JPY": {
+      "themes": [
+        {
+          "theme": "war",
+          "name": "War and geopolitics",
+          "tone": null,
+          "stories": 2,
+          "headlines": [
+            {
+              "title": "Rocket Lab flies first missile defence mission under launch contract with US Space Force",
+              "link": "https://www.rnz.co.nz/news/business/3308350/rocket-lab-flies-first-missile-defence-mission-under-launch-contract-with-us-space-force",
+              "source": "RNZ",
+              "at": "2026-12-21T17:07:57+00:00"
+            },
+            {
+              "title": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
+              "link": "https://www.cnbc.com/2026/12/21/us-iran-war-trump-hormuz-rubio.html",
+              "source": "CNBC",
+              "at": "2026-12-21T16:02:38+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "bank_jpy",
+          "name": "Bank of Japan",
+          "tone": "hawkish",
+          "stories": 3,
+          "headlines": [
+            {
+              "title": "BOJ's quarterly hiking path to continue: Goldman sees 1.75% in March, 2% by June",
+              "link": "https://investinglive.com/central-banks/boj-s-quarterly-hiking-path-to-continue-goldman-sees-1-75-in-march-2-by-june/",
+              "source": "investingLive",
+              "at": "2026-12-21T02:32:55+00:00"
+            },
+            {
+              "title": "(Research Paper) IMES DPS: Monetary-Fiscal Nexus and Unintended Equilibria",
+              "link": "http://www.boj.or.jp/en/research/imes/dps/dpse261221b.htm",
+              "source": "BoJ",
+              "at": "2026-12-21T02:00:00+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "NZD": {
+      "themes": [
+        {
+          "theme": "bank_nzd",
+          "name": "Reserve Bank of New Zealand",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "RBNZ's Breman says kiwi dollar's 17-year low complicates the inflation fight",
+              "link": "https://investinglive.com/central-banks/rbnz-s-breman-says-kiwi-dollar-s-17-year-low-complicates-the-inflation-fight/",
+              "source": "investingLive",
+              "at": "2026-12-21T21:29:15+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "inflation",
+          "name": "Inflation scare",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "RBNZ's Breman says kiwi dollar's 17-year low complicates the inflation fight",
+              "link": "https://investinglive.com/central-banks/rbnz-s-breman-says-kiwi-dollar-s-17-year-low-complicates-the-inflation-fight/",
+              "source": "investingLive",
+              "at": "2026-12-21T21:29:15+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "war",
+          "name": "War and geopolitics",
+          "tone": null,
+          "stories": 2,
+          "headlines": [
+            {
+              "title": "Rocket Lab flies first missile defence mission under launch contract with US Space Force",
+              "link": "https://www.rnz.co.nz/news/business/3308350/rocket-lab-flies-first-missile-defence-mission-under-launch-contract-with-us-space-force",
+              "source": "RNZ",
+              "at": "2026-12-21T17:07:57+00:00"
+            },
+            {
+              "title": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
+              "link": "https://www.cnbc.com/2026/12/21/us-iran-war-trump-hormuz-rubio.html",
+              "source": "CNBC",
+              "at": "2026-12-21T16:02:38+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 1,
+      "coming_up": []
+    },
+    "USD": {
+      "themes": [
+        {
+          "theme": "bank_usd",
+          "name": "Federal Reserve",
+          "tone": "hawkish",
+          "stories": 2,
+          "headlines": [
+            {
+              "title": "Fed has room for two rate hikes in 2027, Goldman Sachs Asset Management says",
+              "link": "https://investinglive.com/central-banks/fed-has-room-for-two-rate-hikes-in-2027-goldman-sachs-asset-management-says/",
+              "source": "investingLive",
+              "at": "2026-12-21T22:22:01+00:00"
+            },
+            {
+              "title": "US PCE preview: core inflation near a peak or still climbing, as Fed hike path is tested",
+              "link": "https://investinglive.com/news/us-pce-preview-core-inflation-near-a-peak-or-still-climbing-as-fed-hike-path-is-tested/",
+              "source": "investingLive",
+              "at": "2026-12-20T22:11:05+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "war",
+          "name": "War and geopolitics",
+          "tone": null,
+          "stories": 2,
+          "headlines": [
+            {
+              "title": "Rocket Lab flies first missile defence mission under launch contract with US Space Force",
+              "link": "https://www.rnz.co.nz/news/business/3308350/rocket-lab-flies-first-missile-defence-mission-under-launch-contract-with-us-space-force",
+              "source": "RNZ",
+              "at": "2026-12-21T17:07:57+00:00"
+            },
+            {
+              "title": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
+              "link": "https://www.cnbc.com/2026/12/21/us-iran-war-trump-hormuz-rubio.html",
+              "source": "CNBC",
+              "at": "2026-12-21T16:02:38+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "inflation",
+          "name": "Inflation scare",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "US PCE preview: core inflation near a peak or still climbing, as Fed hike path is tested",
+              "link": "https://investinglive.com/news/us-pce-preview-core-inflation-near-a-peak-or-still-climbing-as-fed-hike-path-is-tested/",
+              "source": "investingLive",
+              "at": "2026-12-20T22:11:05+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    }
+  }
+}

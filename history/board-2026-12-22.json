@@ -1,0 +1,358 @@
+{
+  "as_of": "2026-12-22",
+  "generated_at": "2026-12-21T23:47:32.244329+00:00",
+  "methodology_version": "1.1.0",
+  "readings": [
+    {
+      "currency": "AUD",
+      "total": 0,
+      "band": "neutral",
+      "derived": false,
+      "note": "",
+      "components": [
+        {
+          "kind": "rates",
+          "value": -1,
+          "reason": "2y differential +0.98pp vs peers, narrowing 35bp over 20 days.",
+          "confidence": "ok",
+          "inputs": {
+            "differential_pp": 0.979,
+            "change_bps": -34.7,
+            "yield_pct": 4.465,
+            "yield_prior_pct": 4.813,
+            "yield_as_of": "2026-12-16"
+          }
+        },
+        {
+          "kind": "positioning",
+          "value": 1,
+          "reason": "Leveraged funds net +20,437 of 292,938 OI; +7.0% of open interest, 65th percentile of the last 3 years.",
+          "confidence": "ok",
+          "inputs": {
+            "net_share_of_oi": 0.0698,
+            "report_date": "2026-12-16",
+            "percentile": 0.654,
+            "history_weeks": 156
+          }
+        },
+        {
+          "kind": "calendar",
+          "value": 0,
+          "reason": "No High or Medium impact events in the window.",
+          "confidence": "ok",
+          "inputs": {
+            "events": 0
+          }
+        }
+      ]
+    },
+    {
+      "currency": "CAD",
+      "total": 2,
+      "band": "neutral",
+      "derived": false,
+      "note": "",
+      "components": [
+        {
+          "kind": "rates",
+          "value": 0,
+          "reason": "2y differential -0.48pp vs peers, widening 14bp over 20 days.",
+          "confidence": "ok",
+          "inputs": {
+            "differential_pp": -0.479,
+            "change_bps": 14.3,
+            "yield_pct": 3.25,
+            "yield_prior_pct": 3.19,
+            "yield_as_of": "2026-12-18"
+          }
+        },
+        {
+          "kind": "positioning",
+          "value": 0,
+          "reason": "Leveraged funds net -57,168 of 299,884 OI; -19.1% of open interest, 59th percentile of the last 3 years \u2014 mid-range.",
+          "confidence": "ok",
+          "inputs": {
+            "net_share_of_oi": -0.1906,
+            "report_date": "2026-12-16",
+            "percentile": 0.59,
+            "history_weeks": 156
+          }
+        },
+        {
+          "kind": "calendar",
+          "value": 2,
+          "reason": "1 of 1 event(s) scored, weighted sum +1.00 (forecast vs previous \u2014 expectations, not surprises).",
+          "confidence": "partial",
+          "inputs": {
+            "events": 1,
+            "scored": 1,
+            "weighted_sum": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "currency": "EUR",
+      "total": -4,
+      "band": "bear",
+      "derived": false,
+      "note": "",
+      "components": [
+        {
+          "kind": "rates",
+          "value": -1,
+          "reason": "2y differential -0.82pp vs peers, narrowing 0bp over 20 days.",
+          "confidence": "ok",
+          "inputs": {
+            "differential_pp": -0.816,
+            "change_bps": -0.2,
+            "yield_pct": 2.969,
+            "yield_prior_pct": 3.03,
+            "yield_as_of": "2026-12-18"
+          }
+        },
+        {
+          "kind": "positioning",
+          "value": -3,
+          "reason": "Leveraged funds net -79,224 of 846,693 OI; -9.4% of open interest, the lowest of the last 3 years \u2014 crowded short.",
+          "confidence": "ok",
+          "inputs": {
+            "net_share_of_oi": -0.0936,
+            "report_date": "2026-12-16",
+            "percentile": 0.0,
+            "history_weeks": 156
+          }
+        },
+        {
+          "kind": "calendar",
+          "value": 0,
+          "reason": "No High or Medium impact events in the window.",
+          "confidence": "ok",
+          "inputs": {
+            "events": 0
+          }
+        }
+      ]
+    },
+    {
+      "currency": "GBP",
+      "total": -3,
+      "band": "bear",
+      "derived": false,
+      "note": "",
+      "components": [
+        {
+          "kind": "rates",
+          "value": 0,
+          "reason": "2y differential +1.00pp vs peers, narrowing 23bp over 20 days.",
+          "confidence": "ok",
+          "inputs": {
+            "differential_pp": 1.0,
+            "change_bps": -23.2,
+            "yield_pct": 4.483,
+            "yield_prior_pct": 4.735,
+            "yield_as_of": "2026-12-17"
+          }
+        },
+        {
+          "kind": "positioning",
+          "value": -3,
+          "reason": "Leveraged funds net +5,188 of 247,536 OI; +2.1% of open interest, 6th percentile of the last 3 years \u2014 near the bottom of its range.",
+          "confidence": "ok",
+          "inputs": {
+            "net_share_of_oi": 0.021,
+            "report_date": "2026-12-16",
+            "percentile": 0.064,
+            "history_weeks": 156
+          }
+        },
+        {
+          "kind": "calendar",
+          "value": 0,
+          "reason": "No High or Medium impact events in the window.",
+          "confidence": "ok",
+          "inputs": {
+            "events": 0
+          }
+        }
+      ]
+    },
+    {
+      "currency": "JPY",
+      "total": 0,
+      "band": "neutral",
+      "derived": false,
+      "note": "",
+      "components": [
+        {
+          "kind": "rates",
+          "value": -1,
+          "reason": "2y differential -2.14pp vs peers, widening 9bp over 20 days.",
+          "confidence": "ok",
+          "inputs": {
+            "differential_pp": -2.135,
+            "change_bps": 9.1,
+            "yield_pct": 1.87,
+            "yield_prior_pct": 1.853,
+            "yield_as_of": "2026-12-18"
+          }
+        },
+        {
+          "kind": "positioning",
+          "value": 1,
+          "reason": "Leveraged funds net -27,749 of 373,225 OI; -7.4% of open interest, 68th percentile of the last 3 years.",
+          "confidence": "ok",
+          "inputs": {
+            "net_share_of_oi": -0.0743,
+            "report_date": "2026-12-16",
+            "percentile": 0.679,
+            "history_weeks": 156
+          }
+        },
+        {
+          "kind": "calendar",
+          "value": 0,
+          "reason": "1 of 2 event(s) scored, weighted sum +0.04 (forecast vs previous \u2014 expectations, not surprises).",
+          "confidence": "partial",
+          "inputs": {
+            "events": 2,
+            "scored": 1,
+            "weighted_sum": 0.041
+          }
+        }
+      ]
+    },
+    {
+      "currency": "NZD",
+      "total": -2,
+      "band": "neutral",
+      "derived": false,
+      "note": "",
+      "components": [
+        {
+          "kind": "rates",
+          "value": 0,
+          "reason": "No 2-year yield available for this currency.",
+          "confidence": "unavailable",
+          "inputs": {}
+        },
+        {
+          "kind": "positioning",
+          "value": -2,
+          "reason": "Leveraged funds net -21,662 of 132,894 OI; -16.3% of open interest, 24th percentile of the last 3 years.",
+          "confidence": "ok",
+          "inputs": {
+            "net_share_of_oi": -0.163,
+            "report_date": "2026-12-16",
+            "percentile": 0.237,
+            "history_weeks": 156
+          }
+        },
+        {
+          "kind": "calendar",
+          "value": 0,
+          "reason": "No High or Medium impact events in the window.",
+          "confidence": "ok",
+          "inputs": {
+            "events": 0
+          }
+        }
+      ]
+    },
+    {
+      "currency": "USD",
+      "total": 4,
+      "band": "bull",
+      "derived": true,
+      "note": "",
+      "components": [
+        {
+          "kind": "rates",
+          "value": 3,
+          "reason": "2y differential +1.45pp vs peers, widening 35bp over 20 days.",
+          "confidence": "ok",
+          "inputs": {
+            "differential_pp": 1.453,
+            "change_bps": 34.7,
+            "yield_pct": 4.86,
+            "yield_prior_pct": 4.63,
+            "yield_as_of": "2026-12-21"
+          }
+        },
+        {
+          "kind": "positioning",
+          "value": 2,
+          "reason": "Leveraged funds derived from the other six contracts; +7.3% of open interest, 83rd percentile of the last 3 years.",
+          "confidence": "partial",
+          "inputs": {
+            "net_share_of_oi": 0.073,
+            "report_date": null,
+            "percentile": 0.827,
+            "history_weeks": 156
+          }
+        },
+        {
+          "kind": "calendar",
+          "value": -1,
+          "reason": "3 of 4 event(s) scored, weighted sum -0.33 (forecast vs previous \u2014 expectations, not surprises).",
+          "confidence": "partial",
+          "inputs": {
+            "events": 4,
+            "scored": 3,
+            "weighted_sum": -0.333
+          }
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "cot": {
+      "url": "https://www.cftc.gov/dea/newcot/FinFutWk.txt",
+      "retrieved_at": "2026-12-21T23:47:25.500777+00:00",
+      "data_dated": null,
+      "transport": "http",
+      "ok": true,
+      "detail": ""
+    },
+    "calendar": {
+      "url": "https://nfs.faireconomy.media/ff_calendar_thisweek.json",
+      "retrieved_at": "2026-12-21T23:47:25.571645+00:00",
+      "data_dated": null,
+      "transport": "http",
+      "ok": true,
+      "detail": ""
+    },
+    "actuals": {
+      "url": "https://biquote.io/api/calendar",
+      "retrieved_at": "2026-12-21T23:47:25.413550+00:00",
+      "data_dated": "2026-12-21",
+      "transport": "unavailable",
+      "ok": false,
+      "detail": "0 results attached; 0 events over 0 days \u2014 unofficial, display only, never scored"
+    },
+    "news": {
+      "url": "central-bank and market-news feeds",
+      "retrieved_at": "2026-12-21T23:47:25.413550+00:00",
+      "data_dated": "2026-12-21",
+      "transport": "http",
+      "ok": true,
+      "detail": "14 themes lit across the cards; 548 headlines from 18 of 18 feeds \u2014 display only, never scored"
+    },
+    "yields": {
+      "url": "https://github.com/jathniel0805/wagmacro/tree/main/wagmacro/ingest/yields",
+      "retrieved_at": "2026-12-21T23:47:31.721505+00:00",
+      "data_dated": "2026-12-21",
+      "transport": "http",
+      "ok": true,
+      "detail": "2y from AUD, CAD, EUR, GBP, JPY, USD"
+    },
+    "positioning_history": {
+      "url": "https://www.cftc.gov/files/dea/history/fut_fin_txt_2026.zip",
+      "retrieved_at": "2026-12-21T23:47:25.413550+00:00",
+      "data_dated": "2026-12-16",
+      "transport": "http",
+      "ok": true,
+      "detail": "4 yearly files to 2026-12-16"
+    }
+  }
+}
