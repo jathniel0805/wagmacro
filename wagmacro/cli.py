@@ -14,7 +14,7 @@ dashboard that fails silently is worse than one that fails visibly.
 from __future__ import annotations
 
 import argparse
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -28,13 +28,14 @@ from .explain.week import lines_for, shows_next_week, to_manila
 from .ingest import actuals as actuals_mod
 from .ingest import calendar as cal
 from .ingest import cot as cot_mod
+from .ingest import cot_history
 from .ingest import news as news_mod
 from .ingest import transport
 from .ingest import yields as yields_mod
 from .model.aggregate import build_board, build_reading
 from .model.scorers import score_calendar, score_positioning, score_rates
 from .render import html, viewmodel
-from .store.repository import BoardRepository
+from .store.repository import DEFAULT_DIR, BoardRepository
 
 
 @dataclass(frozen=True)
@@ -52,6 +53,9 @@ class Display:
     inplay: dict | None = None   # Currency -> CardEvents; None = not run
     headlines: tuple = ()        # every news Item read, for the outlooks
     calendar_raw: str = ""       # the displayed week's raw feed, for CHF/CNY
+    #: A freshly downloaded positioning history, for main() to save beside
+    #: the board — only ever on a run that archives it. Not shown.
+    positioning_history: dict | None = None
 
 
 #: The two feeds a board cannot be called live without.
@@ -79,8 +83,17 @@ def _failed_feeds(sources: dict[str, SourceStamp]) -> list[str]:
 
 
 def run(as_of: date, *, sample: bool,
-        now: datetime | None = None) -> tuple[object, bool, str, Display]:
-    """Build a board. Returns (board, live, banner, display)."""
+        now: datetime | None = None, history_dir: Path | None = None,
+        positioning_history: bool = False,
+        download_history: bool = False) -> tuple[object, bool, str, Display]:
+    """Build a board. Returns (board, live, banner, display).
+
+    `positioning_history`: score positioning by percentile against the
+    CFTC history (main() always asks for it; tests that do not are not
+    sent to the network for it). `download_history`: read the CFTC
+    yearly files afresh (the morning build) rather than the saved file
+    (the hourly refresh). See ingest/cot_history.py.
+    """
     now = now or datetime.now(timezone.utc)
     sources: dict[str, SourceStamp] = {}
 
@@ -209,22 +222,42 @@ def run(as_of: date, *, sample: bool,
                 "are reported as measured, never scaled up.")
     banner = " ".join(notices)
 
-    board = build(as_of, cot_readings, events, yield_set, has_actuals, sources)
+    # Positioning history for the percentile (3 years of CFTC reports).
+    # Without it the scorer falls back to the level bands and says so.
+    pos_history = None
+    if positioning_history:
+        pos_history, sources["positioning_history"], to_save = cot_history.obtain(
+            (history_dir or DEFAULT_DIR) / cot_history.FILE_NAME, now,
+            refresh=download_history)
+        display = replace(display, positioning_history=to_save)
+
+    board = build(as_of, cot_readings, events, yield_set, has_actuals, sources,
+                  pos_history)
     return board, not blocked, banner, display
 
 
-def build(as_of, cot_readings, events, yield_set, has_actuals, sources):
+def build(as_of, cot_readings, events, yield_set, has_actuals, sources,
+          positioning_history=None):
     derived_usd = cot_mod.derive_usd(cot_readings) if cot_readings else None
+    # USD is derived from whichever contracts reported; its "week" is the
+    # newest of their report dates.
+    usd_week = max((r.report_date for r in cot_readings.values()),
+                   default=None) if cot_readings else None
 
     readings = []
     for currency in Currency.all():
         is_usd = currency is Currency.USD
+        reading = None if is_usd else cot_readings.get(currency)
+        week = usd_week if is_usd else (reading.report_date if reading else None)
+        history = (cot_history.before(positioning_history.get(currency), week)
+                   if positioning_history and week else None)
         components = [
             score_rates(currency, yield_set, as_of),
             score_positioning(
                 currency,
-                None if is_usd else cot_readings.get(currency),
+                reading,
                 as_of,
+                history=history,
                 derived_net_share=derived_usd if is_usd else None,
             ),
             score_calendar(currency, events, as_of, feed_has_actuals=has_actuals),
@@ -442,7 +475,9 @@ def main() -> int:
     # dated by UTC it would label Tuesday's board as Monday's, the same
     # day-behind bug the October schedule had.
     as_of = to_manila(now).date()
-    board, live, banner, display = run(as_of, sample=args.sample, now=now)
+    board, live, banner, display = run(
+        as_of, sample=args.sample, now=now, history_dir=args.history_dir,
+        positioning_history=True, download_history=not args.no_save)
 
     repo = BoardRepository(args.history_dir)
     stories, weeks = {}, {}
@@ -465,6 +500,12 @@ def main() -> int:
         # Friday, and a duplicate weekend board would put extra weight on
         # Fridays when the bands are refitted against this archive.
         repo.save(board)
+        if display.positioning_history:
+            # Beside the board, refreshed each archiving morning; the
+            # hourly refresh scores from it without downloading.
+            (repo.directory / cot_history.FILE_NAME).write_text(
+                cot_history.dumps(display.positioning_history, now),
+                encoding="utf-8")
         if display.inplay is not None:
             # Beside the board, never inside it: which themes were lit
             # this morning, for checking later whether they lined up
