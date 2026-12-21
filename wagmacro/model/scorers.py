@@ -20,6 +20,7 @@ from datetime import date
 from statistics import median
 
 from ..core.config import (CALENDAR_BANDS, POSITIONING_BANDS,
+                           POSITIONING_LOOKBACK_WEEKS,
                            POSITIONING_MIN_HISTORY_WEEKS, RATES_CHANGE_BANDS,
                            RATES_CHANGE_LOOKBACK_DAYS, RATES_CHANGE_WEIGHT,
                            RATES_LEVEL_BANDS, RATES_LEVEL_WEIGHT,
@@ -58,6 +59,34 @@ def _staleness(data_date: date | None, as_of: date, key: str) -> Confidence:
 # Positioning
 # --------------------------------------------------------------------------
 
+def _ordinal(n: int) -> str:
+    if 10 <= n % 100 <= 20:
+        return f"{n}th"
+    return f"{n}{ {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th') }"
+
+
+def history_span(weeks: int) -> str:
+    """'3 years' for a full lookback, else the honest count."""
+    if weeks >= POSITIONING_LOOKBACK_WEEKS and POSITIONING_LOOKBACK_WEEKS % 52 == 0:
+        years = POSITIONING_LOOKBACK_WEEKS // 52
+        return f"{years} year{'s' if years != 1 else ''}"
+    return f"{weeks} weeks"
+
+
+def percentile_phrase(below: int, weeks: int) -> str:
+    """Where today sits in its own history, in words.
+
+    The extremes are named rather than numbered: "0th percentile" reads
+    like a typo, "lowest of the last 3 years" does not.
+    """
+    span = history_span(weeks)
+    if below == 0:
+        return f"the lowest of the last {span}"
+    if below >= weeks:
+        return f"the highest of the last {span}"
+    return f"{_ordinal(round(100 * below / weeks))} percentile of the last {span}"
+
+
 def score_positioning(currency: Currency,
                       reading: CotReading | None,
                       as_of: date,
@@ -95,23 +124,39 @@ def score_positioning(currency: Currency,
 
     confidence = _staleness(data_date, as_of, "positioning")
 
+    inputs: dict = {"net_share_of_oi": round(share, 4),
+                    "report_date": data_date.isoformat() if data_date else None}
+
     if history and len(history) >= POSITIONING_MIN_HISTORY_WEEKS:
         below = sum(1 for h in history if h < share)
         pct = below / len(history)
         if pct >= 0.90:
-            value, how = 3, f"{pct:.0%} percentile — crowded long"
+            value = 3
         elif pct >= 0.75:
-            value, how = 2, f"{pct:.0%} percentile"
+            value = 2
         elif pct >= 0.60:
-            value, how = 1, f"{pct:.0%} percentile"
+            value = 1
         elif pct > 0.40:
-            value, how = 0, f"{pct:.0%} percentile — mid-range"
+            value = 0
         elif pct > 0.25:
-            value, how = -1, f"{pct:.0%} percentile"
+            value = -1
         elif pct > 0.10:
-            value, how = -2, f"{pct:.0%} percentile"
+            value = -2
         else:
-            value, how = -3, f"{pct:.0%} percentile — crowded short"
+            value = -3
+        how = (f"{share:+.1%} of open interest, "
+               f"{percentile_phrase(below, len(history))}")
+        # "Crowded" only when funds are actually on that side. A net-long
+        # position that is merely low for its own history is not
+        # crowded short — say where it sits instead (21 Dec 2026).
+        if value == 3:
+            how += " — crowded long" if share > 0 else " — near the top of its range"
+        elif value == -3:
+            how += " — crowded short" if share < 0 else " — near the bottom of its range"
+        elif value == 0:
+            how += " — mid-range"
+        inputs["percentile"] = round(pct, 3)
+        inputs["history_weeks"] = len(history)
     else:
         value = _band(share, POSITIONING_BANDS)
         weeks = len(history) if history else 0
@@ -124,8 +169,7 @@ def score_positioning(currency: Currency,
         value=_clamp(value),
         reason=f"Leveraged funds {net_desc}; {how}.",
         confidence=confidence,
-        inputs={"net_share_of_oi": round(share, 4),
-                "report_date": data_date.isoformat() if data_date else None},
+        inputs=inputs,
     )
 
 
