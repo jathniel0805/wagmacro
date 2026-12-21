@@ -135,7 +135,8 @@ h1{font-size:clamp(22px,3.4vw,30px); font-weight:700; letter-spacing:-.015em;
 .note b{color:var(--faint); font-weight:600; letter-spacing:.06em; font-size:10.5px}
 
 /* ---- currency card: story ---- */
-.row{scroll-margin-top:12px}
+/* Cards land below the pinned jump bar; --jumph is its measured height. */
+.row{scroll-margin-top:calc(var(--jumph, 48px) + 12px)}
 .row .country{color:var(--muted); font-size:13px}
 .bottom{padding:12px 16px 13px; font-size:14.5px; font-weight:500;
         border-top:1px solid var(--line); text-wrap:pretty}
@@ -358,6 +359,52 @@ a.ses-c:hover{border-color:var(--accent)}
 .ol-note{font-size:12px; color:var(--warn); margin:8px 0 0}
 .ol-disc{font-size:11px; color:var(--faint); margin:8px 0 0}
 
+/* ---- pinned jump bar ----
+   A slim copy of the strip, pinned to the top once the strip itself has
+   scrolled away; hidden again when the strip is back in view. Starts
+   hidden ("off"), so without the script the page is exactly as before. */
+.jump{position:fixed; z-index:60; top:0; left:0; right:0;
+      background:var(--surface); border-bottom:1px solid var(--line);
+      padding-top:env(safe-area-inset-top, 0px);
+      box-shadow:0 2px 10px rgba(0,0,0,.28);
+      transition:transform .18s ease, visibility .18s}
+.jump.off{transform:translateY(-100%); visibility:hidden; box-shadow:none}
+.jump-in{max-width:1100px; margin:0 auto; display:flex; align-items:center; gap:10px;
+         padding-left:max(16px, env(safe-area-inset-left, 0px));
+         padding-right:max(16px, env(safe-area-inset-right, 0px));
+         padding-block:7px}
+.jump-l{font-size:10.5px; letter-spacing:.09em; color:var(--faint);
+        font-weight:600; white-space:nowrap}
+.jump-r{display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,104px);
+        gap:6px; flex:1; min-width:0}
+.jump a{display:flex; align-items:baseline; justify-content:center; gap:6px;
+        min-width:0; padding:5px 6px; border:1px solid var(--line);
+        border-left:3px solid var(--flat); border-radius:5px;
+        background:var(--raised); color:var(--fg); text-decoration:none;
+        font-size:13px; font-weight:700; letter-spacing:.02em}
+.jump a .s{font-size:12.5px; font-weight:600; color:var(--flat)}
+.jump a.strong-bull{border-left-color:var(--bull)}
+.jump a.bull{border-left-color:var(--bull-dim)}
+.jump a.bear{border-left-color:var(--bear-dim)}
+.jump a.strong-bear{border-left-color:var(--bear)}
+.jump a.strong-bull .s,.jump a.bull .s{color:var(--bull)}
+.jump a.strong-bear .s,.jump a.bear .s{color:var(--bear)}
+.jump a:hover{border-color:var(--accent)}
+.jump a.on{border-color:var(--accent); box-shadow:inset 0 -2px 0 var(--accent)}
+.jump a:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+@media (max-width:560px){
+  .jump-l{display:none}
+  .jump-r{grid-auto-columns:minmax(0,1fr)}
+}
+@media (max-width:460px){
+  .jump-in{padding-block:5px}
+  .jump-r{gap:4px}
+  .jump a{flex-direction:column; align-items:center; gap:0;
+          padding:3px 2px; font-size:12px; line-height:1.2}
+  .jump a .s{font-size:11.5px}
+}
+@media (prefers-reduced-motion: reduce){ .jump{transition:none} }
+
 /* ---- back to top ---- */
 .totop{position:fixed; z-index:50;
        right:calc(16px + env(safe-area-inset-right, 0px));
@@ -404,6 +451,45 @@ def _chip(c: CurrencyView) -> str:
         f'<span class="band">{escape(c.band_label)}</span>'
         f"</a>"
     )
+
+
+def _jump(currencies) -> str:
+    """The pinned jump bar: the strip's currencies, same order and bands,
+    one slim row. Each link jumps to the card, as the strip's chips do."""
+    links = "".join(
+        f'<a class="{escape(c.band_class)}" href="#{escape(c.code.lower())}" '
+        f'data-c="{escape(c.code.lower())}" '
+        f'title="{escape(c.code)} {escape(c.total_display)} &middot; '
+        f'{escape(c.band_label)}">'
+        f'<span>{escape(c.code)}</span>'
+        f'<span class="s mono">{escape(c.total_display)}</span></a>'
+        for c in currencies)
+    return ('<nav class="jump off" id="jump" aria-label="Jump to a currency">'
+            '<div class="jump-in"><span class="jump-l">JUMP TO</span>'
+            f'<div class="jump-r">{links}</div></div></nav>')
+
+
+# Shows the jump bar once the strip's bottom edge has scrolled above the
+# top of the screen, and underlines the currency whose card is under the
+# bar. One scroll/resize handler, throttled to one run per frame. It also
+# publishes the bar's real height as --jumph, which the cards use for
+# scroll-margin-top so a jump never lands under the bar.
+_JUMP_JS = (
+    '<script>(function(){var n=document.getElementById("jump"),'
+    's=document.querySelector(".strip");if(!n||!s)return;'
+    'var a=[].slice.call(n.querySelectorAll("a[data-c]"));'
+    'var c=a.map(function(x){return document.getElementById(x.getAttribute("data-c"));});'
+    'var t=0;function u(){t=0;var h=n.offsetHeight;'
+    'document.documentElement.style.setProperty("--jumph",h+"px");'
+    'var on=s.getBoundingClientRect().bottom<0;n.classList.toggle("off",!on);'
+    'var k=-1,y=h+24;for(var i=0;i<c.length;i++){if(!c[i])continue;'
+    'var r=c[i].getBoundingClientRect();if(r.top<=y&&r.bottom>y)k=i;}'
+    'a.forEach(function(x,i){var m=on&&i===k;x.classList.toggle("on",m);'
+    'if(m)x.setAttribute("aria-current","true");else x.removeAttribute("aria-current");});}'
+    'function q(){if(!t)t=requestAnimationFrame(u);}'
+    'window.addEventListener("scroll",q,{passive:true});'
+    'window.addEventListener("resize",q);u();})();</script>'
+)
 
 
 def _arrows(text: str) -> str:
@@ -879,6 +965,7 @@ def render(view: BoardView) -> str:
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>{STYLE}</style>
+{_jump(view.currencies)}
 <div class="wrap">
   <header>
     <div>
@@ -959,4 +1046,5 @@ def render(view: BoardView) -> str:
   </div>
 </div>
 {_TOTOP}
+{_JUMP_JS}
 """
