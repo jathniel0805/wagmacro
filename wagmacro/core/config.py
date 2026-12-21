@@ -20,7 +20,10 @@ from typing import Mapping
 
 from .types import Band, Currency
 
-METHODOLOGY_VERSION = "1.0.0"
+#: 1.1.0 (21 Dec 2026): positioning is scored by percentile against the
+#: last 156 CFTC reports (3 years) instead of the fixed level bands,
+#: which are now only the fallback when no history can be read.
+METHODOLOGY_VERSION = "1.1.0"
 
 
 # --------------------------------------------------------------------------
@@ -97,10 +100,11 @@ COT_CONTRACT_CODES: Mapping[Currency, str] = {
 #: score. Leveraged funds are the speculative cohort; asset managers are
 #: slower and dealers are largely hedging flow.
 #:
-#: These are LEVEL bands, used until enough history exists to score by
-#: percentile against a currency's own 3-year range. Percentile is the
-#: better measure — crowding is relative to a contract's own norms — and
-#: the scorer switches to it automatically once history is available.
+#: These are LEVEL bands — since 1.1.0 only the FALLBACK, used when no
+#: positioning history can be read. The score proper is a percentile
+#: against the currency's own last POSITIONING_LOOKBACK_WEEKS reports
+#: (ingest/cot_history.py). Percentile is the better measure — crowding
+#: is relative to a contract's own norms.
 POSITIONING_BANDS: tuple[tuple[float, int], ...] = (
     (0.30, 3),
     (0.18, 2),
@@ -114,6 +118,13 @@ POSITIONING_BANDS: tuple[tuple[float, int], ...] = (
 #: Minimum weeks of history before the scorer prefers percentile ranking
 #: over the fixed level bands above.
 POSITIONING_MIN_HISTORY_WEEKS = 52
+
+#: How far back the percentile looks, in CFTC reports: 156 = 3 years.
+#: Chosen 21 Dec 2026 over 1 year (52), with both compared on live data
+#: by probe/accuracy.py. 1 year mis-reads a contract whose whole year sat
+#: on one side: AUD funds net LONG all year scored -3 "crowded short"
+#: on 1 year, +1 on 3 years.
+POSITIONING_LOOKBACK_WEEKS = 156
 
 
 # --------------------------------------------------------------------------
