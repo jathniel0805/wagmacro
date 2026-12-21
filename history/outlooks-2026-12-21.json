@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-20T23:47:42.292360+00:00",
-  "window_end": "2026-12-21T23:47:42.292360+00:00",
+  "generated_at": "2026-12-21T08:31:58.497202+00:00",
+  "window_end": "2026-12-22T08:31:58.497202+00:00",
   "note": "Outlooks — display only, never scored; graded on ECB fixes",
   "cards": {
     "AUD": {
@@ -15,12 +15,12 @@
     },
     "CAD": {
       "lean": 0,
-      "label": "No outlook — nothing scheduled and no news lean",
-      "kind": "none",
+      "label": "No clear lean — only bias points up",
+      "kind": "one",
       "signals": {
         "News": 0,
         "Expectation": 0,
-        "Bias": 0
+        "Bias": 1
       }
     },
     "EUR": {
@@ -35,12 +35,12 @@
     },
     "GBP": {
       "lean": 0,
-      "label": "No outlook — nothing scheduled and no news lean",
-      "kind": "none",
+      "label": "No clear lean — only bias points down",
+      "kind": "one",
       "signals": {
         "News": 0,
         "Expectation": 0,
-        "Bias": 0
+        "Bias": -1
       }
     },
     "JPY": {
@@ -55,12 +55,12 @@
     },
     "NZD": {
       "lean": 0,
-      "label": "No clear lean — only news points up",
+      "label": "No clear lean — only bias points down",
       "kind": "one",
       "signals": {
-        "News": 1,
+        "News": 0,
         "Expectation": 0,
-        "Bias": 0
+        "Bias": -1
       }
     },
     "USD": {

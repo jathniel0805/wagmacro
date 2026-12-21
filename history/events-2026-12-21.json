@@ -1,9 +1,43 @@
 {
-  "generated_at": "2026-12-20T23:47:42.292360+00:00",
+  "generated_at": "2026-12-21T08:31:58.497202+00:00",
   "note": "Events in play — display only, never scored",
   "cards": {
     "AUD": {
       "themes": [
+        {
+          "theme": "war",
+          "name": "War and geopolitics",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
+              "link": "https://www.cnbc.com/2026/12/21/us-iran-war-trump-hormuz-rubio.html",
+              "source": "CNBC",
+              "at": "2026-12-21T05:04:04+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "bank_aud",
+          "name": "Reserve Bank of Australia",
+          "tone": "hawkish",
+          "stories": 3,
+          "headlines": [
+            {
+              "title": "RBA minutes preview: 5 things to watch as the debate turns from hikes to cuts",
+              "link": "https://investinglive.com/central-banks/rba-minutes-preview-5-things-to-watch-as-the-debate-turns-from-hikes-to-cuts/",
+              "source": "investingLive",
+              "at": "2026-12-21T04:12:13+00:00"
+            },
+            {
+              "title": "RBA cuts as soon as May? PwC's Lomas drops hike call for a long pause, then easing",
+              "link": "https://investinglive.com/central-banks/rba-cuts-as-soon-as-may-pwc-s-lomas-drops-hike-call-for-a-long-pause-then-easing/",
+              "source": "investingLive",
+              "at": "2026-12-21T02:58:22+00:00"
+            }
+          ]
+        },
         {
           "theme": "china",
           "name": "China growth and stimulus",
@@ -33,7 +67,7 @@
           "theme": "bank_eur",
           "name": "European Central Bank",
           "tone": "hawkish",
-          "stories": 5,
+          "stories": 4,
           "headlines": [
             {
               "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
@@ -90,42 +124,36 @@
     "JPY": {
       "themes": [
         {
-          "theme": "bank_jpy",
-          "name": "Bank of Japan",
-          "tone": "hawkish",
-          "stories": 10,
+          "theme": "war",
+          "name": "War and geopolitics",
+          "tone": null,
+          "stories": 1,
           "headlines": [
             {
-              "title": "investingLive European news wrap: BoJ Ueda disappoints hawks, ECB policymakers keep 2027 hike on the table",
-              "link": "https://investinglive.com/news/investinglive-european-news-wrap-boj-ueda-disappoints-hawks-ecb-policymakers-keep-2027-hike-on-the-table/",
-              "source": "investingLive",
-              "at": "2026-12-18T12:39:39+00:00"
-            },
-            {
-              "title": "Bank of Japan raises interest rates to their highest level since 1995 - Yen still weak?",
-              "link": "https://www.marketpulse.com/markets/bank-of-japan-raises-interest-rates-to-their-highest-level-since-1995-yen-still-weak/",
-              "source": "MarketPulse",
-              "at": "2026-12-18T11:06:00+00:00"
+              "title": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
+              "link": "https://www.cnbc.com/2026/12/21/us-iran-war-trump-hormuz-rubio.html",
+              "source": "CNBC",
+              "at": "2026-12-21T05:04:04+00:00"
             }
           ]
         },
         {
-          "theme": "inflation",
-          "name": "Inflation scare",
-          "tone": null,
-          "stories": 2,
+          "theme": "bank_jpy",
+          "name": "Bank of Japan",
+          "tone": "hawkish",
+          "stories": 5,
           "headlines": [
             {
-              "title": "Japan raises rates to fresh 31-year high as core inflation surges to highest in a year",
-              "link": "https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html",
-              "source": "CNBC",
-              "at": "2026-12-18T03:58:03+00:00"
+              "title": "BOJ's quarterly hiking path to continue: Goldman sees 1.75% in March, 2% by June",
+              "link": "https://investinglive.com/central-banks/boj-s-quarterly-hiking-path-to-continue-goldman-sees-1-75-in-march-2-by-june/",
+              "source": "investingLive",
+              "at": "2026-12-21T02:32:55+00:00"
             },
             {
-              "title": "Japan core inflation hits one-year high, but the BoJ's underlying gauge hasn't moved",
-              "link": "https://investinglive.com/central-banks/japan-core-inflation-hits-one-year-high-but-the-boj-s-underlying-gauge-hasn-t-moved/",
-              "source": "investingLive",
-              "at": "2026-12-18T00:31:15+00:00"
+              "title": "(Research Paper) IMES DPS: Monetary-Fiscal Nexus and Unintended Equilibria",
+              "link": "http://www.boj.or.jp/en/research/imes/dps/dpse261221b.htm",
+              "source": "BoJ",
+              "at": "2026-12-21T02:00:00+00:00"
             }
           ]
         }
@@ -135,6 +163,20 @@
     },
     "NZD": {
       "themes": [
+        {
+          "theme": "war",
+          "name": "War and geopolitics",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
+              "link": "https://www.cnbc.com/2026/12/21/us-iran-war-trump-hormuz-rubio.html",
+              "source": "CNBC",
+              "at": "2026-12-21T05:04:04+00:00"
+            }
+          ]
+        },
         {
           "theme": "china",
           "name": "China growth and stimulus",
@@ -155,6 +197,20 @@
     },
     "USD": {
       "themes": [
+        {
+          "theme": "war",
+          "name": "War and geopolitics",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
+              "link": "https://www.cnbc.com/2026/12/21/us-iran-war-trump-hormuz-rubio.html",
+              "source": "CNBC",
+              "at": "2026-12-21T05:04:04+00:00"
+            }
+          ]
+        },
         {
           "theme": "bank_usd",
           "name": "Federal Reserve",
