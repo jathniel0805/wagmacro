@@ -17,6 +17,7 @@ from datetime import date, datetime
 from ..core.config import STALENESS_DAYS
 from ..core.types import (Band, ComponentKind, Confidence, Currency,
                           CurrencyReading)
+from ..model.scorers import history_span, percentile_phrase
 from .guide import ADJ, CENTRAL_BANK, COUNTRY, lookup
 from .week import EventLine
 
@@ -233,6 +234,34 @@ def why_positioning(reading: CurrencyReading,
         detail += "."
 
     move = _sign(delta, BET_MOVE)
+
+    # Since 1.1.0 the SCORE is a percentile against the last 3 years, so
+    # the verdict says where funds sit against their own past; the title
+    # and the figures above still state the plain fact (long or short).
+    # The two can differ — net long but low for its history leans
+    # against — and both are shown so that difference is never hidden.
+    pct, weeks = comp.inputs.get("percentile"), comp.inputs.get("history_weeks")
+    if isinstance(pct, (int, float)) and isinstance(weeks, int) and weeks > 0:
+        phrase = percentile_phrase(round(pct * weeks), weeks)
+        if not phrase.startswith("the "):
+            phrase = "the " + phrase
+        detail += f" That is {phrase}."
+        span = history_span(weeks)
+        if comp.value > 0:
+            effect = (f"Funds hold more {code} than usual for the last {span} "
+                      f"— this leans in {code}'s favour.")
+        elif comp.value < 0:
+            effect = (f"Funds hold less {code} than usual for the last {span} "
+                      f"— this leans against {code}.")
+        else:
+            effect = (f"That is normal for the last {span} — positioning "
+                      f"gives no push either way.")
+        if move and delta > 0:
+            effect += f" This week they bought {code}."
+        elif move and delta < 0:
+            effect += f" This week they sold {code}."
+        return WhyPoint(title=title, detail=detail, effect=effect)
+
     if move and bet >= 0 and delta > 0:
         effect = f"They are adding to bets on {code} — that buying supports it."
     elif move and bet > 0 and delta < 0:
