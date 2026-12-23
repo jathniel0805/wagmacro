@@ -1,0 +1,400 @@
+{
+  "generated_at": "2026-12-23T23:47:27.014185+00:00",
+  "note": "Events in play — display only, never scored",
+  "cards": {
+    "AUD": {
+      "themes": [
+        {
+          "theme": "tariffs",
+          "name": "Tariffs and trade war",
+          "tone": null,
+          "stories": 2,
+          "headlines": [
+            {
+              "title": "Trump reportedly warns AI chip export curbs risk ‘large-scale trade war’",
+              "link": "https://www.cnbc.com/2026/12/23/trump-ai-chip-exports-china-trade-war.html",
+              "source": "CNBC",
+              "at": "2026-12-23T11:06:44+00:00"
+            },
+            {
+              "title": "China weighs rare earth export curbs as US-China chip war threatens to escalate",
+              "link": "https://investinglive.com/news/china-weighs-rare-earth-export-curbs-as-us-china-chip-war-threatens-to-escalate/",
+              "source": "investingLive",
+              "at": "2026-12-23T08:52:11+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "war",
+          "name": "War and geopolitics",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "China weighs rare earth export curbs as US-China chip war threatens to escalate",
+              "link": "https://investinglive.com/news/china-weighs-rare-earth-export-curbs-as-us-china-chip-war-threatens-to-escalate/",
+              "source": "investingLive",
+              "at": "2026-12-23T08:52:11+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "bank_aud",
+          "name": "Reserve Bank of Australia",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "RBA minutes keep hikes and cuts in play for 2027, cooling hopes of early easing",
+              "link": "https://investinglive.com/central-banks/rba-minutes-keep-hikes-and-cuts-in-play-for-2027-cooling-hopes-of-early-easing/",
+              "source": "investingLive",
+              "at": "2026-12-22T00:36:45+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "CAD": {
+      "themes": [
+        {
+          "theme": "bank_cad",
+          "name": "Bank of Canada",
+          "tone": "hawkish",
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Bank of Canada deliberations: Less economic slack and inflation risks prompted rate hike to 2.75%",
+              "link": "https://investinglive.com/central-banks/bank-of-canada-deliberations-less-economic-slack-and-inflation-risks-prompted-rate-hike-to-2-75/",
+              "source": "investingLive",
+              "at": "2026-12-23T18:44:05+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "inflation",
+          "name": "Inflation scare",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Bank of Canada deliberations: Less economic slack and inflation risks prompted rate hike to 2.75%",
+              "link": "https://investinglive.com/central-banks/bank-of-canada-deliberations-less-economic-slack-and-inflation-risks-prompted-rate-hike-to-2-75/",
+              "source": "investingLive",
+              "at": "2026-12-23T18:44:05+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "tariffs",
+          "name": "Tariffs and trade war",
+          "tone": null,
+          "stories": 2,
+          "headlines": [
+            {
+              "title": "Trump reportedly warns AI chip export curbs risk ‘large-scale trade war’",
+              "link": "https://www.cnbc.com/2026/12/23/trump-ai-chip-exports-china-trade-war.html",
+              "source": "CNBC",
+              "at": "2026-12-23T11:06:44+00:00"
+            },
+            {
+              "title": "China weighs rare earth export curbs as US-China chip war threatens to escalate",
+              "link": "https://investinglive.com/news/china-weighs-rare-earth-export-curbs-as-us-china-chip-war-threatens-to-escalate/",
+              "source": "investingLive",
+              "at": "2026-12-23T08:52:11+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 1,
+      "coming_up": []
+    },
+    "EUR": {
+      "themes": [
+        {
+          "theme": "inflation",
+          "name": "Inflation scare",
+          "tone": null,
+          "stories": 2,
+          "headlines": [
+            {
+              "title": "investingLive European session wrap: All eyes on the final US inflation test before Christmas",
+              "link": "https://investinglive.com/news/investinglive-european-session-wrap-all-eyes-on-the-final-us-inflation-test-before-christmas/",
+              "source": "investingLive",
+              "at": "2026-12-23T12:37:12+00:00"
+            },
+            {
+              "title": "German import prices ease in November but underlying price pressures remain sticky",
+              "link": "https://investinglive.com/news/german-import-prices-ease-in-november-but-underlying-price-pressures-remain-sticky/",
+              "source": "investingLive",
+              "at": "2026-12-23T07:00:20+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "tariffs",
+          "name": "Tariffs and trade war",
+          "tone": null,
+          "stories": 2,
+          "headlines": [
+            {
+              "title": "Trump reportedly warns AI chip export curbs risk ‘large-scale trade war’",
+              "link": "https://www.cnbc.com/2026/12/23/trump-ai-chip-exports-china-trade-war.html",
+              "source": "CNBC",
+              "at": "2026-12-23T11:06:44+00:00"
+            },
+            {
+              "title": "China weighs rare earth export curbs as US-China chip war threatens to escalate",
+              "link": "https://investinglive.com/news/china-weighs-rare-earth-export-curbs-as-us-china-chip-war-threatens-to-escalate/",
+              "source": "investingLive",
+              "at": "2026-12-23T08:52:11+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "oil",
+          "name": "Oil price shock",
+          "tone": null,
+          "stories": 2,
+          "headlines": [
+            {
+              "title": "investingLive Americas FX news wrap 22 Dec: It's a Wrap: AI stocks slide as Bitcoin and oil surge",
+              "link": "https://investinglive.com/news/investinglive-americas-fx-news-wrap-22-dec-it-s-a-wrap-ai-stocks-slide-as-bitcoin-and-oil-surge/",
+              "source": "investingLive",
+              "at": "2026-12-22T22:10:36+00:00"
+            },
+            {
+              "title": "Canadian dollar steadies after three-day rally as oil, U.S. rate outlook weigh",
+              "link": "https://www.investing.com/news/forex-news/canadian-dollar-steadies-after-threeday-rally-as-oil-us-rate-outlook-weigh-5100628",
+              "source": "Investing.com",
+              "at": "2026-12-22T16:02:09+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 1,
+      "coming_up": []
+    },
+    "GBP": {
+      "themes": [
+        {
+          "theme": "bank_gbp",
+          "name": "Bank of England",
+          "tone": "hawkish",
+          "stories": 3,
+          "headlines": [
+            {
+              "title": "Minutes of the Meeting of the Court of Directors held on 22 October 2026",
+              "link": "https://www.bankofengland.co.uk/minutes/2026/december/court-minutes-22-october-2026",
+              "source": "BoE",
+              "at": "2026-12-23T14:00:00+00:00"
+            },
+            {
+              "title": "Bank of England could still raise rates in February, Goldman Sachs Asset Management says",
+              "link": "https://investinglive.com/central-banks/bank-of-england-could-still-raise-rates-in-february-goldman-sachs-asset-management-says/",
+              "source": "investingLive",
+              "at": "2026-12-22T22:25:03+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "inflation",
+          "name": "Inflation scare",
+          "tone": null,
+          "stories": 2,
+          "headlines": [
+            {
+              "title": "Sterling today: Pound slips as dollar firms before U.S. inflation data",
+              "link": "https://www.investing.com/news/forex-news/sterling-today-pound-slips-as-dollar-firms-before-us-inflation-data-5102060",
+              "source": "Investing.com",
+              "at": "2026-12-23T10:01:16+00:00"
+            },
+            {
+              "title": "Sterling today: Pound edges up before U.S. inflation data, shrugs off GDP revision",
+              "link": "https://www.investing.com/news/forex-news/sterling-today-pound-edges-up-before-us-inflation-data-shrugs-off-gdp-revision-5099843",
+              "source": "Investing.com",
+              "at": "2026-12-22T10:24:09+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "JPY": {
+      "themes": [
+        {
+          "theme": "bank_jpy",
+          "name": "Bank of Japan",
+          "tone": "hawkish",
+          "stories": 8,
+          "headlines": [
+            {
+              "title": "Economic and event calendar in Asia Thursday, December 24, 2026: BOJ Gov Ueda speaks",
+              "link": "https://investinglive.com/central-banks/economic-and-event-calendar-in-asia-thursday-december-24-2026-boj-gov-ueda-speaks/",
+              "source": "investingLive",
+              "at": "2026-12-23T21:26:04+00:00"
+            },
+            {
+              "title": "BOJ rate hikes won't stop at 1.75%, says Daiwa: March next, then 2%",
+              "link": "https://investinglive.com/central-banks/boj-rate-hikes-won-t-stop-at-1-75-says-daiwa-march-next-then-2/",
+              "source": "investingLive",
+              "at": "2026-12-23T01:16:56+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "tariffs",
+          "name": "Tariffs and trade war",
+          "tone": null,
+          "stories": 2,
+          "headlines": [
+            {
+              "title": "Trump reportedly warns AI chip export curbs risk ‘large-scale trade war’",
+              "link": "https://www.cnbc.com/2026/12/23/trump-ai-chip-exports-china-trade-war.html",
+              "source": "CNBC",
+              "at": "2026-12-23T11:06:44+00:00"
+            },
+            {
+              "title": "China weighs rare earth export curbs as US-China chip war threatens to escalate",
+              "link": "https://investinglive.com/news/china-weighs-rare-earth-export-curbs-as-us-china-chip-war-threatens-to-escalate/",
+              "source": "investingLive",
+              "at": "2026-12-23T08:52:11+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "war",
+          "name": "War and geopolitics",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "China weighs rare earth export curbs as US-China chip war threatens to escalate",
+              "link": "https://investinglive.com/news/china-weighs-rare-earth-export-curbs-as-us-china-chip-war-threatens-to-escalate/",
+              "source": "investingLive",
+              "at": "2026-12-23T08:52:11+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 1,
+      "coming_up": []
+    },
+    "NZD": {
+      "themes": [
+        {
+          "theme": "tariffs",
+          "name": "Tariffs and trade war",
+          "tone": null,
+          "stories": 2,
+          "headlines": [
+            {
+              "title": "Trump reportedly warns AI chip export curbs risk ‘large-scale trade war’",
+              "link": "https://www.cnbc.com/2026/12/23/trump-ai-chip-exports-china-trade-war.html",
+              "source": "CNBC",
+              "at": "2026-12-23T11:06:44+00:00"
+            },
+            {
+              "title": "China weighs rare earth export curbs as US-China chip war threatens to escalate",
+              "link": "https://investinglive.com/news/china-weighs-rare-earth-export-curbs-as-us-china-chip-war-threatens-to-escalate/",
+              "source": "investingLive",
+              "at": "2026-12-23T08:52:11+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "war",
+          "name": "War and geopolitics",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "China weighs rare earth export curbs as US-China chip war threatens to escalate",
+              "link": "https://investinglive.com/news/china-weighs-rare-earth-export-curbs-as-us-china-chip-war-threatens-to-escalate/",
+              "source": "investingLive",
+              "at": "2026-12-23T08:52:11+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "housing",
+          "name": "Housing market",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Auckland house prices lagging behind rest of country",
+              "link": "https://www.rnz.co.nz/news/business/3314423/auckland-house-prices-lagging-behind-rest-of-country",
+              "source": "RNZ",
+              "at": "2026-12-22T15:50:31+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "USD": {
+      "themes": [
+        {
+          "theme": "bank_usd",
+          "name": "Federal Reserve",
+          "tone": "hawkish",
+          "stories": 5,
+          "headlines": [
+            {
+              "title": "Fed seen hiking in January, but big banks are 125bp apart on where rates end 2027",
+              "link": "https://investinglive.com/central-banks/fed-seen-hiking-in-january-but-big-banks-are-125bp-apart-on-where-rates-end-2027/",
+              "source": "investingLive",
+              "at": "2026-12-23T22:30:26+00:00"
+            },
+            {
+              "title": "US economic growth gains momentum. What will the Fed do in 2027?",
+              "link": "https://www.marketpulse.com/markets/us-economic-growth-gains-momentum-what-fed-do-in-2027/",
+              "source": "MarketPulse",
+              "at": "2026-12-23T21:12:00+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "inflation",
+          "name": "Inflation scare",
+          "tone": null,
+          "stories": 10,
+          "headlines": [
+            {
+              "title": "U.S. dollar firms after hotter-than-expected inflation data",
+              "link": "https://www.investing.com/news/forex-news/asian-fx-mostly-steady-as-dollar-holds-near-21month-high-ahead-of-us-inflation-5101948",
+              "source": "Investing.com",
+              "at": "2026-12-23T22:29:26+00:00"
+            },
+            {
+              "title": "investingLive Americas FX news wrap 23 Dec: It's a Wrap: PCE inflation remains elevated, but AI stocks rebound ahead of Christmas",
+              "link": "https://investinglive.com/news/investinglive-americas-fx-news-wrap-23-dec-it-s-a-wrap-pce-inflation-remains-elevated-but-ai-stocks-rebound-ahead-of-christmas/",
+              "source": "investingLive",
+              "at": "2026-12-23T21:45:21+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "housing",
+          "name": "Housing market",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "US November new home sales 562K vs 650K expected",
+              "link": "https://investinglive.com/news/us-november-new-home-sales-562k-vs-650k-expected/",
+              "source": "investingLive",
+              "at": "2026-12-23T15:00:18+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 2,
+      "coming_up": []
+    }
+  }
+}
