@@ -1,0 +1,406 @@
+{
+  "generated_at": "2026-12-24T23:47:21.572701+00:00",
+  "note": "Events in play — display only, never scored",
+  "cards": {
+    "AUD": {
+      "themes": [
+        {
+          "theme": "china",
+          "name": "China growth and stimulus",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Dollar eases as China trade truce lifts yuan, inflation limits losses",
+              "link": "https://www.investing.com/news/forex-news/asian-currencies-gain-as-dollar-retreats-after-us-inflation-data-won-yuan-lead-5103658",
+              "source": "Investing.com",
+              "at": "2026-12-24T22:26:04+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "tariffs",
+          "name": "Tariffs and trade war",
+          "tone": null,
+          "stories": 3,
+          "headlines": [
+            {
+              "title": "NZ lamb exporters brace form another wave of US tariffs",
+              "link": "https://www.rnz.co.nz/news/business/3338497/nz-lamb-exporters-brace-form-another-wave-of-us-tariffs",
+              "source": "RNZ",
+              "at": "2026-12-24T01:05:18+00:00"
+            },
+            {
+              "title": "Trump reportedly warns AI chip export curbs risk ‘large-scale trade war’",
+              "link": "https://www.cnbc.com/2026/12/23/trump-ai-chip-exports-china-trade-war.html",
+              "source": "CNBC",
+              "at": "2026-12-23T11:06:44+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "war",
+          "name": "War and geopolitics",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "China weighs rare earth export curbs as US-China chip war threatens to escalate",
+              "link": "https://investinglive.com/news/china-weighs-rare-earth-export-curbs-as-us-china-chip-war-threatens-to-escalate/",
+              "source": "investingLive",
+              "at": "2026-12-23T08:52:11+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "CAD": {
+      "themes": [
+        {
+          "theme": "oil",
+          "name": "Oil price shock",
+          "tone": null,
+          "stories": 2,
+          "headlines": [
+            {
+              "title": "The controversial Rosebank oil field in Britain highlights a global energy tension",
+              "link": "https://www.cnbc.com/2026/12/24/rosebank-oil-field-uk-approval-north-sea.html",
+              "source": "CNBC",
+              "at": "2026-12-24T06:07:43+00:00"
+            },
+            {
+              "title": "investingLive Asia-Pacific market news: oil shrugs off Houthi claims",
+              "link": "https://investinglive.com/news/investinglive-asia-pacific-market-news-oil-shrugs-off-houthi-claims/",
+              "source": "investingLive",
+              "at": "2026-12-24T03:50:07+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "tariffs",
+          "name": "Tariffs and trade war",
+          "tone": null,
+          "stories": 3,
+          "headlines": [
+            {
+              "title": "NZ lamb exporters brace form another wave of US tariffs",
+              "link": "https://www.rnz.co.nz/news/business/3338497/nz-lamb-exporters-brace-form-another-wave-of-us-tariffs",
+              "source": "RNZ",
+              "at": "2026-12-24T01:05:18+00:00"
+            },
+            {
+              "title": "Trump reportedly warns AI chip export curbs risk ‘large-scale trade war’",
+              "link": "https://www.cnbc.com/2026/12/23/trump-ai-chip-exports-china-trade-war.html",
+              "source": "CNBC",
+              "at": "2026-12-23T11:06:44+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "bank_cad",
+          "name": "Bank of Canada",
+          "tone": "hawkish",
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Bank of Canada deliberations: Less economic slack and inflation risks prompted rate hike to 2.75%",
+              "link": "https://investinglive.com/central-banks/bank-of-canada-deliberations-less-economic-slack-and-inflation-risks-prompted-rate-hike-to-2-75/",
+              "source": "investingLive",
+              "at": "2026-12-23T18:44:05+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 1,
+      "coming_up": []
+    },
+    "EUR": {
+      "themes": [
+        {
+          "theme": "bank_eur",
+          "name": "European Central Bank",
+          "tone": "hawkish",
+          "stories": 2,
+          "headlines": [
+            {
+              "title": "ECB policymaker Stournaras signals a pause in February, markets eye a mid-year rate hike",
+              "link": "https://investinglive.com/central-banks/ecb-policymaker-stournaras-signals-a-pause-in-february-markets-eye-a-mid-year-rate-hike/",
+              "source": "investingLive",
+              "at": "2026-12-24T09:58:30+00:00"
+            },
+            {
+              "title": "Isabel Schnabel: Interview with Frankfurter Allgemeine Zeitung",
+              "link": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261224~e2c981aef6.en.html",
+              "source": "ECB",
+              "at": "2026-12-24T07:00:00+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "oil",
+          "name": "Oil price shock",
+          "tone": null,
+          "stories": 2,
+          "headlines": [
+            {
+              "title": "The controversial Rosebank oil field in Britain highlights a global energy tension",
+              "link": "https://www.cnbc.com/2026/12/24/rosebank-oil-field-uk-approval-north-sea.html",
+              "source": "CNBC",
+              "at": "2026-12-24T06:07:43+00:00"
+            },
+            {
+              "title": "investingLive Asia-Pacific market news: oil shrugs off Houthi claims",
+              "link": "https://investinglive.com/news/investinglive-asia-pacific-market-news-oil-shrugs-off-houthi-claims/",
+              "source": "investingLive",
+              "at": "2026-12-24T03:50:07+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "tariffs",
+          "name": "Tariffs and trade war",
+          "tone": null,
+          "stories": 3,
+          "headlines": [
+            {
+              "title": "NZ lamb exporters brace form another wave of US tariffs",
+              "link": "https://www.rnz.co.nz/news/business/3338497/nz-lamb-exporters-brace-form-another-wave-of-us-tariffs",
+              "source": "RNZ",
+              "at": "2026-12-24T01:05:18+00:00"
+            },
+            {
+              "title": "Trump reportedly warns AI chip export curbs risk ‘large-scale trade war’",
+              "link": "https://www.cnbc.com/2026/12/23/trump-ai-chip-exports-china-trade-war.html",
+              "source": "CNBC",
+              "at": "2026-12-23T11:06:44+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 1,
+      "coming_up": []
+    },
+    "GBP": {
+      "themes": [
+        {
+          "theme": "bank_gbp",
+          "name": "Bank of England",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Minutes of the Meeting of the Court of Directors held on 22 October 2026",
+              "link": "https://www.bankofengland.co.uk/minutes/2026/december/court-minutes-22-october-2026",
+              "source": "BoE",
+              "at": "2026-12-23T14:00:00+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "inflation",
+          "name": "Inflation scare",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Sterling today: Pound slips as dollar firms before U.S. inflation data",
+              "link": "https://www.investing.com/news/forex-news/sterling-today-pound-slips-as-dollar-firms-before-us-inflation-data-5102060",
+              "source": "Investing.com",
+              "at": "2026-12-23T10:01:16+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "JPY": {
+      "themes": [
+        {
+          "theme": "inflation",
+          "name": "Inflation scare",
+          "tone": null,
+          "stories": 2,
+          "headlines": [
+            {
+              "title": "Japan is open on 25 December 2026, Tokyo CPI data is due",
+              "link": "https://investinglive.com/central-banks/japan-is-open-on-25-december-2026-tokyo-cpi-data-is-due/",
+              "source": "investingLive",
+              "at": "2026-12-24T21:24:58+00:00"
+            },
+            {
+              "title": "Two Tokyo CPI numbers to watch on Christmas Day, and why the smaller one matters more",
+              "link": "https://investinglive.com/central-banks/two-tokyo-cpi-numbers-to-watch-on-christmas-day-and-why-the-smaller-one-matters-more/",
+              "source": "investingLive",
+              "at": "2026-12-24T01:16:41+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "bank_jpy",
+          "name": "Bank of Japan",
+          "tone": "hawkish",
+          "stories": 8,
+          "headlines": [
+            {
+              "title": "Minutes of the Twenty-fifth Round of the \"Bond Market Group\" Meetings (December 7-8, 2026)",
+              "link": "http://www.boj.or.jp/en/paym/bond/mbond_list/mbond261224.pdf",
+              "source": "BoJ",
+              "at": "2026-12-24T07:00:00+00:00"
+            },
+            {
+              "title": "BOJ Gov. Ueda says AI is now a key factor in how fast the BOJ raises rates",
+              "link": "https://investinglive.com/central-banks/boj-gov-ueda-says-ai-is-now-a-key-factor-in-how-fast-the-boj-raises-rates/",
+              "source": "investingLive",
+              "at": "2026-12-24T03:57:28+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "oil",
+          "name": "Oil price shock",
+          "tone": null,
+          "stories": 2,
+          "headlines": [
+            {
+              "title": "The controversial Rosebank oil field in Britain highlights a global energy tension",
+              "link": "https://www.cnbc.com/2026/12/24/rosebank-oil-field-uk-approval-north-sea.html",
+              "source": "CNBC",
+              "at": "2026-12-24T06:07:43+00:00"
+            },
+            {
+              "title": "investingLive Asia-Pacific market news: oil shrugs off Houthi claims",
+              "link": "https://investinglive.com/news/investinglive-asia-pacific-market-news-oil-shrugs-off-houthi-claims/",
+              "source": "investingLive",
+              "at": "2026-12-24T03:50:07+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 2,
+      "coming_up": []
+    },
+    "NZD": {
+      "themes": [
+        {
+          "theme": "china",
+          "name": "China growth and stimulus",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Dollar eases as China trade truce lifts yuan, inflation limits losses",
+              "link": "https://www.investing.com/news/forex-news/asian-currencies-gain-as-dollar-retreats-after-us-inflation-data-won-yuan-lead-5103658",
+              "source": "Investing.com",
+              "at": "2026-12-24T22:26:04+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "tariffs",
+          "name": "Tariffs and trade war",
+          "tone": null,
+          "stories": 3,
+          "headlines": [
+            {
+              "title": "NZ lamb exporters brace form another wave of US tariffs",
+              "link": "https://www.rnz.co.nz/news/business/3338497/nz-lamb-exporters-brace-form-another-wave-of-us-tariffs",
+              "source": "RNZ",
+              "at": "2026-12-24T01:05:18+00:00"
+            },
+            {
+              "title": "Trump reportedly warns AI chip export curbs risk ‘large-scale trade war’",
+              "link": "https://www.cnbc.com/2026/12/23/trump-ai-chip-exports-china-trade-war.html",
+              "source": "CNBC",
+              "at": "2026-12-23T11:06:44+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "war",
+          "name": "War and geopolitics",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "China weighs rare earth export curbs as US-China chip war threatens to escalate",
+              "link": "https://investinglive.com/news/china-weighs-rare-earth-export-curbs-as-us-china-chip-war-threatens-to-escalate/",
+              "source": "investingLive",
+              "at": "2026-12-23T08:52:11+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "USD": {
+      "themes": [
+        {
+          "theme": "inflation",
+          "name": "Inflation scare",
+          "tone": null,
+          "stories": 13,
+          "headlines": [
+            {
+              "title": "Dollar eases as China trade truce lifts yuan, inflation limits losses",
+              "link": "https://www.investing.com/news/forex-news/asian-currencies-gain-as-dollar-retreats-after-us-inflation-data-won-yuan-lead-5103658",
+              "source": "Investing.com",
+              "at": "2026-12-24T22:26:04+00:00"
+            },
+            {
+              "title": "Treasury yields are little changed as investors weigh the level of inflation and the state of the economy",
+              "link": "https://www.cnbc.com/2026/12/24/us-treasury-yields-holiday-week.html",
+              "source": "CNBC",
+              "at": "2026-12-24T18:05:01+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "tariffs",
+          "name": "Tariffs and trade war",
+          "tone": null,
+          "stories": 3,
+          "headlines": [
+            {
+              "title": "NZ lamb exporters brace form another wave of US tariffs",
+              "link": "https://www.rnz.co.nz/news/business/3338497/nz-lamb-exporters-brace-form-another-wave-of-us-tariffs",
+              "source": "RNZ",
+              "at": "2026-12-24T01:05:18+00:00"
+            },
+            {
+              "title": "Trump reportedly warns AI chip export curbs risk ‘large-scale trade war’",
+              "link": "https://www.cnbc.com/2026/12/23/trump-ai-chip-exports-china-trade-war.html",
+              "source": "CNBC",
+              "at": "2026-12-23T11:06:44+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "bank_usd",
+          "name": "Federal Reserve",
+          "tone": "hawkish",
+          "stories": 4,
+          "headlines": [
+            {
+              "title": "Fed seen hiking in January, but big banks are 125bp apart on where rates end 2027",
+              "link": "https://investinglive.com/central-banks/fed-seen-hiking-in-january-but-big-banks-are-125bp-apart-on-where-rates-end-2027/",
+              "source": "investingLive",
+              "at": "2026-12-23T22:30:26+00:00"
+            },
+            {
+              "title": "US economic growth gains momentum. What will the Fed do in 2027?",
+              "link": "https://www.marketpulse.com/markets/us-economic-growth-gains-momentum-what-fed-do-in-2027/",
+              "source": "MarketPulse",
+              "at": "2026-12-23T21:12:00+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 2,
+      "coming_up": []
+    }
+  }
+}

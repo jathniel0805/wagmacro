@@ -1,5 +1,5 @@
 {
- "built": "2026-12-23T23:47:27+00:00",
+ "built": "2026-12-24T23:47:21+00:00",
  "source": "https://www.cftc.gov/files/dea/history/fut_fin_txt_{year}.zip",
  "measure": "leveraged funds net / open interest; USD derived",
  "series": {
