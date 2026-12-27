@@ -1,0 +1,235 @@
+{
+  "generated_at": "2026-12-27T23:47:26.800353+00:00",
+  "note": "Events in play — display only, never scored",
+  "cards": {
+    "AUD": {
+      "themes": [
+        {
+          "theme": "war",
+          "name": "War and geopolitics",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Lawmakers recoil from potential war with Cuba, as Trump intensifies threats",
+              "link": "https://www.cnbc.com/2026/12/27/lawmakers-recoil-from-potential-war-with-cuba-as-trump-intensifies-threats.html",
+              "source": "CNBC",
+              "at": "2026-12-27T22:45:36+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "tariffs",
+          "name": "Tariffs and trade war",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Chinese yuan weakens as U.S. chip restrictions spur trade war fears",
+              "link": "https://www.investing.com/news/forex-news/chinese-yuan-weakens-as-us-chip-restrictions-spur-trade-war-fears-5104072",
+              "source": "Investing.com",
+              "at": "2026-12-25T08:07:09+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "china",
+          "name": "China growth and stimulus",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Chinese yuan weakens as U.S. chip restrictions spur trade war fears",
+              "link": "https://www.investing.com/news/forex-news/chinese-yuan-weakens-as-us-chip-restrictions-spur-trade-war-fears-5104072",
+              "source": "Investing.com",
+              "at": "2026-12-25T08:07:09+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "CAD": {
+      "themes": [
+        {
+          "theme": "tariffs",
+          "name": "Tariffs and trade war",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Chinese yuan weakens as U.S. chip restrictions spur trade war fears",
+              "link": "https://www.investing.com/news/forex-news/chinese-yuan-weakens-as-us-chip-restrictions-spur-trade-war-fears-5104072",
+              "source": "Investing.com",
+              "at": "2026-12-25T08:07:09+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "EUR": {
+      "themes": [
+        {
+          "theme": "tariffs",
+          "name": "Tariffs and trade war",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Chinese yuan weakens as U.S. chip restrictions spur trade war fears",
+              "link": "https://www.investing.com/news/forex-news/chinese-yuan-weakens-as-us-chip-restrictions-spur-trade-war-fears-5104072",
+              "source": "Investing.com",
+              "at": "2026-12-25T08:07:09+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "GBP": {
+      "themes": [],
+      "more": 0,
+      "coming_up": []
+    },
+    "JPY": {
+      "themes": [
+        {
+          "theme": "war",
+          "name": "War and geopolitics",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Lawmakers recoil from potential war with Cuba, as Trump intensifies threats",
+              "link": "https://www.cnbc.com/2026/12/27/lawmakers-recoil-from-potential-war-with-cuba-as-trump-intensifies-threats.html",
+              "source": "CNBC",
+              "at": "2026-12-27T22:45:36+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "bank_jpy",
+          "name": "Bank of Japan",
+          "tone": "hawkish",
+          "stories": 2,
+          "headlines": [
+            {
+              "title": "BOJ Summary of Opinions preview: 7-2 vote puts the pace of 2027 rate hikes in focus",
+              "link": "https://investinglive.com/central-banks/boj-summary-of-opinions-preview-7-2-vote-puts-the-pace-of-2027-rate-hikes-in-focus/",
+              "source": "investingLive",
+              "at": "2026-12-27T21:08:13+00:00"
+            },
+            {
+              "title": "Liquidity Indicators in the JGB Markets (November)",
+              "link": "http://www.boj.or.jp/en/paym/bond/ryudo.pdf",
+              "source": "BoJ",
+              "at": "2026-12-25T07:00:00+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "tariffs",
+          "name": "Tariffs and trade war",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Chinese yuan weakens as U.S. chip restrictions spur trade war fears",
+              "link": "https://www.investing.com/news/forex-news/chinese-yuan-weakens-as-us-chip-restrictions-spur-trade-war-fears-5104072",
+              "source": "Investing.com",
+              "at": "2026-12-25T08:07:09+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "NZD": {
+      "themes": [
+        {
+          "theme": "housing",
+          "name": "Housing market",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "What's ahead for the housing market in 2027?",
+              "link": "https://www.rnz.co.nz/news/business/3377496/what-s-ahead-for-the-housing-market-in-2027",
+              "source": "RNZ",
+              "at": "2026-12-27T23:36:03+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "war",
+          "name": "War and geopolitics",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Lawmakers recoil from potential war with Cuba, as Trump intensifies threats",
+              "link": "https://www.cnbc.com/2026/12/27/lawmakers-recoil-from-potential-war-with-cuba-as-trump-intensifies-threats.html",
+              "source": "CNBC",
+              "at": "2026-12-27T22:45:36+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "tariffs",
+          "name": "Tariffs and trade war",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Chinese yuan weakens as U.S. chip restrictions spur trade war fears",
+              "link": "https://www.investing.com/news/forex-news/chinese-yuan-weakens-as-us-chip-restrictions-spur-trade-war-fears-5104072",
+              "source": "Investing.com",
+              "at": "2026-12-25T08:07:09+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 1,
+      "coming_up": []
+    },
+    "USD": {
+      "themes": [
+        {
+          "theme": "war",
+          "name": "War and geopolitics",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Lawmakers recoil from potential war with Cuba, as Trump intensifies threats",
+              "link": "https://www.cnbc.com/2026/12/27/lawmakers-recoil-from-potential-war-with-cuba-as-trump-intensifies-threats.html",
+              "source": "CNBC",
+              "at": "2026-12-27T22:45:36+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "tariffs",
+          "name": "Tariffs and trade war",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Chinese yuan weakens as U.S. chip restrictions spur trade war fears",
+              "link": "https://www.investing.com/news/forex-news/chinese-yuan-weakens-as-us-chip-restrictions-spur-trade-war-fears-5104072",
+              "source": "Investing.com",
+              "at": "2026-12-25T08:07:09+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    }
+  }
+}
