@@ -1,0 +1,287 @@
+{
+  "generated_at": "2026-12-28T23:47:23.748072+00:00",
+  "note": "Events in play — display only, never scored",
+  "cards": {
+    "AUD": {
+      "themes": [
+        {
+          "theme": "war",
+          "name": "War and geopolitics",
+          "tone": null,
+          "stories": 2,
+          "headlines": [
+            {
+              "title": "Dollar rises as chip curbs and US strike on Cuba hit risk appetite",
+              "link": "https://www.investing.com/news/forex-news/asia-fx-yen-hits-5month-low-as-boj-flags-inflation-risks-from-currency-weakness-5104237",
+              "source": "Investing.com",
+              "at": "2026-12-28T22:17:21+00:00"
+            },
+            {
+              "title": "U.S. strikes on Cuba disrupted flights. What travel insurance may cover",
+              "link": "https://www.cnbc.com/2026/12/28/cuba-flight-disruptions-travel-insurance-refunds.html",
+              "source": "CNBC",
+              "at": "2026-12-28T19:49:20+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "tariffs",
+          "name": "Tariffs and trade war",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on Jan. 1",
+              "link": "https://www.cnbc.com/2026/12/28/trump-canada-auto-tariffs-jan-1.html",
+              "source": "CNBC",
+              "at": "2026-12-28T13:00:41+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "gold",
+          "name": "Gold",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Trump turns up the pressure on Cuba. What could it mean for oil, gold, Bitcoin and stocks?",
+              "link": "https://investinglive.com/news/the-potential-war-between-us-and-cuba-and-the-possible-risks/",
+              "source": "investingLive",
+              "at": "2026-12-28T07:34:34+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "CAD": {
+      "themes": [
+        {
+          "theme": "tariffs",
+          "name": "Tariffs and trade war",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on Jan. 1",
+              "link": "https://www.cnbc.com/2026/12/28/trump-canada-auto-tariffs-jan-1.html",
+              "source": "CNBC",
+              "at": "2026-12-28T13:00:41+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "oil",
+          "name": "Oil price shock",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Trump turns up the pressure on Cuba. What could it mean for oil, gold, Bitcoin and stocks?",
+              "link": "https://investinglive.com/news/the-potential-war-between-us-and-cuba-and-the-possible-risks/",
+              "source": "investingLive",
+              "at": "2026-12-28T07:34:34+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "EUR": {
+      "themes": [
+        {
+          "theme": "tariffs",
+          "name": "Tariffs and trade war",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on Jan. 1",
+              "link": "https://www.cnbc.com/2026/12/28/trump-canada-auto-tariffs-jan-1.html",
+              "source": "CNBC",
+              "at": "2026-12-28T13:00:41+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "oil",
+          "name": "Oil price shock",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Trump turns up the pressure on Cuba. What could it mean for oil, gold, Bitcoin and stocks?",
+              "link": "https://investinglive.com/news/the-potential-war-between-us-and-cuba-and-the-possible-risks/",
+              "source": "investingLive",
+              "at": "2026-12-28T07:34:34+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "GBP": {
+      "themes": [],
+      "more": 0,
+      "coming_up": []
+    },
+    "JPY": {
+      "themes": [
+        {
+          "theme": "war",
+          "name": "War and geopolitics",
+          "tone": null,
+          "stories": 2,
+          "headlines": [
+            {
+              "title": "Dollar rises as chip curbs and US strike on Cuba hit risk appetite",
+              "link": "https://www.investing.com/news/forex-news/asia-fx-yen-hits-5month-low-as-boj-flags-inflation-risks-from-currency-weakness-5104237",
+              "source": "Investing.com",
+              "at": "2026-12-28T22:17:21+00:00"
+            },
+            {
+              "title": "U.S. strikes on Cuba disrupted flights. What travel insurance may cover",
+              "link": "https://www.cnbc.com/2026/12/28/cuba-flight-disruptions-travel-insurance-refunds.html",
+              "source": "CNBC",
+              "at": "2026-12-28T19:49:20+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "tariffs",
+          "name": "Tariffs and trade war",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on Jan. 1",
+              "link": "https://www.cnbc.com/2026/12/28/trump-canada-auto-tariffs-jan-1.html",
+              "source": "CNBC",
+              "at": "2026-12-28T13:00:41+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "oil",
+          "name": "Oil price shock",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Trump turns up the pressure on Cuba. What could it mean for oil, gold, Bitcoin and stocks?",
+              "link": "https://investinglive.com/news/the-potential-war-between-us-and-cuba-and-the-possible-risks/",
+              "source": "investingLive",
+              "at": "2026-12-28T07:34:34+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 2,
+      "coming_up": []
+    },
+    "NZD": {
+      "themes": [
+        {
+          "theme": "war",
+          "name": "War and geopolitics",
+          "tone": null,
+          "stories": 2,
+          "headlines": [
+            {
+              "title": "Dollar rises as chip curbs and US strike on Cuba hit risk appetite",
+              "link": "https://www.investing.com/news/forex-news/asia-fx-yen-hits-5month-low-as-boj-flags-inflation-risks-from-currency-weakness-5104237",
+              "source": "Investing.com",
+              "at": "2026-12-28T22:17:21+00:00"
+            },
+            {
+              "title": "U.S. strikes on Cuba disrupted flights. What travel insurance may cover",
+              "link": "https://www.cnbc.com/2026/12/28/cuba-flight-disruptions-travel-insurance-refunds.html",
+              "source": "CNBC",
+              "at": "2026-12-28T19:49:20+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "tariffs",
+          "name": "Tariffs and trade war",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on Jan. 1",
+              "link": "https://www.cnbc.com/2026/12/28/trump-canada-auto-tariffs-jan-1.html",
+              "source": "CNBC",
+              "at": "2026-12-28T13:00:41+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "USD": {
+      "themes": [
+        {
+          "theme": "war",
+          "name": "War and geopolitics",
+          "tone": null,
+          "stories": 2,
+          "headlines": [
+            {
+              "title": "Dollar rises as chip curbs and US strike on Cuba hit risk appetite",
+              "link": "https://www.investing.com/news/forex-news/asia-fx-yen-hits-5month-low-as-boj-flags-inflation-risks-from-currency-weakness-5104237",
+              "source": "Investing.com",
+              "at": "2026-12-28T22:17:21+00:00"
+            },
+            {
+              "title": "U.S. strikes on Cuba disrupted flights. What travel insurance may cover",
+              "link": "https://www.cnbc.com/2026/12/28/cuba-flight-disruptions-travel-insurance-refunds.html",
+              "source": "CNBC",
+              "at": "2026-12-28T19:49:20+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "bank_usd",
+          "name": "Federal Reserve",
+          "tone": "dovish",
+          "stories": 2,
+          "headlines": [
+            {
+              "title": "Dallas Fed December manufacturing business index -1.9 vs +6.8 prior",
+              "link": "https://investinglive.com/news/dallas-fed-december-manufacturing-business-index-1-9-vs-6-8-prior/",
+              "source": "investingLive",
+              "at": "2026-12-28T15:37:16+00:00"
+            },
+            {
+              "title": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
+              "link": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
+              "source": "CNBC",
+              "at": "2026-12-28T14:33:25+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "tariffs",
+          "name": "Tariffs and trade war",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on Jan. 1",
+              "link": "https://www.cnbc.com/2026/12/28/trump-canada-auto-tariffs-jan-1.html",
+              "source": "CNBC",
+              "at": "2026-12-28T13:00:41+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 1,
+      "coming_up": []
+    }
+  }
+}
