@@ -1,0 +1,320 @@
+{
+  "generated_at": "2026-12-29T23:47:25.477187+00:00",
+  "note": "Events in play — display only, never scored",
+  "cards": {
+    "AUD": {
+      "themes": [
+        {
+          "theme": "gold",
+          "name": "Gold",
+          "tone": null,
+          "stories": 2,
+          "headlines": [
+            {
+              "title": "investingLive Americas FX news wrap 29 Dec: It’s a Wrap: US stocks slip as the 10-year yield extends above 5%. Gold and Bitcoin tumble",
+              "link": "https://investinglive.com/news/investinglive-americas-fx-news-wrap-29-dec-it-s-a-wrap-us-stocks-slip-as-the-10-year-yield-extends-above-5-gold-and-bitcoin-tumble/",
+              "source": "investingLive",
+              "at": "2026-12-29T21:11:06+00:00"
+            },
+            {
+              "title": "Trump turns up the pressure on Cuba. What could it mean for oil, gold, Bitcoin and stocks?",
+              "link": "https://investinglive.com/news/the-potential-war-between-us-and-cuba-and-the-possible-risks/",
+              "source": "investingLive",
+              "at": "2026-12-28T07:34:34+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "war",
+          "name": "War and geopolitics",
+          "tone": null,
+          "stories": 3,
+          "headlines": [
+            {
+              "title": "Markets shrug off U.S. strike on Cuba",
+              "link": "https://www.cnbc.com/2026/12/29/cuba-strike-markets-muted-trump.html",
+              "source": "CNBC",
+              "at": "2026-12-29T11:05:10+00:00"
+            },
+            {
+              "title": "U.S. strikes on Cuba disrupted flights. What travel insurance may cover",
+              "link": "https://www.cnbc.com/2026/12/28/cuba-flight-disruptions-travel-insurance-refunds.html",
+              "source": "CNBC",
+              "at": "2026-12-29T10:23:53+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "tariffs",
+          "name": "Tariffs and trade war",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on Jan. 1",
+              "link": "https://www.cnbc.com/2026/12/28/trump-canada-auto-tariffs-jan-1.html",
+              "source": "CNBC",
+              "at": "2026-12-28T13:00:41+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "CAD": {
+      "themes": [
+        {
+          "theme": "tariffs",
+          "name": "Tariffs and trade war",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on Jan. 1",
+              "link": "https://www.cnbc.com/2026/12/28/trump-canada-auto-tariffs-jan-1.html",
+              "source": "CNBC",
+              "at": "2026-12-28T13:00:41+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "oil",
+          "name": "Oil price shock",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Trump turns up the pressure on Cuba. What could it mean for oil, gold, Bitcoin and stocks?",
+              "link": "https://investinglive.com/news/the-potential-war-between-us-and-cuba-and-the-possible-risks/",
+              "source": "investingLive",
+              "at": "2026-12-28T07:34:34+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "EUR": {
+      "themes": [
+        {
+          "theme": "tariffs",
+          "name": "Tariffs and trade war",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on Jan. 1",
+              "link": "https://www.cnbc.com/2026/12/28/trump-canada-auto-tariffs-jan-1.html",
+              "source": "CNBC",
+              "at": "2026-12-28T13:00:41+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "oil",
+          "name": "Oil price shock",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Trump turns up the pressure on Cuba. What could it mean for oil, gold, Bitcoin and stocks?",
+              "link": "https://investinglive.com/news/the-potential-war-between-us-and-cuba-and-the-possible-risks/",
+              "source": "investingLive",
+              "at": "2026-12-28T07:34:34+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "GBP": {
+      "themes": [
+        {
+          "theme": "bank_gbp",
+          "name": "Bank of England",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Minutes of the Standards Advisory Panel - November 2026",
+              "link": "https://www.bankofengland.co.uk/minutes/2026/november/standards-advisory-panel-november-2026",
+              "source": "BoE",
+              "at": "2026-12-29T09:52:26+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "JPY": {
+      "themes": [
+        {
+          "theme": "gold",
+          "name": "Gold",
+          "tone": null,
+          "stories": 2,
+          "headlines": [
+            {
+              "title": "investingLive Americas FX news wrap 29 Dec: It’s a Wrap: US stocks slip as the 10-year yield extends above 5%. Gold and Bitcoin tumble",
+              "link": "https://investinglive.com/news/investinglive-americas-fx-news-wrap-29-dec-it-s-a-wrap-us-stocks-slip-as-the-10-year-yield-extends-above-5-gold-and-bitcoin-tumble/",
+              "source": "investingLive",
+              "at": "2026-12-29T21:11:06+00:00"
+            },
+            {
+              "title": "Trump turns up the pressure on Cuba. What could it mean for oil, gold, Bitcoin and stocks?",
+              "link": "https://investinglive.com/news/the-potential-war-between-us-and-cuba-and-the-possible-risks/",
+              "source": "investingLive",
+              "at": "2026-12-28T07:34:34+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "war",
+          "name": "War and geopolitics",
+          "tone": null,
+          "stories": 3,
+          "headlines": [
+            {
+              "title": "Markets shrug off U.S. strike on Cuba",
+              "link": "https://www.cnbc.com/2026/12/29/cuba-strike-markets-muted-trump.html",
+              "source": "CNBC",
+              "at": "2026-12-29T11:05:10+00:00"
+            },
+            {
+              "title": "U.S. strikes on Cuba disrupted flights. What travel insurance may cover",
+              "link": "https://www.cnbc.com/2026/12/28/cuba-flight-disruptions-travel-insurance-refunds.html",
+              "source": "CNBC",
+              "at": "2026-12-29T10:23:53+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "bank_jpy",
+          "name": "Bank of Japan",
+          "tone": null,
+          "stories": 4,
+          "headlines": [
+            {
+              "title": "Average Contract Interest Rates on Loans and Discounts (Nov.)",
+              "link": "http://www.boj.or.jp/en/statistics/dl/loan/yaku/yaku2611.pdf",
+              "source": "BoJ",
+              "at": "2026-12-28T23:50:00+00:00"
+            },
+            {
+              "title": "Yen briefly hits 5-month low after BOJ policy signals",
+              "link": "https://www.investing.com/news/forex-news/yen-briefly-hits-5month-low-after-boj-policy-signals-5104233",
+              "source": "Investing.com",
+              "at": "2026-12-28T02:21:22+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 2,
+      "coming_up": []
+    },
+    "NZD": {
+      "themes": [
+        {
+          "theme": "war",
+          "name": "War and geopolitics",
+          "tone": null,
+          "stories": 3,
+          "headlines": [
+            {
+              "title": "Markets shrug off U.S. strike on Cuba",
+              "link": "https://www.cnbc.com/2026/12/29/cuba-strike-markets-muted-trump.html",
+              "source": "CNBC",
+              "at": "2026-12-29T11:05:10+00:00"
+            },
+            {
+              "title": "U.S. strikes on Cuba disrupted flights. What travel insurance may cover",
+              "link": "https://www.cnbc.com/2026/12/28/cuba-flight-disruptions-travel-insurance-refunds.html",
+              "source": "CNBC",
+              "at": "2026-12-29T10:23:53+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "tariffs",
+          "name": "Tariffs and trade war",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on Jan. 1",
+              "link": "https://www.cnbc.com/2026/12/28/trump-canada-auto-tariffs-jan-1.html",
+              "source": "CNBC",
+              "at": "2026-12-28T13:00:41+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "USD": {
+      "themes": [
+        {
+          "theme": "bank_usd",
+          "name": "Federal Reserve",
+          "tone": "mixed",
+          "stories": 7,
+          "headlines": [
+            {
+              "title": "Fed minutes preview: three things to watch as markets bet on a January rate hike",
+              "link": "https://investinglive.com/central-banks/fed-minutes-preview-three-things-to-watch-as-markets-bet-on-a-january-rate-hike/",
+              "source": "investingLive",
+              "at": "2026-12-29T21:27:55+00:00"
+            },
+            {
+              "title": "10-year Treasury yield tops 5.06% as investors look ahead to Fed minutes",
+              "link": "https://www.cnbc.com/2026/12/29/treasury-yields-holiday-week.html",
+              "source": "CNBC",
+              "at": "2026-12-29T21:11:17+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "gold",
+          "name": "Gold",
+          "tone": null,
+          "stories": 2,
+          "headlines": [
+            {
+              "title": "investingLive Americas FX news wrap 29 Dec: It’s a Wrap: US stocks slip as the 10-year yield extends above 5%. Gold and Bitcoin tumble",
+              "link": "https://investinglive.com/news/investinglive-americas-fx-news-wrap-29-dec-it-s-a-wrap-us-stocks-slip-as-the-10-year-yield-extends-above-5-gold-and-bitcoin-tumble/",
+              "source": "investingLive",
+              "at": "2026-12-29T21:11:06+00:00"
+            },
+            {
+              "title": "Trump turns up the pressure on Cuba. What could it mean for oil, gold, Bitcoin and stocks?",
+              "link": "https://investinglive.com/news/the-potential-war-between-us-and-cuba-and-the-possible-risks/",
+              "source": "investingLive",
+              "at": "2026-12-28T07:34:34+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "inflation",
+          "name": "Inflation scare",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Treasury yields jump to multi-week highs as haven demand fades, inflation worries",
+              "link": "https://www.investing.com/news/forex-news/euro-yields-edge-higher-toward-1month-peaks-as-cuba-risks-fades-5105816",
+              "source": "Investing.com",
+              "at": "2026-12-29T14:13:59+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 2,
+      "coming_up": []
+    }
+  }
+}
