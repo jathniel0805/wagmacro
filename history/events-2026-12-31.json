@@ -1,0 +1,250 @@
+{
+  "generated_at": "2026-12-30T23:47:22.480292+00:00",
+  "note": "Events in play — display only, never scored",
+  "cards": {
+    "AUD": {
+      "themes": [
+        {
+          "theme": "gold",
+          "name": "Gold",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "investingLive Americas FX news wrap 29 Dec: It’s a Wrap: US stocks slip as the 10-year yield extends above 5%. Gold and Bitcoin tumble",
+              "link": "https://investinglive.com/news/investinglive-americas-fx-news-wrap-29-dec-it-s-a-wrap-us-stocks-slip-as-the-10-year-yield-extends-above-5-gold-and-bitcoin-tumble/",
+              "source": "investingLive",
+              "at": "2026-12-29T21:11:06+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "war",
+          "name": "War and geopolitics",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Markets shrug off U.S. strike on Cuba",
+              "link": "https://www.cnbc.com/2026/12/29/cuba-strike-markets-muted-trump.html",
+              "source": "CNBC",
+              "at": "2026-12-29T11:05:10+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "CAD": {
+      "themes": [
+        {
+          "theme": "oil",
+          "name": "Oil price shock",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "How Trump is wielding Venezuela's oil to push for regime change in Cuba",
+              "link": "https://www.cnbc.com/2026/12/30/trump-cuba-attack-venezuela-oil.html",
+              "source": "CNBC",
+              "at": "2026-12-30T16:35:48+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "EUR": {
+      "themes": [
+        {
+          "theme": "oil",
+          "name": "Oil price shock",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "How Trump is wielding Venezuela's oil to push for regime change in Cuba",
+              "link": "https://www.cnbc.com/2026/12/30/trump-cuba-attack-venezuela-oil.html",
+              "source": "CNBC",
+              "at": "2026-12-30T16:35:48+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "inflation",
+          "name": "Inflation scare",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Spain inflation eases more than expected in December but core pressures persist",
+              "link": "https://investinglive.com/news/spain-inflation-eases-more-than-expected-in-december-but-core-pressures-persist/",
+              "source": "investingLive",
+              "at": "2026-12-30T08:00:52+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "GBP": {
+      "themes": [
+        {
+          "theme": "housing",
+          "name": "Housing market",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "UK house prices slip into annual decline as housing market ends 2026 on a soft note",
+              "link": "https://investinglive.com/news/uk-house-prices-slip-into-annual-decline-as-housing-market-ends-2026-on-a-soft-note/",
+              "source": "investingLive",
+              "at": "2026-12-30T07:00:58+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "bank_gbp",
+          "name": "Bank of England",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Minutes of the Standards Advisory Panel - November 2026",
+              "link": "https://www.bankofengland.co.uk/minutes/2026/november/standards-advisory-panel-november-2026",
+              "source": "BoE",
+              "at": "2026-12-29T09:52:26+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "JPY": {
+      "themes": [
+        {
+          "theme": "oil",
+          "name": "Oil price shock",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "How Trump is wielding Venezuela's oil to push for regime change in Cuba",
+              "link": "https://www.cnbc.com/2026/12/30/trump-cuba-attack-venezuela-oil.html",
+              "source": "CNBC",
+              "at": "2026-12-30T16:35:48+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "gold",
+          "name": "Gold",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "investingLive Americas FX news wrap 29 Dec: It’s a Wrap: US stocks slip as the 10-year yield extends above 5%. Gold and Bitcoin tumble",
+              "link": "https://investinglive.com/news/investinglive-americas-fx-news-wrap-29-dec-it-s-a-wrap-us-stocks-slip-as-the-10-year-yield-extends-above-5-gold-and-bitcoin-tumble/",
+              "source": "investingLive",
+              "at": "2026-12-29T21:11:06+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "war",
+          "name": "War and geopolitics",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Markets shrug off U.S. strike on Cuba",
+              "link": "https://www.cnbc.com/2026/12/29/cuba-strike-markets-muted-trump.html",
+              "source": "CNBC",
+              "at": "2026-12-29T11:05:10+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 1,
+      "coming_up": []
+    },
+    "NZD": {
+      "themes": [
+        {
+          "theme": "war",
+          "name": "War and geopolitics",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Markets shrug off U.S. strike on Cuba",
+              "link": "https://www.cnbc.com/2026/12/29/cuba-strike-markets-muted-trump.html",
+              "source": "CNBC",
+              "at": "2026-12-29T11:05:10+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "USD": {
+      "themes": [
+        {
+          "theme": "bank_usd",
+          "name": "Federal Reserve",
+          "tone": "hawkish",
+          "stories": 17,
+          "headlines": [
+            {
+              "title": "12 of 16 Fed hiking cycles led to recession. Three clues to whether 2027 will too",
+              "link": "https://investinglive.com/central-banks/12-of-16-fed-hiking-cycles-led-to-recession-three-clues-to-whether-2027-will-too/",
+              "source": "investingLive",
+              "at": "2026-12-30T22:57:36+00:00"
+            },
+            {
+              "title": "Loonie weakens slightly amid climb in the U.S. dollar after hawkish Fed minutes",
+              "link": "https://www.investing.com/news/forex-news/loonie-weakens-slightly-amid-climb-in-the-us-dollar-after-hawkish-fed-minutes-5108007",
+              "source": "Investing.com",
+              "at": "2026-12-30T21:42:35+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "gold",
+          "name": "Gold",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "investingLive Americas FX news wrap 29 Dec: It’s a Wrap: US stocks slip as the 10-year yield extends above 5%. Gold and Bitcoin tumble",
+              "link": "https://investinglive.com/news/investinglive-americas-fx-news-wrap-29-dec-it-s-a-wrap-us-stocks-slip-as-the-10-year-yield-extends-above-5-gold-and-bitcoin-tumble/",
+              "source": "investingLive",
+              "at": "2026-12-29T21:11:06+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "inflation",
+          "name": "Inflation scare",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Treasury yields jump to multi-week highs as haven demand fades, inflation worries",
+              "link": "https://www.investing.com/news/forex-news/euro-yields-edge-higher-toward-1month-peaks-as-cuba-risks-fades-5105816",
+              "source": "Investing.com",
+              "at": "2026-12-29T14:13:59+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 1,
+      "coming_up": []
+    }
+  }
+}
