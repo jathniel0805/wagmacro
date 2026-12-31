@@ -1,0 +1,318 @@
+{
+  "generated_at": "2026-12-31T23:47:44.589998+00:00",
+  "note": "Events in play — display only, never scored",
+  "cards": {
+    "AUD": {
+      "themes": [
+        {
+          "theme": "tariffs",
+          "name": "Tariffs and trade war",
+          "tone": null,
+          "stories": 4,
+          "headlines": [
+            {
+              "title": "Trump hikes Canada auto tariffs to 35%",
+              "link": "https://www.cnbc.com/2026/12/31/trump-canada-auto-tariffs.html",
+              "source": "CNBC",
+              "at": "2026-12-31T23:22:08+00:00"
+            },
+            {
+              "title": "Trump hits refined copper imports with 15% tariff",
+              "link": "https://www.investing.com/news/forex-news/trump-signs-proclamation-imposing-15-import-duty-on-refined-copper-from-january-1-5108443",
+              "source": "Investing.com",
+              "at": "2026-12-31T18:54:20+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "gold",
+          "name": "Gold",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Inside India newsletter: Gold’s worst drop since 2013 puts India’s booming loan industry at risk",
+              "link": "https://www.cnbc.com/2026/12/31/india-gold-loan-bain-blackstone.html",
+              "source": "CNBC",
+              "at": "2026-12-31T00:24:13+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "CAD": {
+      "themes": [
+        {
+          "theme": "tariffs",
+          "name": "Tariffs and trade war",
+          "tone": null,
+          "stories": 4,
+          "headlines": [
+            {
+              "title": "Trump hikes Canada auto tariffs to 35%",
+              "link": "https://www.cnbc.com/2026/12/31/trump-canada-auto-tariffs.html",
+              "source": "CNBC",
+              "at": "2026-12-31T23:22:08+00:00"
+            },
+            {
+              "title": "Trump hits refined copper imports with 15% tariff",
+              "link": "https://www.investing.com/news/forex-news/trump-signs-proclamation-imposing-15-import-duty-on-refined-copper-from-january-1-5108443",
+              "source": "Investing.com",
+              "at": "2026-12-31T18:54:20+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "oil",
+          "name": "Oil price shock",
+          "tone": null,
+          "stories": 4,
+          "headlines": [
+            {
+              "title": "10-year Treasury yield jumps to 5.2% to end 2026 as oil rallies on Iran report",
+              "link": "https://www.cnbc.com/2026/12/31/treasury-yields-iran-war.html",
+              "source": "CNBC",
+              "at": "2026-12-31T21:09:58+00:00"
+            },
+            {
+              "title": "Oil prices post biggest annual gain in 5 years as Trump weighs renewed Iran strikes",
+              "link": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html",
+              "source": "CNBC",
+              "at": "2026-12-31T20:07:56+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "EUR": {
+      "themes": [
+        {
+          "theme": "tariffs",
+          "name": "Tariffs and trade war",
+          "tone": null,
+          "stories": 4,
+          "headlines": [
+            {
+              "title": "Trump hikes Canada auto tariffs to 35%",
+              "link": "https://www.cnbc.com/2026/12/31/trump-canada-auto-tariffs.html",
+              "source": "CNBC",
+              "at": "2026-12-31T23:22:08+00:00"
+            },
+            {
+              "title": "Trump hits refined copper imports with 15% tariff",
+              "link": "https://www.investing.com/news/forex-news/trump-signs-proclamation-imposing-15-import-duty-on-refined-copper-from-january-1-5108443",
+              "source": "Investing.com",
+              "at": "2026-12-31T18:54:20+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "oil",
+          "name": "Oil price shock",
+          "tone": null,
+          "stories": 4,
+          "headlines": [
+            {
+              "title": "10-year Treasury yield jumps to 5.2% to end 2026 as oil rallies on Iran report",
+              "link": "https://www.cnbc.com/2026/12/31/treasury-yields-iran-war.html",
+              "source": "CNBC",
+              "at": "2026-12-31T21:09:58+00:00"
+            },
+            {
+              "title": "Oil prices post biggest annual gain in 5 years as Trump weighs renewed Iran strikes",
+              "link": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html",
+              "source": "CNBC",
+              "at": "2026-12-31T20:07:56+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "inflation",
+          "name": "Inflation scare",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Spain inflation eases more than expected in December but core pressures persist",
+              "link": "https://investinglive.com/news/spain-inflation-eases-more-than-expected-in-december-but-core-pressures-persist/",
+              "source": "investingLive",
+              "at": "2026-12-30T08:00:52+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "GBP": {
+      "themes": [
+        {
+          "theme": "housing",
+          "name": "Housing market",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "UK house prices slip into annual decline as housing market ends 2026 on a soft note",
+              "link": "https://investinglive.com/news/uk-house-prices-slip-into-annual-decline-as-housing-market-ends-2026-on-a-soft-note/",
+              "source": "investingLive",
+              "at": "2026-12-30T07:00:58+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "JPY": {
+      "themes": [
+        {
+          "theme": "tariffs",
+          "name": "Tariffs and trade war",
+          "tone": null,
+          "stories": 4,
+          "headlines": [
+            {
+              "title": "Trump hikes Canada auto tariffs to 35%",
+              "link": "https://www.cnbc.com/2026/12/31/trump-canada-auto-tariffs.html",
+              "source": "CNBC",
+              "at": "2026-12-31T23:22:08+00:00"
+            },
+            {
+              "title": "Trump hits refined copper imports with 15% tariff",
+              "link": "https://www.investing.com/news/forex-news/trump-signs-proclamation-imposing-15-import-duty-on-refined-copper-from-january-1-5108443",
+              "source": "Investing.com",
+              "at": "2026-12-31T18:54:20+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "oil",
+          "name": "Oil price shock",
+          "tone": null,
+          "stories": 4,
+          "headlines": [
+            {
+              "title": "10-year Treasury yield jumps to 5.2% to end 2026 as oil rallies on Iran report",
+              "link": "https://www.cnbc.com/2026/12/31/treasury-yields-iran-war.html",
+              "source": "CNBC",
+              "at": "2026-12-31T21:09:58+00:00"
+            },
+            {
+              "title": "Oil prices post biggest annual gain in 5 years as Trump weighs renewed Iran strikes",
+              "link": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html",
+              "source": "CNBC",
+              "at": "2026-12-31T20:07:56+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "gold",
+          "name": "Gold",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Inside India newsletter: Gold’s worst drop since 2013 puts India’s booming loan industry at risk",
+              "link": "https://www.cnbc.com/2026/12/31/india-gold-loan-bain-blackstone.html",
+              "source": "CNBC",
+              "at": "2026-12-31T00:24:13+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "NZD": {
+      "themes": [
+        {
+          "theme": "tariffs",
+          "name": "Tariffs and trade war",
+          "tone": null,
+          "stories": 4,
+          "headlines": [
+            {
+              "title": "Trump hikes Canada auto tariffs to 35%",
+              "link": "https://www.cnbc.com/2026/12/31/trump-canada-auto-tariffs.html",
+              "source": "CNBC",
+              "at": "2026-12-31T23:22:08+00:00"
+            },
+            {
+              "title": "Trump hits refined copper imports with 15% tariff",
+              "link": "https://www.investing.com/news/forex-news/trump-signs-proclamation-imposing-15-import-duty-on-refined-copper-from-january-1-5108443",
+              "source": "Investing.com",
+              "at": "2026-12-31T18:54:20+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    },
+    "USD": {
+      "themes": [
+        {
+          "theme": "tariffs",
+          "name": "Tariffs and trade war",
+          "tone": null,
+          "stories": 4,
+          "headlines": [
+            {
+              "title": "Trump hikes Canada auto tariffs to 35%",
+              "link": "https://www.cnbc.com/2026/12/31/trump-canada-auto-tariffs.html",
+              "source": "CNBC",
+              "at": "2026-12-31T23:22:08+00:00"
+            },
+            {
+              "title": "Trump hits refined copper imports with 15% tariff",
+              "link": "https://www.investing.com/news/forex-news/trump-signs-proclamation-imposing-15-import-duty-on-refined-copper-from-january-1-5108443",
+              "source": "Investing.com",
+              "at": "2026-12-31T18:54:20+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "bank_usd",
+          "name": "Federal Reserve",
+          "tone": "hawkish",
+          "stories": 15,
+          "headlines": [
+            {
+              "title": "Dollar closes out best year since 2014 as Fed hike bets swamp euro, pound",
+              "link": "https://www.investing.com/news/forex-news/asian-currencies-mixed-as-dollar-eyes-best-year-since-2015-yen-nears-intervention-5108458",
+              "source": "Investing.com",
+              "at": "2026-12-31T20:58:05+00:00"
+            },
+            {
+              "title": "US yields surge in 2026 as the Fed/Markets gets it wrong",
+              "link": "https://investinglive.com/news/us-yields-surge-in-2026-as-the-fed-markets-gets-it-wrong/",
+              "source": "investingLive",
+              "at": "2026-12-31T19:10:53+00:00"
+            }
+          ]
+        },
+        {
+          "theme": "gold",
+          "name": "Gold",
+          "tone": null,
+          "stories": 1,
+          "headlines": [
+            {
+              "title": "Inside India newsletter: Gold’s worst drop since 2013 puts India’s booming loan industry at risk",
+              "link": "https://www.cnbc.com/2026/12/31/india-gold-loan-bain-blackstone.html",
+              "source": "CNBC",
+              "at": "2026-12-31T00:24:13+00:00"
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "coming_up": []
+    }
+  }
+}
